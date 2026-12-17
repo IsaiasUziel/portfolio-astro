@@ -3,7 +3,7 @@ published: true
 lang: es
 name: Anthony Camilo Canales Ampuero
 role: Frontend Developer | React & Next.js Enthusiast | WordPress, Astro JavaScript | UI Performance & UX Focused
-linkedin: https://www.linkedin.com/in/anthony-camilo-canales-ampuero-157928114/
+linkedin: https://www.linkedin.com/in/anthony-canales-ampuero-157928114/
 relation: Anthony era supervisado por Isaías
 date: Julio 2025
 quote: |-
