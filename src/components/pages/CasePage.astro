@@ -1,13 +1,10 @@
 ---
 import { render } from "astro:content";
 
+import CaseCover from "../ui/CaseCover.astro";
 import StackIconList from "../ui/StackIconList.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import {
-  getNextProject,
-  getProjectSlug,
-  getProjectTone,
-} from "../../lib/content/projects";
+import { getNextProject, getProjectSlug } from "../../lib/content/projects";
 import type { ProjectEntry } from "../../lib/content/types";
 import type { Locale } from "../../lib/i18n";
 
@@ -74,23 +71,7 @@ const copy =
       <p class="case__lead">{project.data.excerpt}</p>
     </header>
 
-    <div
-      class:list={[
-        "case-cover",
-        `case-cover--${getProjectTone(project)}`,
-        "case__hero",
-      ]}
-      aria-hidden="true"
-    >
-      <div class="case-cover__art">
-        <div class="case-cover__grid"></div>
-        <div class="case-cover__panel case-cover__panel--main"></div>
-        <div class="case-cover__panel case-cover__panel--side"></div>
-        <div class="case-cover__line case-cover__line--a"></div>
-        <div class="case-cover__line case-cover__line--b"></div>
-        <div class="case-cover__orb"></div>
-      </div>
-    </div>
+    <CaseCover project={project} idSuffix="hero" class="case__hero" />
 
     <dl class="box box--gray box-inner case__facts">
       <div>
@@ -202,7 +183,7 @@ const copy =
     color: var(--color-body);
   }
 
-  .case__hero {
+  .case :global(.case__hero) {
     height: clamp(13rem, 30vw, 25rem);
     margin-top: 2rem;
   }

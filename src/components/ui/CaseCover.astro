@@ -1,0 +1,197 @@
+---
+import type { ProjectEntry } from '../../lib/content/types';
+import { getProjectSlug, getProjectTone } from '../../lib/content/projects';
+
+interface Props {
+  project: ProjectEntry;
+  idSuffix: string;
+  class?: string;
+}
+
+const { project, idSuffix, class: className } = Astro.props;
+const slug = getProjectSlug(project);
+const goldId = `case-gold-${slug}-${idSuffix}`;
+const gold = `url(#${goldId})`;
+const motifs = new Set([
+  'wordpress-boilerplate-modernization',
+  'teleton-high-traffic-landing',
+  'avo1-react-map',
+  'computo-teleton',
+  'ai-agents-adoption-playbook',
+  'design-system-ops',
+  'portfolio-modernization',
+]);
+const hasMotif = motifs.has(slug);
+
+const trafficRows = [72, 100, 128];
+const trafficCols = [28, 43, 58, 73, 88, 103];
+
+const segments = {
+  a: [8, 5, 16, 4],
+  b: [24, 9, 4, 17],
+  c: [24, 30, 4, 17],
+  d: [8, 47, 16, 4],
+  e: [4, 30, 4, 17],
+  f: [4, 9, 4, 17],
+  g: [8, 26, 16, 4],
+} as const;
+type Segment = keyof typeof segments;
+const digits: Segment[][] = [
+  ['a', 'b', 'g', 'e', 'd'],
+  ['f', 'g', 'b', 'c'],
+  ['a', 'b', 'c'],
+  ['a', 'f', 'g', 'c', 'd'],
+];
+const digitCells = [72, 110, 148, 186];
+---
+
+<div class:list={['case-cover', `case-cover--${getProjectTone(project)}`, className]} aria-hidden="true">
+  <div class="case-cover__art">
+    <div class="case-cover__grid"></div>
+    {
+      hasMotif ? (
+        <svg class="case-cover__motif" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet" focusable="false">
+          <defs>
+            <linearGradient id={goldId} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0.26" stop-color="#ffdb6e" />
+              <stop offset="0.94" stop-color="#ffbc5e" />
+            </linearGradient>
+          </defs>
+
+          {slug === 'wordpress-boilerplate-modernization' && (
+            <g transform="rotate(-6 160 100)">
+              <rect class="m-panel" x="52" y="124" width="216" height="44" rx="12" />
+              <rect class="m-ink" x="74" y="140" width="40" height="12" rx="6" />
+              <rect class="m-ink" x="140" y="140" width="40" height="12" rx="6" />
+              <rect class="m-ink" x="206" y="140" width="40" height="12" rx="6" />
+              <rect class="m-panel" x="68" y="76" width="52" height="40" rx="10" />
+              <path class="m-line" d="M82 96h24" />
+              <rect class="m-soft" x="200" y="76" width="52" height="40" rx="10" />
+              <path class="m-trace m-dash" d="M160 82v34" />
+              <rect fill={gold} x="134" y="30" width="52" height="40" rx="10" />
+              <path class="m-line m-line--on-gold" d="M148 50h24" />
+            </g>
+          )}
+
+          {slug === 'teleton-high-traffic-landing' && (
+            <g>
+              {trafficRows.map((y) =>
+                trafficCols.map((x, index) => (
+                  <circle cx={x} cy={y} r="3.5" fill="#fcfcfc" fill-opacity={0.18 + index * 0.13} />
+                )),
+              )}
+              <rect class="m-panel" x="118" y="34" width="92" height="132" rx="12" />
+              <path class="m-line" d="M134 56h34" />
+              <circle fill={gold} cx="192" cy="56" r="7" />
+              <path class="m-line" d="M134 88h60M134 106h46M134 124h54M134 142h36" />
+              <path class="m-trace" d="M209.4 35.6A24 24 0 0 1 209.4 76.4" />
+              <path class="m-trace" d="M217.1 26.4A36 36 0 0 1 217.1 85.6" />
+              <path class="m-trace m-trace--faint" d="M224.9 17.2A48 48 0 0 1 224.9 94.8" />
+            </g>
+          )}
+
+          {slug === 'avo1-react-map' && (
+            <g transform="rotate(-8 160 100)">
+              <rect class="m-panel" x="68" y="54" width="58" height="50" rx="8" />
+              <rect class="m-soft" x="130" y="54" width="58" height="50" rx="8" />
+              <rect class="m-panel" x="192" y="54" width="58" height="50" rx="8" />
+              <rect class="m-soft" x="68" y="108" width="58" height="50" rx="8" />
+              <rect class="m-panel" x="130" y="108" width="58" height="50" rx="8" />
+              <rect class="m-soft" x="192" y="108" width="58" height="50" rx="8" />
+              <path class="m-route" d="M84 142C108 128 116 90 150 92S198 120 222 84" />
+              <circle class="m-ink-strong" cx="84" cy="142" r="5" />
+              <path fill={gold} d="M222 84C214 72 206 64 206 54A16 16 0 0 1 238 54C238 64 230 72 222 84Z" />
+              <circle fill="#fcfcfc" cx="222" cy="54" r="6" />
+            </g>
+          )}
+
+          {slug === 'computo-teleton' && (
+            <g>
+              <rect class="m-panel" x="56" y="54" width="172" height="92" rx="14" />
+              {digitCells.map((x, index) => (
+                <g transform={`translate(${x} 72)`}>
+                  <rect class="m-cell" width="32" height="56" rx="6" />
+                  {(Object.keys(segments) as Segment[]).map((key) => {
+                    const [sx, sy, sw, sh] = segments[key];
+                    return (
+                      <rect
+                        class={digits[index].includes(key) ? 'm-segment m-segment--on' : 'm-segment'}
+                        x={sx}
+                        y={sy}
+                        width={sw}
+                        height={sh}
+                        rx="2"
+                      />
+                    );
+                  })}
+                </g>
+              ))}
+              <path fill={gold} d="M236 112l24 9v17c0 15-11 26-24 32c-13-6-24-17-24-32v-17z" />
+              <path class="m-check" d="M226 140l7 7l14-15" />
+            </g>
+          )}
+
+          {slug === 'ai-agents-adoption-playbook' && (
+            <g>
+              <g transform="rotate(-6 106 102)">
+                <rect class="m-panel" x="54" y="36" width="104" height="132" rx="12" />
+                <path fill={gold} d="M128 36h18v30l-9-7l-9 7z" />
+                <path class="m-line m-line--heavy" d="M72 62h42" />
+                <path class="m-line" d="M72 90h66M72 108h54M72 126h62M72 144h38" />
+              </g>
+              <path class="m-trace" d="M160 102L214 100L262 58M214 100L272 114M214 100L240 156" />
+              <circle class="m-soft" cx="160" cy="102" r="5" />
+              <circle class="m-panel" cx="262" cy="58" r="9" />
+              <circle class="m-panel" cx="272" cy="114" r="9" />
+              <circle class="m-panel" cx="240" cy="156" r="9" />
+              <circle fill={gold} cx="214" cy="100" r="15" />
+              <path class="m-spark" d="M214 90l2.6 7.4l7.4 2.6l-7.4 2.6l-2.6 7.4l-2.6-7.4l-7.4-2.6l7.4-2.6z" />
+            </g>
+          )}
+
+          {slug === 'design-system-ops' && (
+            <g>
+              <circle fill={gold} cx="92" cy="52" r="14" />
+              <circle class="m-panel" cx="132" cy="52" r="14" />
+              <circle class="m-soft" cx="172" cy="52" r="14" />
+              <circle class="m-ring" cx="212" cy="52" r="13" />
+              <path class="m-trace m-dash" d="M92 68v24M172 68v24M212 68v24" />
+              <rect class="m-panel" x="68" y="96" width="112" height="34" rx="17" />
+              <path class="m-line" d="M92 113h64" />
+              <rect class="m-soft" x="190" y="96" width="62" height="34" rx="17" />
+              <circle fill={gold} cx="235" cy="113" r="12" />
+              <rect class="m-panel" x="68" y="140" width="184" height="36" rx="10" />
+              <path class="m-line" d="M86 158h96" />
+              <circle fill={gold} cx="232" cy="158" r="6" />
+            </g>
+          )}
+
+          {slug === 'portfolio-modernization' && (
+            <g>
+              <rect class="m-soft" x="126" y="32" width="104" height="130" rx="12" transform="rotate(8 178 97)" />
+              <g transform="rotate(-6 138 108)">
+                <rect class="m-panel" x="86" y="42" width="104" height="132" rx="12" />
+                <rect fill={gold} x="102" y="58" width="28" height="28" rx="8" />
+                <path class="m-line" d="M140 66h34M140 80h22" />
+                <path class="m-line" d="M102 110h72M102 126h60M102 142h68" />
+              </g>
+              <rect class="m-panel" x="218" y="112" width="42" height="24" rx="12" />
+              <text class="m-label" x="239" y="128" text-anchor="middle">ES</text>
+              <rect fill={gold} x="218" y="144" width="42" height="24" rx="12" />
+              <text class="m-label m-label--on-gold" x="239" y="160" text-anchor="middle">EN</text>
+            </g>
+          )}
+        </svg>
+      ) : (
+        <>
+          <div class="case-cover__panel case-cover__panel--main"></div>
+          <div class="case-cover__panel case-cover__panel--side"></div>
+          <div class="case-cover__line case-cover__line--a"></div>
+          <div class="case-cover__line case-cover__line--b"></div>
+          <div class="case-cover__orb"></div>
+        </>
+      )
+    }
+  </div>
+  <slot />
+</div>

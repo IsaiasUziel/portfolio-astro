@@ -1,7 +1,8 @@
 ---
 import type { ProjectEntry } from '../../lib/content/types';
 import type { Locale } from '../../lib/i18n';
-import { getProjectSlug, getProjectTone } from '../../lib/content/projects';
+import { getProjectSlug } from '../../lib/content/projects';
+import CaseCover from '../ui/CaseCover.astro';
 
 interface Props {
   locale: Locale;
@@ -40,22 +41,14 @@ const archiveLabel = locale === 'es' ? 'Ver todos los casos' : 'See all case stu
     {
       projects.map((project) => (
         <article class="gallery-card">
-          <div class:list={['case-cover', `case-cover--${getProjectTone(project)}`, 'gallery-card__cover']} aria-hidden="true">
-            <div class="case-cover__art">
-              <div class="case-cover__grid"></div>
-              <div class="case-cover__panel case-cover__panel--main"></div>
-              <div class="case-cover__panel case-cover__panel--side"></div>
-              <div class="case-cover__line case-cover__line--a"></div>
-              <div class="case-cover__line case-cover__line--b"></div>
-              <div class="case-cover__orb"></div>
-            </div>
+          <CaseCover project={project} idSuffix="card" class="gallery-card__cover">
             <span class="box icon-box gallery-card__icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M7 17 17 7" />
                 <path d="M8 7h9v9" />
               </svg>
             </span>
-          </div>
+          </CaseCover>
           <h3 class="gallery-card__title">
             <a href={`/${locale}/projects/${getProjectSlug(project)}`} class="gallery-card__link">{project.data.title}</a>
           </h3>
@@ -116,30 +109,30 @@ const archiveLabel = locale === 'es' ? 'Ver todos los casos' : 'See all case stu
     min-width: 0;
   }
 
-  .gallery-card__cover {
+  .gallery-card :global(.gallery-card__cover) {
     height: 18rem;
   }
 
   @media (width >= 48rem) {
-    .gallery-card__cover {
+    .gallery-card :global(.gallery-card__cover) {
       height: 13rem;
     }
   }
 
   @media (width >= 62rem) {
-    .gallery-card__cover {
+    .gallery-card :global(.gallery-card__cover) {
       height: min(15.5vw, 12.75rem);
     }
   }
 
   @media (width >= 75rem) {
-    .gallery-card__cover {
+    .gallery-card :global(.gallery-card__cover) {
       height: min(13vw, 12.75rem);
     }
   }
 
   @media (width <= 36.25rem) {
-    .gallery-card__cover {
+    .gallery-card :global(.gallery-card__cover) {
       height: 11.875rem;
     }
   }
@@ -163,13 +156,13 @@ const archiveLabel = locale === 'es' ? 'Ver todos los casos' : 'See all case stu
     height: 1.375rem;
   }
 
-  .gallery-card:hover .case-cover__art,
-  .gallery-card:focus-within .case-cover__art {
+  .gallery-card:hover :global(.case-cover__art),
+  .gallery-card:focus-within :global(.case-cover__art) {
     transform: scale(1.05);
   }
 
-  .gallery-card:hover .case-cover::after,
-  .gallery-card:focus-within .case-cover::after {
+  .gallery-card:hover :global(.case-cover)::after,
+  .gallery-card:focus-within :global(.case-cover)::after {
     background-color: rgba(14, 15, 22, 0.35);
   }
 
@@ -221,8 +214,8 @@ const archiveLabel = locale === 'es' ? 'Ver todos los casos' : 'See all case stu
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .gallery-card:hover .case-cover__art,
-    .gallery-card:focus-within .case-cover__art {
+    .gallery-card:hover :global(.case-cover__art),
+    .gallery-card:focus-within :global(.case-cover__art) {
       transform: none;
     }
 
