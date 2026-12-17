@@ -1,0 +1,350 @@
+---
+import { render } from "astro:content";
+
+import StackIconList from "../ui/StackIconList.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import {
+  getNextProject,
+  getProjectSlug,
+  getProjectTone,
+} from "../../lib/content/projects";
+import type { ProjectEntry } from "../../lib/content/types";
+import type { Locale } from "../../lib/i18n";
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+  project: ProjectEntry;
+  projects: ProjectEntry[];
+}
+
+const { locale, currentPath, project, projects } = Astro.props;
+const { Content } = await render(project);
+const nextProject = getNextProject(projects, project);
+const casesHref = `/${locale}/projects`;
+
+const copy =
+  locale === "es"
+    ? {
+        back: "Volver a casos",
+        role: "Rol",
+        stackLabel: "Stack tecnológico del proyecto",
+        visit: "Visitar proyecto",
+        next: "Siguiente caso",
+        newTab: "se abre en una pestaña nueva",
+      }
+    : {
+        back: "Back to cases",
+        role: "Role",
+        stackLabel: "Project technology stack",
+        visit: "Visit project",
+        next: "Next case",
+        newTab: "opens in a new tab",
+      };
+---
+
+<BaseLayout
+  locale={locale}
+  currentPath={currentPath}
+  title={`${project.data.title} · Isaías Cordero`}
+  description={project.data.excerpt}
+  canonicalPath={currentPath}
+>
+  <article class="case">
+    <a href={casesHref} class="case__back">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M19 12H5"></path>
+        <path d="m11 6-6 6 6 6"></path>
+      </svg>
+      {copy.back}
+    </a>
+
+    <header class="case__header">
+      <h1 id="page-title" class="title-h1 title-bar case__title">
+        {project.data.title}
+      </h1>
+      <p class="case__lead">{project.data.excerpt}</p>
+    </header>
+
+    <div
+      class:list={[
+        "case-cover",
+        `case-cover--${getProjectTone(project)}`,
+        "case__hero",
+      ]}
+      aria-hidden="true"
+    >
+      <div class="case-cover__art">
+        <div class="case-cover__grid"></div>
+        <div class="case-cover__panel case-cover__panel--main"></div>
+        <div class="case-cover__panel case-cover__panel--side"></div>
+        <div class="case-cover__line case-cover__line--a"></div>
+        <div class="case-cover__line case-cover__line--b"></div>
+        <div class="case-cover__orb"></div>
+      </div>
+    </div>
+
+    <dl class="box box--gray box-inner case__facts">
+      <div>
+        <dt class="overhead">{copy.role}</dt>
+        <dd class="case__role">{project.data.role}</dd>
+      </div>
+      <div>
+        <dt class="overhead">Stack</dt>
+        <dd>
+          <StackIconList
+            stack={project.data.stack}
+            ariaLabel={copy.stackLabel}
+          />
+        </dd>
+      </div>
+    </dl>
+
+    <div class="case-body">
+      <Content />
+    </div>
+
+    {
+      project.data.href && (
+        <a
+          class="btn case__visit"
+          href={project.data.href}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {copy.visit}
+          <span class="sr-only"> ({copy.newTab})</span>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M7 17 17 7" />
+            <path d="M8 7h9v9" />
+          </svg>
+        </a>
+      )
+    }
+
+    {
+      nextProject && (
+        <nav class="case__next" aria-label={copy.next}>
+          <a
+            class="box box--gray box-inner case__next-link"
+            href={`/${locale}/projects/${getProjectSlug(nextProject)}`}
+          >
+            <span class="case__next-title">{nextProject.data.title}</span>
+            <span class="case__next-cue">
+              {copy.next}
+              <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </span>
+          </a>
+        </nav>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<style>
+  .case__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    margin-top: -0.5rem;
+    color: var(--color-body);
+    text-decoration: none;
+  }
+
+  .case__back:hover {
+    color: var(--color-gold);
+  }
+
+  .case__back svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .case__header {
+    margin-top: 1.5rem;
+  }
+
+  .case__title {
+    max-width: 44rem;
+  }
+
+  .case__lead {
+    max-width: 40rem;
+    font-size: 1.0625rem;
+    color: var(--color-body);
+  }
+
+  .case__hero {
+    height: clamp(13rem, 30vw, 25rem);
+    margin-top: 2rem;
+  }
+
+  .case__facts {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1.875rem;
+  }
+
+  @media (width >= 48rem) {
+    .case__facts {
+      grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+      gap: 2.5rem;
+    }
+  }
+
+  .case__facts dd {
+    margin-top: 0.5rem;
+  }
+
+  .case__role {
+    color: var(--color-heading);
+  }
+
+  .case-body {
+    max-width: 34rem;
+    margin-top: 2.5rem;
+  }
+
+  .case-body :global(p) {
+    margin-top: 1rem;
+    line-height: 1.8;
+  }
+
+  .case-body :global(h2) {
+    margin-top: 2.25rem;
+    font-size: 1.25rem;
+  }
+
+  .case-body :global(h3) {
+    margin-top: 1.75rem;
+    font-size: 1.0625rem;
+  }
+
+  .case-body :global(ul),
+  .case-body :global(ol) {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .case-body :global(li) {
+    position: relative;
+    padding-left: 1rem;
+    line-height: 1.75;
+  }
+
+  .case-body :global(ul > li::before) {
+    content: "";
+    position: absolute;
+    top: 0.75em;
+    left: 0;
+    width: 0.3125rem;
+    height: 0.3125rem;
+    border-radius: 50%;
+    background: var(--color-gold);
+  }
+
+  .case-body :global(a) {
+    color: var(--color-gold);
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 219, 110, 0.4);
+  }
+
+  .case-body :global(code) {
+    border-radius: 0.375rem;
+    background: var(--color-surface-2);
+    padding: 0.1em 0.35em;
+    font-size: 0.9em;
+  }
+
+  .case__visit {
+    margin-top: 2.5rem;
+  }
+
+  .case__next {
+    margin-top: 3rem;
+  }
+
+  .case__next-link {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    color: var(--color-heading);
+    text-decoration: none;
+  }
+
+  .case__next-title {
+    font-size: 1.0625rem;
+    font-weight: 500;
+  }
+
+  .case__next-cue {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--color-gold);
+    white-space: nowrap;
+  }
+
+  .case__next-link svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    transition: transform var(--motion-soft);
+  }
+
+  .case__next-link:hover {
+    background: var(--gradient-border);
+  }
+
+  .case__next-link:hover::before {
+    background: var(--gradient-icon);
+  }
+
+  .case__next-link:hover svg {
+    transform: translateX(0.25rem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .case__next-link:hover svg {
+      transform: none;
+    }
+  }
+
+  @media (width <= 36.25rem) {
+    .case__lead {
+      font-size: 0.9375rem;
+    }
+  }
+</style>

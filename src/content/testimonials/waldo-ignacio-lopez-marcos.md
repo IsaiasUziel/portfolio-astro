@@ -3,6 +3,7 @@ published: true
 lang: es
 name: Waldo Ignacio López Marcos
 role: Director de proyectos en WANT
+avatar: /testimonials/waldo-ignacio-lopez-marcos.webp
 linkedin: https://www.linkedin.com/in/waldo-ignacio-l%C3%B3pez-marcos-93940748
 relation: Waldo trabajó con Isaías en el mismo equipo
 date: Mayo 2026

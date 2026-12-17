@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("Inter is served by the site instead of relying on installed fonts", async ({
+test("Poppins is served by the site instead of relying on installed fonts", async ({
   page,
 }) => {
   const fontRequests: string[] = [];
@@ -20,12 +20,12 @@ test("Inter is served by the site instead of relying on installed fonts", async 
     return families;
   });
 
-  expect(loadedFamilies.some((family) => family.startsWith("Inter"))).toBe(
+  expect(loadedFamilies.some((family) => family.startsWith("Poppins"))).toBe(
     true,
   );
   expect(fontRequests.length).toBeGreaterThan(0);
   for (const url of fontRequests) {
     expect(new URL(url).origin).toBe(new URL(page.url()).origin);
   }
-  await expect(page.locator("body")).toHaveCSS("font-family", /^Inter/);
+  await expect(page.locator("body")).toHaveCSS("font-family", /^Poppins/);
 });

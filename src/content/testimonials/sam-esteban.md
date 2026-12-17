@@ -3,6 +3,7 @@ published: true
 lang: es
 name: Sam Esteban
 role: Desarrollador Front-End
+avatar: /testimonials/sam-esteban.webp
 linkedin: https://www.linkedin.com/in/sam-esteban/
 relation: Sam era supervisado por Isaías
 date: Mayo 2026

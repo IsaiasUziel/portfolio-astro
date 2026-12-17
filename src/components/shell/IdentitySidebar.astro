@@ -5,220 +5,255 @@ interface Props {
   locale: Locale;
   name: string;
   headline: string;
-  location?: string;
-  email?: string;
-  linkedin?: string;
+  location: string;
+  email: string;
+  linkedin: string;
 }
 
 const { locale, name, headline, location, email, linkedin } = Astro.props;
-const avatarSource = "/avatar/my-avatar.webp";
 
-const labels = {
-  location: locale === "es" ? "Ubicación" : "Location",
-  email: "Email",
-  linkedin: "LinkedIn",
-  showContacts: locale === "es" ? "Mostrar contacto" : "Show Contacts",
-  hideContacts: locale === "es" ? "Ocultar contacto" : "Hide Contacts",
-};
+const [emailUser, emailDomain] = email.split("@");
+const linkedinHandle = new URL(linkedin).pathname.replace(/^\/|\/$/g, "");
+const resumeUrl =
+  locale === "es"
+    ? "https://resume.icordero.dev/"
+    : "https://resume.icordero.dev/en/";
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}`;
+
+const labels =
+  locale === "es"
+    ? {
+        identity: "Identidad profesional",
+        photo: `Foto de ${name}`,
+        location: "Ubicación",
+        resume: "Currículum",
+        showContacts: "Mostrar contacto",
+        hideContacts: "Ocultar contacto",
+        newTab: "se abre en una pestaña nueva",
+      }
+    : {
+        identity: "Professional identity",
+        photo: `Photo of ${name}`,
+        location: "Location",
+        resume: "Resume",
+        showContacts: "Show contacts",
+        hideContacts: "Hide contacts",
+        newTab: "opens in a new tab",
+      };
 ---
 
 <aside
-  class="identity-sidebar panel sticky-column relative flex flex-col py-7 px-4 text-center lg:sticky lg:top-6 lg:items-center lg:py-9 lg:px-6"
-  aria-label={locale === "es"
-    ? "Identidad profesional"
-    : "Professional identity"}
+  class="sidebar box-outer"
+  aria-label={labels.identity}
   data-identity-sidebar
 >
-  <button
-    class="contacts-toggle absolute right-0 top-0 inline-flex items-center gap-2 rounded-bl-xl rounded-tr-panel border-b border-l border-brand-soft/35 bg-surface-panel px-4 py-2 text-xs font-medium text-brand-strong shadow-[0_12px_28px_rgba(255,188,94,0.12)] transition-colors hover:text-brand-soft lg:hidden"
-    type="button"
-    aria-expanded="false"
-    aria-controls="identity-additional-info identity-social-links"
-    data-contacts-toggle
-    data-show-label={labels.showContacts}
-    data-hide-label={labels.hideContacts}
-  >
-    <span data-contacts-label>{labels.showContacts}</span>
-    <svg
-      class="contacts-toggle__icon"
-      xmlns="http://www.w3.org/2000/svg"
-      width="13"
-      height="13"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <path d="m6 9 6 6 6-6"></path>
-    </svg>
-  </button>
-
-  <div
-    class="identity-base flex items-center gap-5 text-left lg:flex-col lg:text-center"
-  >
-    <div
-      class="avatar-wrap h-28 w-28 shrink-0 overflow-hidden rounded-[1.75rem] lg:h-44 lg:w-44 lg:rounded-full"
-    >
+  <div class="sidebar__base">
+    <figure class="avatar-box">
       <img
-        src={avatarSource}
-        width="176"
-        height="176"
-        alt={locale === "es" ? `Avatar de ${name}` : `${name} avatar`}
-        class="h-full w-full object-cover object-top"
+        class="avatar-box__photo"
+        src="/avatar/my-avatar.webp"
+        width="400"
+        height="400"
+        alt={labels.photo}
         loading="eager"
         decoding="async"
         fetchpriority="high"
       />
+      <img
+        class="avatar-box__memoji"
+        src="/avatar/my-avatar-memoji.webp"
+        width="420"
+        height="420"
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+
+    <div class="sidebar__identity">
+      <p class="sidebar__name">{name}</p>
+      <p class="badge">{headline}</p>
     </div>
 
-    <div class="min-w-0">
-      <h2 class="text-[1.5rem] font-semibold leading-tight text-text-primary">
-        {name}
-      </h2>
-      <span
-        class="mt-3 inline-block rounded-lg border border-border-soft px-4 py-1.5 text-xs font-light bg-secondary text-text-muted"
+    <button
+      class="btn btn--small sidebar__toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="identity-additional-info"
+      data-contacts-toggle
+      data-show-label={labels.showContacts}
+      data-hide-label={labels.hideContacts}
+    >
+      <span class="sidebar__toggle-label" data-contacts-label
+        >{labels.showContacts}</span
       >
-        {headline}
-      </span>
-    </div>
+      <svg
+        class="sidebar__toggle-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m6 9 6 6 6-6"></path>
+      </svg>
+    </button>
   </div>
 
-  {
-    (location || email || linkedin) && (
-      <div
-        id="identity-additional-info"
-        class="identity-additional mt-6 flex w-full flex-col gap-1 border-t border-border-soft pt-6"
-        data-contacts-panel
-      >
-        {location && (
-          <a
-            href="https://www.google.com/maps/place/Rengo,+O'Higgins/@-34.3978459,-70.8662737,5485m/data=!3m2!1e3!4b1!4m6!3m5!1s0x9664a6a965f4a0a7:0xd63f49b13ce13e5f!8m2!3d-34.4028433!4d-70.8608394!16s%2Fm%2F025t6cm?entry=ttu&g_ep=EgoyMDI2MDUwMi4wIKXMDSoASAFQAw%3D%3D"
-            class="contact-row flex items-center gap-3 rounded-xl py-2.5"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <div class="icon-box">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="15"
-                height="15"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.75"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-                class="text-brand-soft"
-              >
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-            </div>
-            <div class="text-left space-y-1">
-              <p class="text-xs uppercase tracking-widest text-text-muted">
-                {labels.location}
-              </p>
-              <p class="text-sm text-text-secondary">{location}</p>
-            </div>
-          </a>
-        )}
-
-        {email && (
-          <a
-            href={`mailto:${email}`}
-            class="contact-row flex items-center gap-3 rounded-xl py-2.5 transition-colors hover:text-brand-strong"
-          >
-            <div class="icon-box">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="15"
-                height="15"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.75"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-                class="text-brand-soft"
-              >
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                <polyline points="22,6 12,13 2,6" />
-              </svg>
-            </div>
-            <div class="text-left space-y-1">
-              <p class="text-xs uppercase tracking-widest text-text-muted">
-                {labels.email}
-              </p>
-              <p class="text-sm text-text-secondary">{email}</p>
-            </div>
-          </a>
-        )}
-      </div>
-    )
-  }
-
   <div
-    id="identity-social-links"
-    class="identity-social mt-6 flex items-center justify-center gap-4 pb-2"
+    id="identity-additional-info"
+    class="sidebar__more"
     data-contacts-panel
   >
-    {
-      linkedin && (
+    <div class="sidebar__more-inner">
+      <div class="separation"></div>
+      <ul class="details">
+        <li class="details__item">
+          <span class="box box--gray icon-box" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="2.5"></rect>
+              <path d="m4 7 8 6 8-6"></path>
+            </svg>
+          </span>
+          <div class="details__info">
+            <span class="overhead">Email</span>
+            <a class="details__value" href={`mailto:${email}`}
+              >{emailUser}@<wbr />{emailDomain}</a
+            >
+          </div>
+        </li>
+        <li class="details__item">
+          <span class="box box--gray icon-box" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+              <path d="M8 10.5V16"></path>
+              <path d="M8 7.5v.01"></path>
+              <path d="M12 16v-3.25a2.25 2.25 0 0 1 4.5 0V16"></path>
+              <path d="M12 10.5V16"></path>
+            </svg>
+          </span>
+          <div class="details__info">
+            <span class="overhead">LinkedIn</span>
+            <a
+              class="details__value"
+              href={linkedin}
+              target="_blank"
+              rel="noreferrer me"
+              >{linkedinHandle}<span class="sr-only"> ({labels.newTab})</span
+              ></a
+            >
+          </div>
+        </li>
+        <li class="details__item">
+          <span class="box box--gray icon-box" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"
+              ></path>
+              <path d="M14 3v5h5"></path>
+              <path d="M9 13h6"></path>
+              <path d="M9 17h4"></path>
+            </svg>
+          </span>
+          <div class="details__info">
+            <span class="overhead">{labels.resume}</span>
+            <a
+              class="details__value"
+              href={resumeUrl}
+              target="_blank"
+              rel="noreferrer"
+              >resume.<wbr />icordero.dev<span class="sr-only">
+                ({labels.newTab})</span
+              ></a
+            >
+          </div>
+        </li>
+        <li class="details__item">
+          <span class="box box--gray icon-box" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M19 10c0 5.5-7 11-7 11s-7-5.5-7-11a7 7 0 0 1 14 0z"
+              ></path>
+              <circle cx="12" cy="10" r="2.5"></circle>
+            </svg>
+          </span>
+          <div class="details__info">
+            <span class="overhead">{labels.location}</span>
+            <a
+              class="details__value"
+              href={mapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              >{location}<span class="sr-only"> ({labels.newTab})</span></a
+            >
+          </div>
+        </li>
+      </ul>
+
+      <div class="separation sidebar__compact-only"></div>
+
+      <div id="identity-social-links" class="social">
         <a
+          class="social__link"
           href={linkedin}
           target="_blank"
           rel="noreferrer me"
-          class="social-btn flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:text-brand-soft"
           aria-label="LinkedIn"
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            aria-hidden="true"
-            class="text-text-muted"
-          >
-            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-            <rect x="2" y="9" width="4" height="12" />
-            <circle cx="4" cy="4" r="2" />
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"
+            ></path>
           </svg>
         </a>
-      )
-    }
-    <a
-      href="https://github.com/isaiasuziel"
-      target="_blank"
-      rel="noreferrer"
-      class="social-btn flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:text-brand-soft"
-      aria-label="GitHub"
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="currentColor"
-        aria-hidden="true"
-        class="text-text-muted"
-      >
-        <path
-          d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
-        ></path>
-      </svg>
-    </a>
+        <a
+          class="social__link"
+          href="https://github.com/isaiasuziel"
+          target="_blank"
+          rel="noreferrer me"
+          aria-label="GitHub"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"
+            ></path>
+          </svg>
+        </a>
+      </div>
+    </div>
   </div>
 </aside>
 
 <script>
   let identityController: AbortController | null = null;
-  let stickyRaf = 0;
 
   document.addEventListener("astro:page-load", () => {
     identityController?.abort();
@@ -227,36 +262,12 @@ const labels = {
     const sidebar = document.querySelector<HTMLElement>(
       "[data-identity-sidebar]",
     );
-    const toggle = document.querySelector<HTMLButtonElement>(
+    const toggle = sidebar?.querySelector<HTMLButtonElement>(
       "[data-contacts-toggle]",
     );
-    const label = document.querySelector<HTMLElement>("[data-contacts-label]");
+    const label = toggle?.querySelector<HTMLElement>("[data-contacts-label]");
 
-    if (!sidebar) return;
-
-    const updateStickyState = () => {
-      stickyRaf = 0;
-      sidebar.toggleAttribute(
-        "data-sticky-active",
-        window.scrollY > 24 && window.matchMedia("(min-width: 1024px)").matches,
-      );
-    };
-
-    const requestStickyUpdate = () => {
-      if (stickyRaf) return;
-      stickyRaf = window.requestAnimationFrame(updateStickyState);
-    };
-
-    updateStickyState();
-    window.addEventListener("scroll", requestStickyUpdate, {
-      passive: true,
-      signal: identityController.signal,
-    });
-    window.addEventListener("resize", requestStickyUpdate, {
-      signal: identityController.signal,
-    });
-
-    if (!toggle || !label) return;
+    if (!sidebar || !toggle || !label) return;
 
     toggle.addEventListener(
       "click",
@@ -273,78 +284,275 @@ const labels = {
 </script>
 
 <style>
-  .identity-sidebar {
+  .sidebar {
+    padding: 1.875rem;
+  }
+
+  .sidebar__base {
+    text-align: center;
+  }
+
+  .avatar-box {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1;
+    margin: 1.875rem 1.875rem 1.25rem;
+    border-radius: var(--radius-2xl);
+    background: var(--gradient-gray);
+    box-shadow: var(--shadow-30);
+  }
+
+  .avatar-box img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     transition:
-      transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
-      box-shadow 260ms ease;
+      opacity 450ms var(--ease-out-expo),
+      transform 600ms var(--ease-out-expo);
   }
 
-  @media (width >= 64rem) {
-    .identity-sidebar[data-sticky-active] {
-      transform: translateY(0.35rem);
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.18);
-    }
+  .avatar-box__photo {
+    object-fit: cover;
+    object-position: top;
   }
 
-  @media (width < 64rem) {
-    .identity-sidebar {
-      padding: 1.85rem 1.9rem;
-      overflow: hidden;
-    }
+  .avatar-box__memoji {
+    object-fit: contain;
+    object-position: bottom;
+    opacity: 0;
+    transform: translateY(6%) scale(0.96);
+  }
 
-    .identity-additional,
-    .identity-social {
-      max-height: 0;
+  .sidebar:focus-within .avatar-box__photo {
+    opacity: 0;
+  }
+
+  .sidebar:focus-within .avatar-box__memoji {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (hover: hover) {
+    .avatar-box:hover .avatar-box__photo {
       opacity: 0;
-      overflow: hidden;
-      padding-top: 0;
-      margin-top: 0;
-      border-top-color: transparent;
-      transform: translateY(-0.5rem);
-      visibility: hidden;
-      transition:
-        max-height 300ms cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 220ms ease,
-        transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
-        margin-top 300ms ease,
-        padding-top 300ms ease,
-        border-color 300ms ease,
-        visibility 300ms;
     }
 
-    .identity-sidebar[data-contacts-open] .identity-additional {
-      max-height: 24rem;
+    .avatar-box:hover .avatar-box__memoji {
       opacity: 1;
-      visibility: visible;
-      padding-top: 1.5rem;
-      margin-top: 1.5rem;
-      border-top-color: var(--color-border-soft);
-      transform: translateY(0);
-    }
-
-    .identity-sidebar[data-contacts-open] .identity-social {
-      max-height: 8rem;
-      opacity: 1;
-      visibility: visible;
-      padding-top: 1.5rem;
-      margin-top: 1.5rem;
-      border-top-color: var(--color-border-soft);
-      transform: translateY(0);
-    }
-
-    .identity-sidebar[data-contacts-open] .contacts-toggle__icon {
-      transform: rotate(180deg);
+      transform: none;
     }
   }
 
-  .contacts-toggle__icon {
+  @media (prefers-reduced-motion: reduce) {
+    .avatar-box img {
+      transition: opacity 120ms linear;
+    }
+
+    .avatar-box__memoji {
+      transform: none;
+    }
+  }
+
+  .sidebar__name {
+    margin-bottom: 1rem;
+    font-size: 1.625rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--color-heading);
+    text-wrap: balance;
+  }
+
+  .sidebar__toggle {
+    display: none;
+  }
+
+  .sidebar__toggle-icon {
     transition: transform var(--motion-soft);
   }
 
-  .avatar-wrap {
-    background: linear-gradient(137.84deg, #3f3f40 2.69%, #303030 93.75%);
-    box-shadow:
-      8px 8px 20px #ffdb6e2b,
-      -3px -3px 10px #ffffff36;
+  .sidebar[data-contacts-open] .sidebar__toggle-icon {
+    transform: rotate(180deg);
+  }
+
+  .details {
+    display: grid;
+    gap: 1.75rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .details__item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .details__info {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.5;
+  }
+
+  .details__value {
+    display: block;
+    margin-top: 0.125rem;
+    font-size: 0.875rem;
+    color: var(--color-heading);
+    overflow-wrap: break-word;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+  }
+
+  .details__value:hover {
+    color: var(--color-gold);
+    text-decoration-color: currentColor;
+  }
+
+  .social {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .social__link {
+    display: inline-grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-sm);
+    color: var(--color-heading);
+    opacity: 0.6;
+  }
+
+  .social__link:hover {
+    opacity: 1;
+    color: var(--color-gold);
+  }
+
+  .social__link svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .sidebar__compact-only {
+    display: none;
+  }
+
+  @media (width < 75rem) {
+    .sidebar__base {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      text-align: left;
+    }
+
+    .avatar-box {
+      flex-shrink: 0;
+      width: 7.5rem;
+      margin: 0;
+    }
+
+    .sidebar__identity {
+      min-width: 0;
+    }
+
+    .sidebar__toggle {
+      display: inline-flex;
+      position: absolute;
+      top: 0;
+      right: 0;
+      border-start-start-radius: 0;
+      border-end-end-radius: 0;
+      border-start-end-radius: var(--radius-xl);
+    }
+
+    .sidebar__more {
+      display: grid;
+      grid-template-rows: 0fr;
+      visibility: hidden;
+      transition:
+        grid-template-rows 350ms var(--ease-out-expo),
+        visibility 0s linear 350ms;
+    }
+
+    .sidebar[data-contacts-open] .sidebar__more {
+      grid-template-rows: 1fr;
+      visibility: visible;
+      transition:
+        grid-template-rows 350ms var(--ease-out-expo),
+        visibility 0s;
+    }
+
+    .sidebar__more-inner {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .details {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem 1rem;
+      margin-bottom: 0;
+    }
+
+    .sidebar__compact-only {
+      display: block;
+    }
+
+    .social {
+      justify-content: flex-start;
+      margin-left: -0.5rem;
+    }
+  }
+
+  @media (width < 48rem) {
+    .details {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (width <= 36.25rem) {
+    .sidebar {
+      padding: 1rem;
+    }
+
+    .sidebar__base {
+      gap: 1rem;
+    }
+
+    .avatar-box {
+      width: 5rem;
+      border-radius: var(--radius-xl);
+    }
+
+    .sidebar__name {
+      margin-bottom: 0.625rem;
+      font-size: 1.0625rem;
+    }
+
+    .badge {
+      padding: 0.375rem 0.75rem;
+      font-size: 0.75rem;
+    }
+
+    .sidebar__toggle-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .details {
+      gap: 0.9375rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sidebar__more,
+    .sidebar[data-contacts-open] .sidebar__more {
+      transition: none;
+    }
   }
 </style>

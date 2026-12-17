@@ -12,7 +12,7 @@ interface Props {
   quoteLang: Locale;
   relation: string;
   initials: string;
-  gradient: string;
+  avatar?: string;
 }
 
 const {
@@ -26,105 +26,263 @@ const {
   quoteLang,
   relation,
   initials,
-  gradient,
+  avatar,
 } = Astro.props;
 const titleId = `${id}-title`;
-const linkedinHref = String(linkedin);
 const contentLang = quoteLang === locale ? undefined : quoteLang;
+const labels =
+  locale === "es"
+    ? { close: "Cerrar", profile: "Perfil de LinkedIn" }
+    : { close: "Close", profile: "LinkedIn profile" };
 ---
 
 <dialog
   id={id}
-  class="testimonial-modal m-0 h-dvh max-h-none w-full max-w-none items-center justify-center overscroll-contain bg-black/70 p-4 text-text-primary backdrop-blur-sm open:flex backdrop:bg-transparent"
+  class="testimonial-modal"
   aria-labelledby={titleId}
   data-testimonial-modal
 >
-  <div
-    class="testimonial-modal-card relative flex max-h-[calc(100dvh-2rem)] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-border-soft bg-surface-elevated p-8 focus:outline-none"
-    tabindex="-1"
-    data-testimonial-modal-card
-  >
+  <div class="popup" tabindex="-1" data-testimonial-modal-card>
     <button
       type="button"
-      class="testimonial-modal-close absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full border border-border-soft text-text-muted transition-colors hover:border-brand-soft/40 hover:text-text-primary"
-      aria-label={locale === "es" ? "Cerrar" : "Close"}
+      class="popup__close"
+      aria-label={labels.close}
       data-testimonial-modal-close
     >
       <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="14"
-        height="14"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        stroke-width="2"
+        stroke-width="1.75"
         stroke-linecap="round"
         stroke-linejoin="round"
         aria-hidden="true"
       >
-        <line x1="18" y1="6" x2="6" y2="18"></line>
-        <line x1="6" y1="6" x2="18" y2="18"></line>
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
       </svg>
     </button>
 
-    <div class="mb-6 flex items-start gap-5">
-      <div
-        class="flex size-14 tracking-wider lg:size-20 shrink-0 items-center justify-center rounded-2xl text-lg font-bold text-white"
-        style={`background: ${gradient}`}
-        aria-hidden="true"
-      >
-        {initials}
-      </div>
-      <div>
-        <h3 id={titleId} class="text-lg font-bold text-text-primary">
+    <div class="popup__head">
+      <figure class="popup__avatar" aria-hidden="true">
+        {
+          avatar ? (
+            <img
+              src={avatar}
+              width="160"
+              height="160"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+          ) : (
+            <span>{initials}</span>
+          )
+        }
+      </figure>
+      <div class="popup__who">
+        <h3 id={titleId} class="popup__name">
           <a
-            href={linkedinHref}
+            href={linkedin}
             target="_blank"
             rel="noreferrer noopener"
-            aria-label={`${name} · ${locale === "es" ? "Perfil de LinkedIn" : "LinkedIn profile"}`}
-            class="inline-flex items-center gap-1.5 transition-colors hover:text-brand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-soft/70 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+            aria-label={`${name} · ${labels.profile}`}
           >
-            <span>{name}</span>
+            {name}
             <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="13"
-              height="13"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="2"
+              stroke-width="1.75"
               stroke-linecap="round"
               stroke-linejoin="round"
               aria-hidden="true"
             >
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
-              ></path>
-              <polyline points="15,3 21,3 21,9"></polyline>
-              <line x1="10" y1="14" x2="21" y2="3"></line>
+              <path d="M7 17 17 7"></path>
+              <path d="M8 7h9v9"></path>
             </svg>
           </a>
         </h3>
-        <p class="mt-0.5 text-xs text-text-muted">{role}</p>
-        <p class="mt-2 text-sm text-brand-soft" lang={contentLang}>{date}</p>
-      </div>
-    </div>
-    <div class="relative min-h-0 flex-1 grid">
-      <div
-        class="absolute right-0 top-0 mb-3 -translate-y-2/5 text-[8rem] font-bold leading-none text-brand-soft/20 opacity-20 pointer-events-none"
-        aria-hidden="true"
-      >
-        ❝
-      </div>
-      <div class="relative overflow-y-auto pr-2 pt-3">
-        <blockquote
-          class="whitespace-pre-line text-sm leading-relaxed text-text-secondary"
-          lang={contentLang}
-        >
-          {quote}
-        </blockquote>
+        <p class="popup__role">{role}</p>
+        <p class="popup__date" lang={contentLang}>{date}</p>
       </div>
     </div>
 
-    <p class="mt-5 text-xs text-text-muted" lang={contentLang}>{relation}</p>
+    <div class="popup__body">
+      <blockquote class="popup__quote" lang={contentLang}>{quote}</blockquote>
+    </div>
+
+    <p class="popup__relation" lang={contentLang}>{relation}</p>
   </div>
 </dialog>
+
+<style>
+  .testimonial-modal {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 1rem;
+    overscroll-behavior: contain;
+    background: rgba(10, 11, 17, 0.72);
+    color: var(--color-body);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .testimonial-modal[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .testimonial-modal::backdrop {
+    background: transparent;
+  }
+
+  .popup {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 42rem;
+    max-height: calc(100dvh - 2rem);
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-xl);
+    background: var(--color-surface-1);
+    box-shadow: var(--shadow-40);
+    padding: 1.875rem;
+  }
+
+  .popup:focus {
+    outline: none;
+  }
+
+  .popup__close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-sm);
+    color: var(--color-muted);
+    cursor: pointer;
+    transition:
+      color var(--motion-fast),
+      background-color var(--motion-fast);
+  }
+
+  .popup__close:hover {
+    background: var(--color-surface-2);
+    color: var(--color-heading);
+  }
+
+  .popup__close svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .popup__head {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding-right: 2.5rem;
+  }
+
+  .popup__avatar {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 5rem;
+    height: 5rem;
+    overflow: hidden;
+    border-radius: 1.125rem;
+    background: var(--gradient-gray);
+    box-shadow: var(--shadow-30);
+    font-weight: 600;
+    color: var(--color-heading);
+  }
+
+  .popup__avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .popup__who {
+    min-width: 0;
+  }
+
+  .popup__name {
+    font-size: 1.125rem;
+  }
+
+  .popup__name a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .popup__name a:hover {
+    color: var(--color-gold);
+  }
+
+  .popup__name svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  .popup__role {
+    margin-top: 0.125rem;
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+  }
+
+  .popup__date {
+    margin-top: 0.375rem;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--color-gold);
+  }
+
+  .popup__body {
+    min-height: 0;
+    margin-top: 1.5rem;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+  }
+
+  .popup__quote {
+    white-space: pre-line;
+  }
+
+  .popup__relation {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-line);
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+  }
+
+  @media (width <= 36.25rem) {
+    .popup {
+      padding: 1.25rem;
+    }
+
+    .popup__head {
+      gap: 0.875rem;
+    }
+
+    .popup__avatar {
+      width: 3.75rem;
+      height: 3.75rem;
+      border-radius: var(--radius-md);
+    }
+  }
+</style>

@@ -3,10 +3,11 @@ import Analytics from "@vercel/analytics/astro";
 import { Font } from "astro:assets";
 import { ClientRouter } from "astro:transitions";
 
-import { getProfile } from "../lib/content/loaders";
+import IdentitySidebar from "../components/shell/IdentitySidebar.astro";
+import Nav from "../components/shell/Nav.astro";
+import { getContact, getProfile } from "../lib/content/loaders";
 import { getTranslatedPath, toDefaultLocaleRoot } from "../lib/i18n";
 import type { Locale } from "../lib/i18n";
-import LanguageSwitcher from "../components/ui/LanguageSwitcher.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -15,7 +16,6 @@ interface Props {
   title: string;
   description: string;
   canonicalPath: string;
-  pageHeading: string;
   kind?: "page" | "not-found";
 }
 
@@ -25,12 +25,13 @@ const {
   title,
   description,
   canonicalPath,
-  pageHeading,
   kind = "page",
 } = Astro.props;
 const isNotFound = kind === "not-found";
-const profile = await getProfile(locale);
-const hasTabs = Astro.slots.has("panel-tabs");
+const [profile, contact] = await Promise.all([
+  getProfile(locale),
+  getContact(locale),
+]);
 const canonical = new URL(canonicalPath, Astro.site);
 const spanishPath = toDefaultLocaleRoot(
   getTranslatedPath(currentPath, locale, "es"),
@@ -49,9 +50,6 @@ const socialImageAlt =
   locale === "es"
     ? "Vista previa del portfolio de Isaías Cordero"
     : "Preview of Isaías Cordero portfolio";
-const normalizedCurrentPath =
-  new URL(currentPath, Astro.site).pathname.replace(/\/$/, "") || "/";
-const isHomePage = ["/en", "/es", "/"].includes(normalizedCurrentPath);
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -102,11 +100,11 @@ const structuredData = {
 };
 ---
 
-<html lang={locale} class="bg-surface-canvas text-text-primary">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <Font cssVariable="--font-inter" preload />
+    <Font cssVariable="--font-poppins" preload />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link
@@ -167,52 +165,38 @@ const structuredData = {
     }
     <ClientRouter />
   </head>
-  <body class:list={[hasTabs && "pb-20 lg:pb-0"]}>
+  <body>
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:bg-brand-strong focus:px-4 focus:py-2 focus:text-text-inverse"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-gold focus:px-4 focus:py-2 focus:font-medium focus:text-ink"
     >
       {locale === "es" ? "Saltar al contenido" : "Skip to content"}
     </a>
 
-    <div class="mx-auto max-w-304 px-4 pt-4 lg:px-6">
-      <div class="flex min-h-5 justify-end">
-        {
-          !isNotFound && (
-            <LanguageSwitcher locale={locale} currentPath={currentPath} />
-          )
-        }
-      </div>
-    </div>
-
-    <div class="shell-grid">
-      <header>
-        <slot name="sidebar" />
+    <div class="shell">
+      <header class="shell__aside">
+        <IdentitySidebar
+          locale={locale}
+          name={profile.data.name}
+          headline={profile.data.headline}
+          location={profile.data.location}
+          email={contact.data.email}
+          linkedin={contact.data.linkedin}
+        />
       </header>
       <main
         id="main-content"
         transition:name="main-panel"
         transition:animate="slide"
-        class="panel relative min-h-[68vh] overflow-hidden"
+        class="box-outer min-w-0"
         aria-labelledby="page-title"
       >
-        {
-          !isHomePage && !isNotFound && (
-            <h1 id="page-title" class="sr-only">
-              {pageHeading}
-            </h1>
-          )
-        }
-        {
-          hasTabs && (
-            <div class="fixed inset-x-0 bottom-0 z-[var(--z-nav)] flex h-16 items-center justify-center rounded-t-[1.25rem] border-t border-border-soft bg-secondary px-4 shadow-[0_-12px_34px_rgba(0,0,0,0.38)] backdrop-blur-md lg:absolute lg:inset-x-auto lg:bottom-auto lg:right-0 lg:top-0 lg:h-16 lg:rounded-bl-[20px] lg:rounded-tr-[var(--radius-panel)] lg:rounded-tl-none lg:border-b lg:border-l lg:border-r-0 lg:border-t-0 lg:px-9.5 lg:shadow-none lg:backdrop-blur-none">
-              <slot name="panel-tabs" />
-            </div>
-          )
-        }
-        <div class={isHomePage ? undefined : "p-5 lg:p-7"}>
-          <slot />
-        </div>
+        <Nav
+          locale={locale}
+          currentPath={currentPath}
+          showLanguage={!isNotFound}
+        />
+        <slot />
       </main>
     </div>
     <Analytics />

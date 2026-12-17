@@ -84,6 +84,7 @@ const testimonials = defineCollection({
     lang: localeSchema,
     name: z.string(),
     role: z.string(),
+    avatar: z.string().startsWith('/testimonials/').optional(),
     linkedin: z.url(),
     relation: z.string(),
     date: z.string(),
