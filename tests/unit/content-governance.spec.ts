@@ -141,8 +141,8 @@ describe('source and analytics governance checks', () => {
 
     expect(profileEs).toContain('name: Isaías Cordero');
     expect(profileEn).toContain('name: Isaías Cordero');
-    expect(profileEs).toContain('headline: Ingeniero de Software');
-    expect(profileEn).toContain('headline: Software engineer');
+    expect(profileEs).toContain('headline: Senior Software Engineer');
+    expect(profileEn).toContain('headline: Senior Software Engineer');
     expect(profileEs).toContain('location: Rengo, Chile');
     expect(profileEn).toContain('location: Rengo, Chile');
 
@@ -152,6 +152,31 @@ describe('source and analytics governance checks', () => {
       expect(contactFile).toContain('website: https://icordero.dev');
       expect(contactFile).not.toContain('phone:');
     }
+  });
+
+  it('keeps the job title in profile content so every surface shows the same one', async () => {
+    const rootDir = globalThis.process.cwd();
+    const profileDir = path.join(rootDir, 'src', 'content', 'profile');
+    const headlines = await Promise.all(
+      ['es', 'en'].map(async (locale) => {
+        const profile = await readFile(path.join(profileDir, locale, 'index.md'), 'utf-8');
+        return /^headline:\s*(.+)$/mu.exec(profile)?.[1]?.trim() ?? '';
+      }),
+    );
+
+    expect(headlines.every(Boolean)).toBe(true);
+
+    const sourceFiles = (await listSourceFiles(path.join(rootDir, 'src'))).filter((file) => !file.startsWith(profileDir));
+    const filesRepeatingTitle: string[] = [];
+
+    for (const file of sourceFiles) {
+      const content = await readFile(file, 'utf-8');
+      if (headlines.some((headline) => content.includes(headline))) {
+        filesRepeatingTitle.push(path.relative(rootDir, file));
+      }
+    }
+
+    expect(filesRepeatingTitle).toEqual([]);
   });
 
   it('enforces Vercel-only analytics and blocks banned tracking integrations', async () => {

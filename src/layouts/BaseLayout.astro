@@ -2,6 +2,7 @@
 import Analytics from "@vercel/analytics/astro";
 import { ClientRouter } from "astro:transitions";
 
+import { getProfile } from "../lib/content/loaders";
 import { getTranslatedPath, toDefaultLocaleRoot } from "../lib/i18n";
 import type { Locale } from "../lib/i18n";
 import LanguageSwitcher from "../components/ui/LanguageSwitcher.astro";
@@ -27,6 +28,7 @@ const {
   kind = "page",
 } = Astro.props;
 const isNotFound = kind === "not-found";
+const profile = await getProfile(locale);
 const hasTabs = Astro.slots.has("panel-tabs");
 const canonical = new URL(canonicalPath, Astro.site);
 const spanishPath = toDefaultLocaleRoot(
@@ -55,9 +57,9 @@ const structuredData = {
     {
       "@type": "Person",
       "@id": new URL("/#person", Astro.site).toString(),
-      name: "Isaías Cordero",
+      name: profile.data.name,
       url: new URL("/", Astro.site).toString(),
-      jobTitle: "Senior Software Engineer",
+      jobTitle: profile.data.headline,
       knowsAbout: [
         "Frontend Architecture",
         "Software Engineering",
