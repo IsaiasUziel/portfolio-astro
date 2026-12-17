@@ -187,11 +187,6 @@ function getPopoverId(index: number): string {
 }
 
 <script>
-  // Module script — runs once per page lifecycle.
-  // astro:page-load fires on initial load + after every View Transition swap.
-  // click listeners attach to fresh DOM nodes each time → no accumulation.
-  // keydown lives on document (persists) → AbortController at module scope cleans it up.
-  let escAc: AbortController | null = null;
   let resizeAc: AbortController | null = null;
 
   document.addEventListener("astro:page-load", () => {
@@ -204,7 +199,6 @@ function getPopoverId(index: number): string {
     const slides = Array.from(
       document.querySelectorAll<HTMLElement>(".testimonial-slide"),
     );
-    let lastFocused: HTMLElement | null = null;
     let isPointerDown = false;
     let isDraggingSlider = false;
     let suppressNextClick = false;
@@ -397,102 +391,79 @@ function getPopoverId(index: number): string {
         });
     }
 
-    function getModalFromTrigger(trigger: HTMLElement) {
-      const targetId = trigger.getAttribute("data-modal-target");
-      if (!targetId) return null;
+    let returnFocusTo: HTMLElement | null = null;
 
-      return document.getElementById(targetId);
+    function getModalCard(modal: HTMLDialogElement) {
+      return modal.querySelector<HTMLElement>("[data-testimonial-modal-card]");
     }
 
-    function getOpenModal() {
-      return document.querySelector<HTMLElement>(
-        "[data-testimonial-modal]:not(.hidden)",
-      );
-    }
+    function openModal(modal: HTMLDialogElement, trigger: HTMLElement) {
+      if (modal.open) return;
 
-    function openModal(modal: HTMLElement) {
-      lastFocused =
-        document.activeElement instanceof HTMLElement
-          ? document.activeElement
-          : null;
+      returnFocusTo = trigger;
+      modal.showModal();
 
-      const card = modal.querySelector<HTMLElement>(
-        "[data-testimonial-modal-card]",
-      );
+      const card = getModalCard(modal);
       if (!card) return;
 
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
       card.style.animation =
         "modal-enter 280ms cubic-bezier(0.16, 1, 0.3, 1) both";
-      card.setAttribute("tabindex", "-1");
       card.focus();
     }
 
-    function hideModal(modal: HTMLElement) {
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-      lastFocused?.focus();
-    }
+    function closeModal(modal: HTMLDialogElement) {
+      if (!modal.open || modal.dataset.closing === "true") return;
 
-    function closeModal(modal: HTMLElement) {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        hideModal(modal);
+      const card = getModalCard(modal);
+      if (
+        !card ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        modal.close();
         return;
       }
 
-      const card = modal.querySelector<HTMLElement>(
-        "[data-testimonial-modal-card]",
-      );
-      if (!card) {
-        hideModal(modal);
-        return;
-      }
-
+      modal.dataset.closing = "true";
       card.style.animation = "modal-exit 200ms ease-in both";
-      card.addEventListener("animationend", () => hideModal(modal), {
-        once: true,
-      });
+      card.addEventListener(
+        "animationend",
+        () => {
+          delete modal.dataset.closing;
+          modal.close();
+        },
+        { once: true },
+      );
     }
 
-    // Triggers and modals are fresh DOM nodes on every swap → no accumulation.
     document
       .querySelectorAll<HTMLElement>(".testimonial-trigger")
       .forEach((trigger) => {
         trigger.addEventListener("click", () => {
-          const modal = getModalFromTrigger(trigger);
-          if (modal) openModal(modal);
-        });
-      });
-    document
-      .querySelectorAll<HTMLElement>("[data-testimonial-modal-close]")
-      .forEach((closeBtn) => {
-        closeBtn.addEventListener("click", () => {
-          const modal = closeBtn.closest<HTMLElement>(
-            "[data-testimonial-modal]",
+          const modal = document.getElementById(
+            trigger.dataset.modalTarget ?? "",
           );
-          if (modal) closeModal(modal);
-        });
-      });
-    document
-      .querySelectorAll<HTMLElement>("[data-testimonial-modal]")
-      .forEach((modal) => {
-        modal.addEventListener("click", (event) => {
-          if (event.target === modal) closeModal(modal);
+          if (modal instanceof HTMLDialogElement) openModal(modal, trigger);
         });
       });
 
-    // keydown lives on document → abort previous before re-registering.
-    escAc?.abort();
-    escAc = new AbortController();
-    document.addEventListener(
-      "keydown",
-      (e) => {
-        const openModalEl = getOpenModal();
-        if (e.key === "Escape" && openModalEl) closeModal(openModalEl);
-      },
-      { signal: escAc.signal },
-    );
+    document
+      .querySelectorAll<HTMLDialogElement>("dialog[data-testimonial-modal]")
+      .forEach((modal) => {
+        modal.addEventListener("cancel", (event) => {
+          event.preventDefault();
+          closeModal(modal);
+        });
+        modal.addEventListener("close", () => {
+          returnFocusTo?.focus();
+          returnFocusTo = null;
+        });
+        modal.addEventListener("click", (event) => {
+          if (event.target === modal) closeModal(modal);
+        });
+        modal
+          .querySelector<HTMLElement>("[data-testimonial-modal-close]")
+          ?.addEventListener("click", () => closeModal(modal));
+      });
   });
 </script>
 

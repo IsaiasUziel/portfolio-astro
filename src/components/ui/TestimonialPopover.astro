@@ -30,16 +30,15 @@ const titleId = `${id}-title`;
 const linkedinHref = String(linkedin);
 ---
 
-<div
+<dialog
   id={id}
-  class="testimonial-modal fixed inset-0 z-[200] hidden items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-  role="dialog"
-  aria-modal="true"
+  class="testimonial-modal m-0 h-dvh max-h-none w-full max-w-none items-center justify-center overscroll-contain bg-black/70 p-4 text-text-primary backdrop-blur-sm open:flex backdrop:bg-transparent"
   aria-labelledby={titleId}
   data-testimonial-modal
 >
   <div
-    class="testimonial-modal-card relative flex max-h-[calc(100dvh-2rem)] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-border-soft bg-surface-elevated p-8"
+    class="testimonial-modal-card relative flex max-h-[calc(100dvh-2rem)] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-border-soft bg-surface-elevated p-8 focus:outline-none"
+    tabindex="-1"
     data-testimonial-modal-card
   >
     <button
@@ -124,4 +123,4 @@ const linkedinHref = String(linkedin);
 
     <p class="mt-5 text-xs text-text-muted">{relation}</p>
   </div>
-</div>
+</dialog>

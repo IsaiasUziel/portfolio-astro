@@ -25,4 +25,33 @@ test.describe("accessibility and focus", () => {
     await expect(githubLink).toBeVisible();
     await expect(panelLinks.first()).toBeVisible();
   });
+
+  test("testimonial dialog keeps focus inside and returns it on Escape", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    const trigger = page
+      .getByRole("button", { name: /^Leer recomendación de/ })
+      .first();
+    await trigger.click();
+
+    const dialog = page.locator("dialog[open]");
+    await expect(dialog).toHaveCount(1);
+    await expect(dialog).toBeVisible();
+
+    for (let press = 0; press < 5; press += 1) {
+      await page.keyboard.press("Tab");
+      const focusEscapedDialog = await dialog.evaluate((element) => {
+        const active = element.ownerDocument.activeElement;
+        if (!active || active === element.ownerDocument.body) return false;
+        return !element.contains(active);
+      });
+      expect(focusEscapedDialog).toBe(false);
+    }
+
+    await page.keyboard.press("Escape");
+    await expect(page.locator("dialog[open]")).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+  });
 });
