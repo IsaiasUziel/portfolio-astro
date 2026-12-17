@@ -1,0 +1,94 @@
+---
+import IdentitySidebar from "../components/shell/IdentitySidebar.astro";
+import Nav from "../components/shell/Nav.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getContact, getProfile } from "../lib/content/loaders";
+
+const locale = "es" as const;
+const [profile, contact] = await Promise.all([
+  getProfile(locale),
+  getContact(locale),
+]);
+const currentPath = "/404";
+
+const primaryAction =
+  "inline-flex rounded-pill bg-brand-strong px-5 py-2.5 text-sm font-semibold text-text-inverse transition-[background-color,transform] hover:bg-brand-soft motion-safe:active:scale-[0.98]";
+const secondaryAction =
+  "inline-flex rounded-pill border border-border-strong px-5 py-2.5 text-sm font-semibold text-text-primary transition-[color,border-color,transform] hover:border-brand-soft hover:text-brand-soft motion-safe:active:scale-[0.98]";
+---
+
+<BaseLayout
+  locale={locale}
+  currentPath={currentPath}
+  title="Página no encontrada · Isaías Cordero"
+  description="La página que buscas no existe o cambió de dirección."
+  canonicalPath={currentPath}
+  pageHeading="Página no encontrada"
+  kind="not-found"
+>
+  <Fragment slot="sidebar">
+    <IdentitySidebar
+      locale={locale}
+      name={profile.data.name}
+      headline={profile.data.headline}
+      location={profile.data.location}
+      email={contact.data.email}
+      linkedin={contact.data.linkedin}
+    />
+  </Fragment>
+
+  <Fragment slot="panel-tabs">
+    <Nav locale={locale} currentPath={currentPath} />
+  </Fragment>
+
+  <div class="card">
+    <h1 id="page-title" class="text-2xl font-semibold text-text-primary">
+      Esta página no existe
+    </h1>
+    <div class="mt-4.25 h-1.25 w-10 rounded-lg brand-gradient"></div>
+    <p class="mt-6 max-w-[38rem] text-base leading-relaxed text-text-secondary">
+      Puede que el enlace esté mal escrito o que la página haya cambiado de
+      dirección.
+    </p>
+    <ul class="mt-8 flex flex-wrap items-center gap-3">
+      <li>
+        <a href="/" class={primaryAction}>
+          Ir al inicio
+        </a>
+      </li>
+      <li>
+        <a href="/es/projects" class={secondaryAction}>
+          Ver casos
+        </a>
+      </li>
+    </ul>
+
+    <section
+      lang="en"
+      class="mt-12 border-t border-border-soft pt-10"
+      aria-labelledby="not-found-en-title"
+    >
+      <h2
+        id="not-found-en-title"
+        class="text-lg font-semibold text-text-primary"
+      >
+        This page doesn't exist
+      </h2>
+      <p class="mt-3 max-w-[38rem] text-base leading-relaxed text-text-secondary">
+        The link may be mistyped, or the page may have moved.
+      </p>
+      <ul class="mt-6 flex flex-wrap items-center gap-3">
+        <li>
+          <a href="/en" class={secondaryAction}>
+            Go to the English home
+          </a>
+        </li>
+        <li>
+          <a href="/en/projects" class={secondaryAction}>
+            See case studies
+          </a>
+        </li>
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

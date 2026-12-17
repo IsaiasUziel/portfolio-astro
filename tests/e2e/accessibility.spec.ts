@@ -113,4 +113,21 @@ test.describe("accessibility and focus", () => {
     ]);
     await expect(stack.locator("[tabindex]")).toHaveCount(0);
   });
+
+  test("unknown routes render a bilingual 404 page", async ({ page }) => {
+    const response = await page.goto("/pagina-que-no-existe");
+
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Esta página no existe",
+    );
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      "content",
+      "noindex",
+    );
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+    await expect(
+      page.getByRole("link", { name: "Go to the English home" }),
+    ).toHaveAttribute("href", "/en");
+  });
 });
