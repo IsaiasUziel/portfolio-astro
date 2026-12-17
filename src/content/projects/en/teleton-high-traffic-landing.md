@@ -3,6 +3,7 @@ locale: en
 published: true
 title: Lightweight landing page for a massive live event
 excerpt: Lead development of an HTML landing page for Teletón Chile, optimized to support massive live-event traffic and consume the public counter from Oracle Object Storage.
+role: Lead developer
 stack:
   - HTML
   - Vite

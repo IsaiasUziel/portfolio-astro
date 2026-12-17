@@ -3,6 +3,7 @@ locale: es
 published: true
 title: Adopción eficiente de agentes AI para equipos de desarrollo
 excerpt: Diseño de una guía práctica en Astro/Starlight para incorporar agentes AI, SDD y tooling MCP con foco en onboarding, consistencia y uso productivo.
+role: Líder técnico
 stack:
   - Astro
   - Starlight
