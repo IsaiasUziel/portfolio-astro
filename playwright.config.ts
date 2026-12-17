@@ -14,7 +14,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'bun run dev --host 127.0.0.1 --port 4321',
+    command: 'bun run dev --host 127.0.0.1 --port 4321 --ignore-lock',
     url: 'http://127.0.0.1:4321',
     reuseExistingServer: true,
     timeout: 120000,
