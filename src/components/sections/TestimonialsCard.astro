@@ -112,7 +112,10 @@ function getPopoverId(index: number): string {
                       ❝
                     </span>
                   </figcaption>
-                  <blockquote class="mt-3 line-clamp-3 text-sm leading-relaxed text-text-secondary">
+                  <blockquote
+                    class="mt-3 line-clamp-3 text-sm leading-relaxed text-text-secondary"
+                    lang={t.data.lang === locale ? undefined : t.data.lang}
+                  >
                     &ldquo;{t.data.quote}&rdquo;
                   </blockquote>
                 </figure>
@@ -178,6 +181,7 @@ function getPopoverId(index: number): string {
         linkedin={linkedin}
         date={t.data.date}
         quote={t.data.quote}
+        quoteLang={t.data.lang}
         relation={t.data.relation}
         initials={initials}
         gradient={gradient}

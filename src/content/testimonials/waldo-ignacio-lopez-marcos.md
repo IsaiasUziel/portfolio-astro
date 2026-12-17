@@ -1,5 +1,6 @@
 ---
 published: true
+lang: es
 name: Waldo Ignacio López Marcos
 role: Director de proyectos en WANT
 linkedin: https://www.linkedin.com/in/waldo-ignacio-l%C3%B3pez-marcos-93940748

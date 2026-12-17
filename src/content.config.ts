@@ -88,11 +88,11 @@ const writing = defineCollection({
   }),
 });
 
-// Seeded manually from LinkedIn recommendations — dynamic LinkedIn API integration planned for Phase 2
 const testimonials = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/testimonials' }),
   schema: z.object({
     published: z.boolean().default(true),
+    lang: localeSchema,
     name: z.string(),
     role: z.string(),
     linkedin: z.url(),

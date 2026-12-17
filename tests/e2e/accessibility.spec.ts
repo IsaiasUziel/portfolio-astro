@@ -54,4 +54,23 @@ test.describe("accessibility and focus", () => {
     await expect(page.locator("dialog[open]")).toHaveCount(0);
     await expect(trigger).toBeFocused();
   });
+
+  test("spanish recommendations are marked as spanish on the english page", async ({
+    page,
+  }) => {
+    await page.goto("/en");
+
+    await expect(
+      page.locator("#testimonials blockquote").first(),
+    ).toHaveAttribute("lang", "es");
+    await expect(
+      page.locator("dialog[data-testimonial-modal] blockquote").first(),
+    ).toHaveAttribute("lang", "es");
+
+    await page.goto("/");
+
+    await expect(
+      page.locator("#testimonials blockquote").first(),
+    ).not.toHaveAttribute("lang");
+  });
 });
