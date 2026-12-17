@@ -1,11 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans:
-    "Poppins", "Inter", "Geist", "IBM Plex Sans", ui-sans-serif, system-ui,
-    sans-serif;
-  --font-serif:
-    "Inter", "Geist", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter);
 
   /* Surface — v1 palette: document #161822, panels/cards #1c1e2b */
   --color-surface-canvas: #161822;
