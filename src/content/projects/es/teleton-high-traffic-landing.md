@@ -3,6 +3,7 @@ locale: es
 published: true
 title: Landing liviana para evento masivo en vivo
 excerpt: Desarrollo principal de una landing HTML para Teletón Chile, optimizada para soportar tráfico masivo durante la transmisión en vivo y consumir el cómputo desde Oracle Object Storage.
+role: Desarrollador principal
 stack:
   - HTML
   - Vite

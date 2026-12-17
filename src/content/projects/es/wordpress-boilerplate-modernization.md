@@ -3,6 +3,7 @@ locale: es
 published: true
 title: Modernización de arquitectura WordPress para agencia
 excerpt: Evolución de una base WordPress tradicional hacia un stack moderno con Vite, Docker, Tailwind CSS y mu-plugins compartidos.
+role: Líder técnico
 stack:
   - WordPress Bedrock
   - Vite

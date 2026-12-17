@@ -21,6 +21,7 @@ function getProjectHref(project: ProjectEntry): string {
 }
 
 const viewCaseLabel = locale === 'es' ? 'Ver caso' : 'View case';
+const roleLabel = locale === 'es' ? 'Rol' : 'Role';
 ---
 
 <section class:list={["card", classes]} id="projects" aria-labelledby="projects-title">
@@ -49,6 +50,9 @@ const viewCaseLabel = locale === 'es' ? 'Ver caso' : 'View case';
               <h3 class="text-base font-semibold leading-snug text-text-primary transition-colors group-hover:text-brand-strong">
                 <a href={href} class="case-tile__link">{project.data.title}</a>
               </h3>
+              <p class="mt-1.5 text-sm font-medium text-brand-soft">
+                <span class="sr-only">{roleLabel}: </span>{project.data.role}
+              </p>
               <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-text-secondary">{project.data.excerpt}</p>
             </div>
 
@@ -67,7 +71,6 @@ const viewCaseLabel = locale === 'es' ? 'Ver caso' : 'View case';
 </section>
 
 <style>
-  /* Stretched link: the title anchor is the tile's single focusable destination */
   .case-tile__link::after {
     position: absolute;
     inset: 0;

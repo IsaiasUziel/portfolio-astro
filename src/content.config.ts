@@ -40,6 +40,7 @@ const projects = defineCollection({
     published: z.boolean().default(true),
     title: z.string(),
     excerpt: z.string(),
+    role: z.string(),
     stack: z.array(z.string()).min(1),
     href: z.url().optional(),
     featured: z.boolean().default(false),

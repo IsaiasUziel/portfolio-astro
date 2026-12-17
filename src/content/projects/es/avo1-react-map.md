@@ -3,6 +3,7 @@ locale: es
 published: true
 title: Experiencia cartográfica React integrada en WordPress
 excerpt: Aplicación React y TypeScript con OpenLayers, tiles personalizados y build optimizado para integrarse dentro de un sitio WordPress existente.
+role: Desarrollador frontend
 stack:
   - React
   - TypeScript

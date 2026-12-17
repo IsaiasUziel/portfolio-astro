@@ -27,4 +27,26 @@ test.describe("professional identity", () => {
       expect(person?.jobTitle).toBe(jobTitle);
     });
   }
+
+  for (const { locale, role, staleLabel } of [
+    { locale: "es", role: "Desarrollador principal", staleLabel: "Tipo" },
+    { locale: "en", role: "Lead developer", staleLabel: "Type" },
+  ]) {
+    test(`case study shows its own role on ${locale}`, async ({ page }) => {
+      await page.goto(`/${locale}/projects/teleton-high-traffic-landing`);
+
+      const details = page.locator("main dl");
+      await expect(details.locator("dd").first()).toHaveText(role);
+      await expect(
+        details.locator("dt", { hasText: staleLabel }),
+      ).toHaveCount(0);
+
+      await page.goto(`/${locale}/projects`);
+
+      const tile = page.locator("#projects article", {
+        has: page.locator('a[href$="/teleton-high-traffic-landing"]'),
+      });
+      await expect(tile).toContainText(role);
+    });
+  }
 });

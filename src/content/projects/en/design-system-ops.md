@@ -3,6 +3,7 @@ locale: en
 published: true
 title: Design system operations for frontend teams
 excerpt: Organizing components, tokens, and delivery agreements to reduce friction between design and engineering.
+role: Frontend lead
 stack:
   - React
   - Tailwind CSS
