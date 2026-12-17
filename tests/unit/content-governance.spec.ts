@@ -122,12 +122,6 @@ describe('MVP content completeness', () => {
       }
     }
   });
-
-  it('allows writing collection to remain deferred in MVP', async () => {
-    const writingDir = path.join(globalThis.process.cwd(), 'src', 'content', 'writing');
-
-    await expect(listMarkdownFiles(writingDir)).resolves.toEqual([]);
-  });
 });
 
 describe('source and analytics governance checks', () => {

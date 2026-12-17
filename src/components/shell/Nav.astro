@@ -63,7 +63,7 @@ const isCasesRoute =
               class:list={[
                 "nav-link rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors sm:px-3",
                 isCurrent
-                  ? "nav-link--active bg-surface-canvas"
+                  ? "nav-link--active bg-surface-canvas text-brand-strong"
                   : "text-text-muted hover:text-text-primary",
               ]}
             >
@@ -76,11 +76,3 @@ const isCasesRoute =
   </ul>
 </nav>
 
-<style>
-  .nav-link--active {
-    background: var(--color-brand-gradient-text);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-</style>

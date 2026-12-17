@@ -3,7 +3,6 @@
 @theme {
   --font-sans: var(--font-inter);
 
-  /* Surface — v1 palette: document #161822, panels/cards #1c1e2b */
   --color-surface-canvas: #161822;
   --color-surface-elevated: #1c1e2b;
   --color-surface-panel: #1c1e2b;
@@ -14,17 +13,13 @@
   --color-text-muted: #a0a0a0;
   --color-text-inverse: #121212;
 
-  /* Brand — golden accent from vcard4 gradient */
   --color-brand-strong: #ffdb6e;
   --color-brand-soft: #ffbc5e;
-  --color-brand-glow: oklch(0.93 0.08 90);
-  --color-brand-accent: #ffdb6e;
   --color-brand-gradient: linear-gradient(
     137.84deg,
     #ffdb6e 26.31%,
     #ffbc5e 93.75%
   );
-  --color-brand-gradient-text: linear-gradient(90deg, #ffdb6e, #ffbc5e);
 
   --color-border-soft: rgba(255, 255, 255, 0.08);
   --color-border-strong: rgba(255, 255, 255, 0.15);
@@ -73,7 +68,8 @@ h3 {
   text-wrap: balance;
 }
 
-p {
+p,
+li {
   text-wrap: pretty;
 }
 
@@ -82,7 +78,6 @@ p {
   color: var(--color-text-inverse);
 }
 
-/* Page transition — fade + subtle upward slide for main panel */
 @keyframes fade-in-up {
   from {
     opacity: 0;
@@ -138,7 +133,6 @@ a {
 @media (width >= 64rem) {
   .shell-grid {
     grid-template-columns: minmax(15rem, 18.5rem) minmax(0, 1fr);
-    /* align-items: start; */
   }
 }
 

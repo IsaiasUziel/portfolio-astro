@@ -77,18 +77,6 @@ const contactSocial = defineCollection({
   }),
 });
 
-const writing = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/writing' }),
-  schema: z.object({
-    locale: localeSchema,
-    published: z.boolean().default(false),
-    title: z.string(),
-    description: z.string(),
-    publishedAt: z.coerce.date(),
-    tags: z.array(z.string()).default([]),
-  }),
-});
-
 const testimonials = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/testimonials' }),
   schema: z.object({
@@ -110,6 +98,5 @@ export const collections = {
   projects,
   skills,
   'contact-social': contactSocial,
-  writing,
   testimonials,
 };

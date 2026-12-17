@@ -1,10 +1,19 @@
+import { URL } from 'node:url';
 import { defineConfig, fontProviders } from 'astro/config';
 import vercel from '@astrojs/vercel';
+import sitemap from '@astrojs/sitemap';
+
+const duplicateOrErrorPaths = new Set(['/es', '/404']);
 
 export default defineConfig({
   site: 'https://icordero.dev',
   compressHTML: true,
   adapter: vercel(),
+  integrations: [
+    sitemap({
+      filter: (page) => !duplicateOrErrorPaths.has(new URL(page).pathname.replace(/\/$/, '')),
+    }),
+  ],
   fonts: [
     {
       provider: fontProviders.npm({ remote: false }),
