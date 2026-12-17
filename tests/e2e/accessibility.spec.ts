@@ -98,4 +98,19 @@ test.describe("accessibility and focus", () => {
       page.getByRole("link", { name: "Cambiar a inglés" }),
     );
   });
+
+  test("case study stack names are visible text, not focus-only tooltips", async ({
+    page,
+  }) => {
+    await page.goto("/en/projects/portfolio-modernization");
+
+    const stack = page.getByRole("list", { name: "Project technology stack" });
+
+    await expect(stack.getByRole("listitem")).toHaveText([
+      "Astro",
+      "TypeScript",
+      "Tailwind CSS",
+    ]);
+    await expect(stack.locator("[tabindex]")).toHaveCount(0);
+  });
 });
