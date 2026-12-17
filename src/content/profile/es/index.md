@@ -6,11 +6,8 @@ headline: Senior Software Engineer
 location: Rengo, Chile
 availability: Abierto a colaboraciones en producto y arquitectura frontend.
 summary:
-  - "Ingeniero de software y Front-end Team Lead enfocado en construir productos digitales mantenibles, escalables y alineados con negocio."
-  - "Mi trabajo combina arquitectura frontend, liderazgo técnico y ejecución de producto: traduzco necesidades de negocio y diseño en decisiones técnicas claras, sostenibles y listas para producción."
-  - "He liderado el área de desarrollo en una agencia digital, coordinando equipos multidisciplinarios y acompañando la evolución técnica de proyectos, procesos y personas."
-  - "Me interesa especialmente crear bases sólidas para que los equipos puedan entregar mejor: sistemas de UI consistentes, código mantenible, buenas prácticas de performance y criterios técnicos compartidos."
-  - "Trabajo bien en contextos cambiantes porque puedo moverme entre estrategia, implementación y colaboración con equipos, manteniendo el foco en calidad, claridad y resultados medibles."
+  - "Soy Senior Software Engineer y trabajo en desarrollo web desde 2017. Entre 2021 y 2026 lideré el área de desarrollo en Want Agencia de Diseño: coordiné al equipo y acompañé cada proyecto desde la propuesta hasta producción."
+  - "Mi trabajo combina arquitectura frontend, liderazgo técnico y ejecución. Me interesa crear bases sólidas para que los equipos entreguen mejor: sistemas de UI consistentes, código mantenible, buenas prácticas de performance y criterios técnicos compartidos."
 order: 1
 ---
 
