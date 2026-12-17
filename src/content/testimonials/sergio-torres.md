@@ -1,5 +1,6 @@
 ---
 published: true
+lang: es
 name: Sergio Torres
 role: Full Stack Developer · React, NestJS & Node.js
 linkedin: https://www.linkedin.com/in/sergio-torres-a28490158/

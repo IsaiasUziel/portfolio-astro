@@ -33,7 +33,7 @@ const labels = {
     class="contacts-toggle absolute right-0 top-0 inline-flex items-center gap-2 rounded-bl-xl rounded-tr-panel border-b border-l border-brand-soft/35 bg-surface-panel px-4 py-2 text-xs font-medium text-brand-strong shadow-[0_12px_28px_rgba(255,188,94,0.12)] transition-colors hover:text-brand-soft lg:hidden"
     type="button"
     aria-expanded="false"
-    aria-controls="identity-additional-info"
+    aria-controls="identity-additional-info identity-social-links"
     data-contacts-toggle
     data-show-label={labels.showContacts}
     data-hide-label={labels.hideContacts}
@@ -59,7 +59,6 @@ const labels = {
   <div
     class="identity-base flex items-center gap-5 text-left lg:flex-col lg:text-center"
   >
-    <!-- Avatar — rounded square on mobile, round on desktop -->
     <div
       class="avatar-wrap h-28 w-28 shrink-0 overflow-hidden rounded-[1.75rem] lg:h-44 lg:w-44 lg:rounded-full"
     >
@@ -87,7 +86,6 @@ const labels = {
     </div>
   </div>
 
-  <!-- Contact rows -->
   {
     (location || email || linkedin) && (
       <div
@@ -164,8 +162,8 @@ const labels = {
     )
   }
 
-  <!-- Social links -->
   <div
+    id="identity-social-links"
     class="identity-social mt-6 flex items-center justify-center gap-4 pb-2"
     data-contacts-panel
   >
@@ -303,18 +301,21 @@ const labels = {
       margin-top: 0;
       border-top-color: transparent;
       transform: translateY(-0.5rem);
+      visibility: hidden;
       transition:
         max-height 300ms cubic-bezier(0.16, 1, 0.3, 1),
         opacity 220ms ease,
         transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
         margin-top 300ms ease,
         padding-top 300ms ease,
-        border-color 300ms ease;
+        border-color 300ms ease,
+        visibility 300ms;
     }
 
     .identity-sidebar[data-contacts-open] .identity-additional {
       max-height: 24rem;
       opacity: 1;
+      visibility: visible;
       padding-top: 1.5rem;
       margin-top: 1.5rem;
       border-top-color: var(--color-border-soft);
@@ -324,6 +325,7 @@ const labels = {
     .identity-sidebar[data-contacts-open] .identity-social {
       max-height: 8rem;
       opacity: 1;
+      visibility: visible;
       padding-top: 1.5rem;
       margin-top: 1.5rem;
       border-top-color: var(--color-border-soft);
@@ -344,13 +346,5 @@ const labels = {
     box-shadow:
       8px 8px 20px #ffdb6e2b,
       -3px -3px 10px #ffffff36;
-  }
-
-  /* Neomorphism — raised element on dark canvas background */
-  .contact-icon {
-    background-color: var(--color-surface-canvas);
-    box-shadow:
-      -4px -4px 8px rgba(255, 255, 255, 0.06),
-      5px 5px 10px rgba(0, 0, 0, 0.5);
   }
 </style>

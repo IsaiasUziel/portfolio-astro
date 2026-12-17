@@ -1,7 +1,9 @@
 ---
 import Analytics from "@vercel/analytics/astro";
+import { Font } from "astro:assets";
 import { ClientRouter } from "astro:transitions";
 
+import { getProfile } from "../lib/content/loaders";
 import { getTranslatedPath, toDefaultLocaleRoot } from "../lib/i18n";
 import type { Locale } from "../lib/i18n";
 import LanguageSwitcher from "../components/ui/LanguageSwitcher.astro";
@@ -14,10 +16,20 @@ interface Props {
   description: string;
   canonicalPath: string;
   pageHeading: string;
+  kind?: "page" | "not-found";
 }
 
-const { locale, currentPath, title, description, canonicalPath, pageHeading } =
-  Astro.props;
+const {
+  locale,
+  currentPath,
+  title,
+  description,
+  canonicalPath,
+  pageHeading,
+  kind = "page",
+} = Astro.props;
+const isNotFound = kind === "not-found";
+const profile = await getProfile(locale);
 const hasTabs = Astro.slots.has("panel-tabs");
 const canonical = new URL(canonicalPath, Astro.site);
 const spanishPath = toDefaultLocaleRoot(
@@ -46,9 +58,9 @@ const structuredData = {
     {
       "@type": "Person",
       "@id": new URL("/#person", Astro.site).toString(),
-      name: "Isaías Cordero",
+      name: profile.data.name,
       url: new URL("/", Astro.site).toString(),
-      jobTitle: "Senior Software Engineer",
+      jobTitle: profile.data.headline,
       knowsAbout: [
         "Frontend Architecture",
         "Software Engineering",
@@ -94,6 +106,7 @@ const structuredData = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Font cssVariable="--font-inter" preload />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link
@@ -111,10 +124,18 @@ const structuredData = {
     <meta name="theme-color" content="#0c0b0b" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="es" href={spanishHref} />
-    <link rel="alternate" hreflang="en" href={englishHref} />
-    <link rel="alternate" hreflang="x-default" href={spanishHref} />
+    {
+      isNotFound ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <link rel="canonical" href={canonical} />
+          <link rel="alternate" hreflang="es" href={spanishHref} />
+          <link rel="alternate" hreflang="en" href={englishHref} />
+          <link rel="alternate" hreflang="x-default" href={spanishHref} />
+        </>
+      )
+    }
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={ogLocale} />
     <meta property="og:title" content={title} />
@@ -134,11 +155,15 @@ const structuredData = {
     <meta name="twitter:description" content={socialDescription} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={socialImageAlt} />
-    <script
-      is:inline
-      type="application/ld+json"
-      set:html={JSON.stringify(structuredData)}
-    />
+    {
+      !isNotFound && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify(structuredData)}
+        />
+      )
+    }
     <ClientRouter />
   </head>
   <body class:list={[hasTabs && "pb-20 lg:pb-0"]}>
@@ -150,8 +175,12 @@ const structuredData = {
     </a>
 
     <div class="mx-auto max-w-304 px-4 pt-4 lg:px-6">
-      <div class="flex justify-end">
-        <LanguageSwitcher locale={locale} currentPath={currentPath} />
+      <div class="flex min-h-5 justify-end">
+        {
+          !isNotFound && (
+            <LanguageSwitcher locale={locale} currentPath={currentPath} />
+          )
+        }
       </div>
     </div>
 
@@ -167,7 +196,7 @@ const structuredData = {
         aria-labelledby="page-title"
       >
         {
-          !isHomePage && (
+          !isHomePage && !isNotFound && (
             <h1 id="page-title" class="sr-only">
               {pageHeading}
             </h1>

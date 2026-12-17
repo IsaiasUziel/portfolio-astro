@@ -9,6 +9,7 @@ interface Props {
   linkedin: string;
   date: string;
   quote: string;
+  quoteLang: Locale;
   relation: string;
   initials: string;
   gradient: string;
@@ -22,24 +23,25 @@ const {
   linkedin,
   date,
   quote,
+  quoteLang,
   relation,
   initials,
   gradient,
 } = Astro.props;
 const titleId = `${id}-title`;
 const linkedinHref = String(linkedin);
+const contentLang = quoteLang === locale ? undefined : quoteLang;
 ---
 
-<div
+<dialog
   id={id}
-  class="testimonial-modal fixed inset-0 z-[200] hidden items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-  role="dialog"
-  aria-modal="true"
+  class="testimonial-modal m-0 h-dvh max-h-none w-full max-w-none items-center justify-center overscroll-contain bg-black/70 p-4 text-text-primary backdrop-blur-sm open:flex backdrop:bg-transparent"
   aria-labelledby={titleId}
   data-testimonial-modal
 >
   <div
-    class="testimonial-modal-card relative flex max-h-[calc(100dvh-2rem)] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-border-soft bg-surface-elevated p-8"
+    class="testimonial-modal-card relative flex max-h-[calc(100dvh-2rem)] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-border-soft bg-surface-elevated p-8 focus:outline-none"
+    tabindex="-1"
     data-testimonial-modal-card
   >
     <button
@@ -103,7 +105,7 @@ const linkedinHref = String(linkedin);
           </a>
         </h3>
         <p class="mt-0.5 text-xs text-text-muted">{role}</p>
-        <p class="mt-2 text-sm text-brand-soft">{date}</p>
+        <p class="mt-2 text-sm text-brand-soft" lang={contentLang}>{date}</p>
       </div>
     </div>
     <div class="relative min-h-0 flex-1 grid">
@@ -116,12 +118,13 @@ const linkedinHref = String(linkedin);
       <div class="relative overflow-y-auto pr-2 pt-3">
         <blockquote
           class="whitespace-pre-line text-sm leading-relaxed text-text-secondary"
+          lang={contentLang}
         >
           {quote}
         </blockquote>
       </div>
     </div>
 
-    <p class="mt-5 text-xs text-text-muted">{relation}</p>
+    <p class="mt-5 text-xs text-text-muted" lang={contentLang}>{relation}</p>
   </div>
-</div>
+</dialog>

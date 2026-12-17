@@ -3,6 +3,7 @@ locale: es
 published: true
 title: Portfolio profesional como sistema de contenido
 excerpt: Rediseño de arquitectura frontend para sostener contenido bilingüe, rápido y mantenible.
+role: Diseño y desarrollo
 stack:
   - Astro
   - TypeScript

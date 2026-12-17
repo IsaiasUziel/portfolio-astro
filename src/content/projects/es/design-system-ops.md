@@ -3,6 +3,7 @@ locale: es
 published: true
 title: Operación de design systems para equipos frontend
 excerpt: Organización de componentes, tokens y acuerdos de entrega para reducir fricción entre diseño y desarrollo.
+role: Líder frontend
 stack:
   - React
   - Tailwind CSS

@@ -1,5 +1,6 @@
 ---
 published: true
+lang: es
 name: Gastón Galaz
 role: Cofundador DigitalF2F / CEO Agencia Fixu
 linkedin: https://www.linkedin.com/in/gastongalazg/
