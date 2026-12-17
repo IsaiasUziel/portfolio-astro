@@ -24,7 +24,6 @@
     #ffdb6e 26.31%,
     #ffbc5e 93.75%
   );
-  --color-brand-gradient-text: linear-gradient(90deg, #ffdb6e, #ffbc5e);
 
   --color-border-soft: rgba(255, 255, 255, 0.08);
   --color-border-strong: rgba(255, 255, 255, 0.15);
@@ -73,7 +72,8 @@ h3 {
   text-wrap: balance;
 }
 
-p {
+p,
+li {
   text-wrap: pretty;
 }
 

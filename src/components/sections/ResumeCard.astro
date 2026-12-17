@@ -23,9 +23,7 @@ const ctaHelper = locale === 'es'
     <div class="mt-[1.0625rem] h-[0.3125rem] w-10 rounded-lg" style="background: var(--color-brand-gradient)"></div>
   </div>
 
-  <!-- Experience section -->
   <section>
-    <!-- Section header — icon box with brand border + vertical line extending below -->
     <div class="mb-2 flex items-center gap-4">
       <div class="section-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-lg">
         <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-brand-soft">
@@ -38,13 +36,11 @@ const ctaHelper = locale === 'es'
       </h3>
     </div>
 
-    <!-- Timeline — border-l is the vertical connecting line -->
     <div class="ml-5 border-l border-brand-soft/25 pl-4.5">
       <ol class="space-y-7 py-3">
         {
           experience.map((entry) => (
             <li class="relative">
-              <!-- Dot positioned ON the border-l line -->
               <span
                 class="absolute -left-6.25 top-0.5 h-3 w-3 rounded-full bg-brand-soft ring-[3px] ring-surface-elevated"
                 aria-hidden="true"
@@ -58,7 +54,7 @@ const ctaHelper = locale === 'es'
                   <span class="font-normal text-text-muted"> · {entry.data.company}</span>
                 </h4>
                 <p class="mt-0.5 text-xs text-text-muted">{entry.data.location}</p>
-                <ul class="mt-3 space-y-1.5 text-sm text-text-secondary">
+                <ul class="mt-3 max-w-lg space-y-1.5 text-sm text-text-secondary">
                   {entry.data.bullets.map((bullet) => (
                     <li class="flex gap-2 before:mt-[0.45em] before:block before:h-1 before:w-1 before:shrink-0 before:rounded-full before:bg-brand-soft/50">
                       {bullet}
@@ -73,7 +69,6 @@ const ctaHelper = locale === 'es'
     </div>
   </section>
 
-  <!-- Skills section -->
   <section class="mt-8 border-t border-border-soft pt-6">
     <div class="mb-5 flex items-center gap-4">
       <div class="section-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-lg">
@@ -123,7 +118,6 @@ const ctaHelper = locale === 'es'
 </article>
 
 <style>
-  /* Section icon box — bordered, no fill, matching vcard4 reference */
   .section-icon {
     border: 1px solid rgba(255, 188, 94, 0.35);
     background: transparent;

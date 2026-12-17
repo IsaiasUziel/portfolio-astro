@@ -46,7 +46,7 @@ const currentPath = `${Astro.url.pathname}${Astro.url.search}`;
     <Nav locale={locale} currentPath={currentPath} />
   </Fragment>
 
-  <article class="case-detail" data-case-detail-back="/en/projects">
+  <article>
     <a href="/en/projects" class="inline-flex items-center gap-2 text-sm text-text-secondary transition-colors hover:text-brand-soft">
       <span aria-hidden="true">←</span>
       Back to cases
@@ -80,7 +80,7 @@ const currentPath = `${Astro.url.pathname}${Astro.url.search}`;
       </div>
     </dl>
 
-    <div class="case-body mt-8 max-w-3xl text-text-secondary">
+    <div class="case-body mt-8 max-w-xl text-text-secondary">
       <Content />
     </div>
 
@@ -95,37 +95,6 @@ const currentPath = `${Astro.url.pathname}${Astro.url.search}`;
   </article>
 </BaseLayout>
 
-<script>
-  let caseEscBackController: AbortController | null = null;
-
-  document.addEventListener('astro:page-load', () => {
-    const detail = document.querySelector<HTMLElement>('[data-case-detail-back]');
-    if (!detail) return;
-
-    caseEscBackController?.abort();
-    caseEscBackController = new AbortController();
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape') return;
-      if (event.defaultPrevented) return;
-
-      const target = event.target;
-      if (target instanceof HTMLElement && target.closest('input, textarea, select, button')) return;
-
-      event.preventDefault();
-
-      const fallback = detail.dataset.caseDetailBack ?? '/en/projects';
-      const hasSameOriginReferrer = document.referrer !== '' && new URL(document.referrer).origin === window.location.origin;
-
-      if (hasSameOriginReferrer && window.history.length > 1) {
-        window.history.back();
-        return;
-      }
-
-      window.location.href = fallback;
-    }, { signal: caseEscBackController.signal });
-  });
-</script>
 
 <style>
   .case-hero {
