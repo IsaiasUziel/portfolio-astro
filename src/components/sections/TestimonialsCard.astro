@@ -127,7 +127,7 @@ function getPopoverId(index: number): string {
     </ul>
 
     <div
-      class="flex justify-center gap-2 -translate-y-full"
+      class="flex h-2.5 items-center justify-center -translate-y-full"
       data-testimonial-pagination
       data-dot-label={locale === "es" ? "Ir al grupo" : "Go to group"}
       aria-label={locale === "es"
@@ -293,7 +293,12 @@ function getPopoverId(index: number): string {
         const dot = document.createElement("button");
         dot.type = "button";
         dot.className =
-          "testimonial-dot h-2.5 w-2.5 rounded-full bg-text-muted/35 transition-all hover:bg-brand-soft/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-soft/70 focus-visible:ring-offset-2 focus-visible:ring-offset-surface";
+          "testimonial-dot group/dot flex h-6 shrink-0 items-center rounded-full px-1.75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-soft/70 focus-visible:ring-offset-2 focus-visible:ring-offset-surface";
+        const mark = document.createElement("span");
+        mark.className =
+          "testimonial-dot__mark block h-2.5 w-2.5 rounded-full bg-text-muted/35 transition-all group-hover/dot:bg-brand-soft/70";
+        mark.setAttribute("aria-hidden", "true");
+        dot.appendChild(mark);
         dot.setAttribute(
           "aria-label",
           `${pagination.dataset.dotLabel ?? "Go to group"} ${index + 1}`,
@@ -520,8 +525,7 @@ function getPopoverId(index: number): string {
     user-select: none;
   }
 
-  :global(.testimonial-dot[aria-current="true"]),
-  :global(.testimonial-dot.is-active) {
+  :global(.testimonial-dot.is-active .testimonial-dot__mark) {
     width: 1.75rem;
     background: var(--color-brand-soft);
   }

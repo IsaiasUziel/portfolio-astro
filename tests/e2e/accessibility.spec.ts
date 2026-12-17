@@ -1,4 +1,11 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator } from "@playwright/test";
+
+async function expectMinimumTargetSize(target: Locator, minimum = 24) {
+  const box = await target.boundingBox();
+  expect(box).not.toBeNull();
+  expect(box!.width).toBeGreaterThanOrEqual(minimum);
+  expect(box!.height).toBeGreaterThanOrEqual(minimum);
+}
 
 test.describe("accessibility and focus", () => {
   test("collapsed mobile contact panel stays out of the tab order", async ({
@@ -72,5 +79,23 @@ test.describe("accessibility and focus", () => {
     await expect(
       page.locator("#testimonials blockquote").first(),
     ).not.toHaveAttribute("lang");
+  });
+
+  test("carousel dots and language switcher meet the 24px target size", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+
+    const dots = page.locator(".testimonial-dot");
+    await expect(dots.first()).toBeVisible();
+
+    for (const dot of await dots.all()) {
+      await expectMinimumTargetSize(dot);
+    }
+
+    await expectMinimumTargetSize(
+      page.getByRole("link", { name: "Cambiar a inglés" }),
+    );
   });
 });
