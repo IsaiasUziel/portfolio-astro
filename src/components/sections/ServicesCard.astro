@@ -1,0 +1,166 @@
+---
+import type { Locale } from "../../lib/i18n";
+
+interface Props {
+  locale: Locale;
+  title: string;
+}
+
+const { locale, title } = Astro.props;
+
+type ServiceIcon = "layers" | "team" | "server" | "spark";
+
+const services: { icon: ServiceIcon; title: string; text: string }[] =
+  locale === "es"
+    ? [
+        {
+          icon: "layers",
+          title: "Arquitectura frontend",
+          text: "Interfaces y sistemas de UI consistentes con React, Next.js, Astro y TypeScript, con foco en mantenibilidad y performance.",
+        },
+        {
+          icon: "team",
+          title: "Liderazgo técnico",
+          text: "Coordinación del equipo, criterios de implementación compartidos y acompañamiento de proyectos desde la propuesta hasta producción.",
+        },
+        {
+          icon: "server",
+          title: "Full-stack",
+          text: "APIs, integraciones y CMS con Laravel, WordPress (Bedrock), Node.js, tRPC y Drizzle.",
+        },
+        {
+          icon: "spark",
+          title: "Adopción de IA",
+          text: "Criterios, flujos de trabajo y documentación para usar agentes de IA en el desarrollo sin improvisar.",
+        },
+      ]
+    : [
+        {
+          icon: "layers",
+          title: "Frontend architecture",
+          text: "Consistent interfaces and UI systems with React, Next.js, Astro, and TypeScript, focused on maintainability and performance.",
+        },
+        {
+          icon: "team",
+          title: "Technical leadership",
+          text: "Team coordination, shared implementation standards, and support for each project from proposal to production.",
+        },
+        {
+          icon: "server",
+          title: "Full-stack",
+          text: "APIs, integrations, and CMS work with Laravel, WordPress (Bedrock), Node.js, tRPC, and Drizzle.",
+        },
+        {
+          icon: "spark",
+          title: "AI adoption",
+          text: "Standards, workflows, and documentation for using AI agents in development without improvising.",
+        },
+      ];
+---
+
+<section class="services" aria-labelledby="services-title">
+  <h2 id="services-title" class="title-h2">{title}</h2>
+  <ul class="services__grid">
+    {
+      services.map((service) => (
+        <li class="service box box--gray box-inner">
+          <svg
+            class="service__icon"
+            viewBox="0 0 40 40"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            {service.icon === "layers" && (
+              <>
+                <path d="M20 5 4 13l16 8 16-8-16-8Z" />
+                <path d="m4 20 16 8 16-8" />
+                <path d="m4 27 16 8 16-8" />
+              </>
+            )}
+            {service.icon === "team" && (
+              <>
+                <circle cx="15" cy="13" r="5" />
+                <path d="M5 33v-2a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v2" />
+                <circle cx="28.5" cy="15" r="3.5" />
+                <path d="M29 22.5a6 6 0 0 1 6 6V31" />
+              </>
+            )}
+            {service.icon === "server" && (
+              <>
+                <rect x="5" y="6" width="30" height="11" rx="3" />
+                <rect x="5" y="23" width="30" height="11" rx="3" />
+                <path d="M11 11.5h.01M11 28.5h.01" />
+                <path d="M17 11.5h12M17 28.5h12" />
+                <path d="M20 17v6" />
+              </>
+            )}
+            {service.icon === "spark" && (
+              <>
+                <path d="M17 6c.9 6.2 3.8 9.1 10 10-6.2.9-9.1 3.8-10 10-.9-6.2-3.8-9.1-10-10 6.2-.9 9.1-3.8 10-10Z" />
+                <path d="M30 24c.4 2.9 1.7 4.2 4.6 4.6-2.9.4-4.2 1.7-4.6 4.6-.4-2.9-1.7-4.2-4.6-4.6 2.9-.4 4.2-1.7 4.6-4.6Z" />
+              </>
+            )}
+          </svg>
+          <div class="service__body">
+            <h3 class="title-h3 service__title">{service.title}</h3>
+            <p>{service.text}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .services__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.875rem;
+  }
+
+  @media (width >= 62rem) {
+    .services__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .service {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .service__icon {
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--color-gold);
+  }
+
+  .service__body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .service__title {
+    margin-bottom: 0.5rem;
+  }
+
+  @media (width <= 36.25rem) {
+    .services__grid {
+      gap: 0.9375rem;
+    }
+
+    .service {
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8125rem;
+      text-align: center;
+    }
+  }
+</style>

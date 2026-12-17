@@ -3,6 +3,7 @@ published: true
 lang: es
 name: Gastón Galaz
 role: Cofundador DigitalF2F / CEO Agencia Fixu
+avatar: /testimonials/gaston-galaz.webp
 linkedin: https://www.linkedin.com/in/gastongalazg/
 relation: Gastón supervisaba directamente a Isaías Uziel
 date: Julio 2025

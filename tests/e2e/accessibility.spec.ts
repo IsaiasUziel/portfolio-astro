@@ -67,6 +67,10 @@ test.describe("accessibility and focus", () => {
   }) => {
     await page.goto("/en");
 
+    await expect(page.locator("#testimonials")).toContainText(
+      "shown in their original language",
+    );
+
     await expect(
       page.locator("#testimonials blockquote").first(),
     ).toHaveAttribute("lang", "es");
@@ -79,6 +83,22 @@ test.describe("accessibility and focus", () => {
     await expect(
       page.locator("#testimonials blockquote").first(),
     ).not.toHaveAttribute("lang");
+    await expect(page.locator("#testimonials")).not.toContainText(
+      "original",
+    );
+  });
+
+  test("recommendations show a decorative avatar for each person", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    const avatars = page.locator("#testimonials .review__avatar img");
+    await expect(avatars).toHaveCount(7);
+    for (const avatar of await avatars.all()) {
+      await expect(avatar).toHaveAttribute("alt", "");
+      await expect(avatar).toHaveAttribute("src", /^\/testimonials\/.+\.webp$/);
+    }
   });
 
   test("carousel dots and language switcher meet the 24px target size", async ({

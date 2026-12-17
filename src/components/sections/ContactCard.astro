@@ -6,49 +6,83 @@ interface Props {
   locale: Locale;
   title: string;
   contact: ContactEntry;
-  classes: string;
 }
 
-const { locale, title, contact, classes } = Astro.props;
+const { locale, title, contact } = Astro.props;
+
+const copy =
+  locale === "es"
+    ? {
+        text: "Si buscas liderazgo técnico con capacidad de asumir la arquitectura, guiar al equipo y llevar soluciones a producción, conversemos por correo o LinkedIn.",
+        email: "Enviar correo",
+        newTab: "se abre en una pestaña nueva",
+      }
+    : {
+        text: "If you need a technical leader who can own architecture, guide the team, and ship production solutions, reach out by email or LinkedIn.",
+        email: "Send email",
+        newTab: "opens in a new tab",
+      };
 ---
 
-<section
-  class:list={["card", classes]}
-  id="contact"
-  aria-labelledby="contact-title"
->
-  <div class="mb-[2.3125rem]">
-    <h2 id="contact-title" class="text-2xl font-semibold text-text-primary">
-      {title}
-    </h2>
-    <div
-      class="mt-[1.0625rem] h-[0.3125rem] w-10 rounded-lg"
-      style="background: var(--color-brand-gradient)"
-    >
-    </div>
-  </div>
-  <p class="text-sm text-text-secondary lg:text-base">
-    {
-      locale === "es"
-        ? "Si buscas liderazgo técnico con capacidad de asumir la arquitectura, guiar al equipo y llevar soluciones a producción, conversemos por correo o LinkedIn."
-        : "If you need a technical leader who can own architecture, guide the team, and ship production solutions, reach out by email or LinkedIn."
-    }
-  </p>
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title" class="title-h2">{title}</h2>
+  <p class="contact__text">{copy.text}</p>
 
-  <div class="mt-6 flex flex-wrap gap-3">
-    <a
-      class="rounded-pill bg-brand-strong px-5 py-2 text-sm font-semibold text-text-inverse hover:bg-brand-soft"
-      href={`mailto:${contact.data.email}`}
-    >
-      {locale === "es" ? "Enviar correo" : "Send email"}
+  <div class="contact__actions">
+    <a class="btn" href={`mailto:${contact.data.email}`}>
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <rect x="3" y="5" width="18" height="14" rx="2.5"></rect>
+        <path d="m4 7 8 6 8-6"></path>
+      </svg>
+      {copy.email}
     </a>
     <a
-      class="rounded-pill border border-border-strong px-5 py-2 text-sm font-semibold text-text-primary hover:border-brand-soft hover:text-brand-soft"
+      class="btn"
       href={contact.data.linkedin}
       target="_blank"
       rel="noreferrer me"
     >
-      LinkedIn
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+        <path d="M8 10.5V16"></path>
+        <path d="M8 7.5v.01"></path>
+        <path d="M12 16v-3.25a2.25 2.25 0 0 1 4.5 0V16"></path>
+        <path d="M12 10.5V16"></path>
+      </svg>
+      LinkedIn<span class="sr-only"> ({copy.newTab})</span>
     </a>
   </div>
 </section>
+
+<style>
+  .contact {
+    scroll-margin-top: 1.5rem;
+  }
+
+  .contact__text {
+    max-width: 36rem;
+  }
+
+  .contact__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.75rem;
+  }
+</style>

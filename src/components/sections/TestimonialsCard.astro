@@ -11,15 +11,6 @@ interface Props {
 
 const { locale, title, testimonials } = Astro.props;
 
-const avatarGradients = [
-  "linear-gradient(135deg, #3a5f9f, #1e3a6e)",
-  "linear-gradient(135deg, #2d7a5f, #1a4a38)",
-  "linear-gradient(135deg, #7a3a5f, #4a1a38)",
-  "linear-gradient(135deg, #7a5f2d, #4a3a1a)",
-  "linear-gradient(135deg, #6d4cc2, #3d2478)",
-  "linear-gradient(135deg, #c65a3d, #76301f)",
-];
-
 const testimonialItems = testimonials.map((testimonial, index) => {
   const linkedin = testimonial.data.linkedin;
 
@@ -32,11 +23,36 @@ const testimonialItems = testimonials.map((testimonial, index) => {
   return {
     testimonial,
     linkedin,
-    gradient: avatarGradients[index % avatarGradients.length],
     initials: getInitials(testimonial.data.name),
-    popoverId: getPopoverId(index),
+    popoverId: `testimonial-popover-${index + 1}`,
   };
 });
+
+const hasOtherLanguage = testimonials.some(
+  (testimonial) => testimonial.data.lang !== locale,
+);
+
+const copy =
+  locale === "es"
+    ? {
+        list: "Recomendaciones profesionales",
+        read: (name: string) => `Leer recomendación de ${name}`,
+        dots: "Ir al grupo",
+        pagination: "Paginación de recomendaciones",
+        originalNote: "",
+        linkedin: "Ver todas las recomendaciones en LinkedIn",
+        newTab: "se abre en una pestaña nueva",
+      }
+    : {
+        list: "Professional recommendations",
+        read: (name: string) => `Read ${name}'s recommendation`,
+        dots: "Go to group",
+        pagination: "Recommendations pagination",
+        originalNote:
+          "Recommendations are shown in their original language, Spanish.",
+        linkedin: "See all recommendations on LinkedIn",
+        newTab: "opens in a new tab",
+      };
 
 function getInitials(name: string): string {
   return name
@@ -45,149 +61,124 @@ function getInitials(name: string): string {
     .map((n) => n[0])
     .join("");
 }
-
-function getPopoverId(index: number): string {
-  return `testimonial-popover-${index + 1}`;
-}
 ---
 
-<section class="card" id="testimonials" aria-labelledby="testimonials-title">
-  <div class="mb-12 px-5 lg:px-7">
-    <h2
-      id="testimonials-title"
-      class="text-2xl font-semibold text-text-primary"
-    >
-      {title}
-    </h2>
-    <div class="mt-4.25 h-1.25 w-10 rounded-lg brand-gradient"></div>
+<section class="testimonials" id="testimonials" aria-labelledby="testimonials-title">
+  <h2 id="testimonials-title" class="title-h2">{title}</h2>
+  {
+    hasOtherLanguage && copy.originalNote && (
+      <p class="testimonials__note">{copy.originalNote}</p>
+    )
+  }
+
+  <ul
+    class="testimonial-slider"
+    data-testimonial-slider
+    aria-label={copy.list}
+  >
+    {
+      testimonialItems.map(({ testimonial: t, initials, popoverId }) => (
+        <li class="testimonial-slide review box box--gray box-inner">
+          <button
+            type="button"
+            class="testimonial-trigger review__trigger"
+            data-modal-target={popoverId}
+            aria-controls={popoverId}
+            aria-haspopup="dialog"
+            aria-label={copy.read(t.data.name)}
+          />
+          <svg
+            class="review__mark"
+            viewBox="0 0 32 32"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M6 23.5c0-6.2 2.6-11.1 7.6-14.5l1.6 2.2c-2.9 2.3-4.4 4.8-4.6 7.6.4-.1.8-.1 1.2-.1 2.6 0 4.4 1.9 4.4 4.4 0 2.6-2 4.4-4.6 4.4C8.2 27.5 6 25.9 6 23.5Zm12.6 0c0-6.2 2.6-11.1 7.6-14.5l1.6 2.2c-2.9 2.3-4.4 4.8-4.6 7.6.4-.1.8-.1 1.2-.1 2.6 0 4.4 1.9 4.4 4.4 0 2.6-2 4.4-4.6 4.4-3.4 0-5.6-1.6-5.6-4Z" />
+          </svg>
+          <div class="review__head">
+            <figure class="review__avatar" aria-hidden="true">
+              {
+                t.data.avatar ? (
+                  <img
+                    src={t.data.avatar}
+                    width="160"
+                    height="160"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <span>{initials}</span>
+                )
+              }
+            </figure>
+            <div class="review__who">
+              <h3 class="review__name">{t.data.name}</h3>
+              <p class="review__role">{t.data.role}</p>
+            </div>
+          </div>
+          <blockquote
+            class="review__quote"
+            lang={t.data.lang === locale ? undefined : t.data.lang}
+          >
+            {t.data.quote}
+          </blockquote>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div
+    class="testimonial-pagination"
+    data-testimonial-pagination
+    data-dot-label={copy.dots}
+    role="group"
+    aria-label={copy.pagination}
+  >
   </div>
 
-  <div class="overflow-hidden px-1">
-    <ul
-      class="testimonial-slider flex list-none snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-5 pb-16 pt-10"
-      data-testimonial-slider
-      aria-label={locale === "es"
-        ? "Recomendaciones profesionales"
-        : "Professional recommendations"}
-    >
-      {
-        testimonialItems.map(
-          ({ testimonial: t, gradient, initials, popoverId }) => {
-            return (
-              <li class="testimonial-slide group relative min-h-[10.5rem] w-[calc(100%-0.25rem)] shrink-0 snap-start rounded-card transition-transform hover:-translate-y-0.5 sm:w-[calc(50%-0.75rem)]">
-                <button
-                  type="button"
-                  class="testimonial-trigger absolute inset-0 z-20 rounded-card text-left outline-none focus-visible:ring-2 focus-visible:ring-brand-soft/70 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-                  data-modal-target={popoverId}
-                  aria-controls={popoverId}
-                  aria-label={
-                    locale === "es"
-                      ? `Leer recomendación de ${t.data.name}`
-                      : `Read ${t.data.name}'s recommendation`
-                  }
-                />
-
-                <div
-                  class="absolute left-5 top-0 z-10 flex h-16 w-16 -translate-y-1/2 items-center justify-center rounded-2xl text-sm font-bold text-white ring-2 ring-surface shadow-neomorphism"
-                  style={`background: ${gradient}`}
-                  aria-hidden="true"
-                >
-                  {initials}
-                </div>
-
-                <figure class="h-full rounded-card border border-border-soft/50 bg-surface-elevated p-5 pt-12 transition-colors group-hover:border-brand-soft/30">
-                  <figcaption class="flex items-start justify-between gap-4">
-                    <div>
-                      <p class="text-sm font-semibold text-text-primary">
-                        {t.data.name}
-                      </p>
-                      <p class="mt-1 line-clamp-1 text-xs text-text-muted">
-                        {t.data.role}
-                      </p>
-                    </div>
-                    <span
-                      class="shrink-0 text-3xl font-bold leading-none text-brand-soft/20"
-                      aria-hidden="true"
-                    >
-                      ❝
-                    </span>
-                  </figcaption>
-                  <blockquote
-                    class="mt-3 line-clamp-3 text-sm leading-relaxed text-text-secondary"
-                    lang={t.data.lang === locale ? undefined : t.data.lang}
-                  >
-                    &ldquo;{t.data.quote}&rdquo;
-                  </blockquote>
-                </figure>
-              </li>
-            );
-          },
-        )
-      }
-    </ul>
-
-    <div
-      class="flex h-2.5 items-center justify-center -translate-y-full"
-      data-testimonial-pagination
-      data-dot-label={locale === "es" ? "Ir al grupo" : "Go to group"}
-      aria-label={locale === "es"
-        ? "Paginación de recomendaciones"
-        : "Recommendations pagination"}
-    >
-    </div>
-  </div>
-
-  <p class="mt-6 text-xs text-text-muted px-5 lg:px-7">
+  <p class="testimonials__more">
     <a
       href="https://www.linkedin.com/in/isaiasuziel/"
       target="_blank"
       rel="noreferrer me"
-      class="inline-flex items-center gap-1 transition-colors hover:text-brand-soft"
+      class="text-link"
     >
-      {
-        locale === "es"
-          ? "Ver todas las recomendaciones en LinkedIn"
-          : "See all recommendations on LinkedIn"
-      }
+      <span class="text-link__label">{copy.linkedin}</span><span class="sr-only">
+        ({copy.newTab})</span
+      >
       <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="11"
-        height="11"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        stroke-width="2"
+        stroke-width="1.75"
         stroke-linecap="round"
         stroke-linejoin="round"
         aria-hidden="true"
       >
-        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
-        ></path>
-        <polyline points="15,3 21,3 21,9"></polyline>
-        <line x1="10" y1="14" x2="21" y2="3"></line>
+        <path d="M7 17 17 7" />
+        <path d="M8 7h9v9" />
       </svg>
     </a>
   </p>
 </section>
 
 {
-  testimonialItems.map(
-    ({ testimonial: t, linkedin, gradient, initials, popoverId }) => (
-      <TestimonialPopover
-        id={popoverId}
-        locale={locale}
-        name={t.data.name}
-        role={t.data.role}
-        linkedin={linkedin}
-        date={t.data.date}
-        quote={t.data.quote}
-        quoteLang={t.data.lang}
-        relation={t.data.relation}
-        initials={initials}
-        gradient={gradient}
-      />
-    ),
-  )
+  testimonialItems.map(({ testimonial: t, linkedin, initials, popoverId }) => (
+    <TestimonialPopover
+      id={popoverId}
+      locale={locale}
+      name={t.data.name}
+      role={t.data.role}
+      linkedin={linkedin}
+      date={t.data.date}
+      quote={t.data.quote}
+      quoteLang={t.data.lang}
+      relation={t.data.relation}
+      initials={initials}
+      avatar={t.data.avatar}
+    />
+  ))
 }
 
 <script>
@@ -234,9 +225,13 @@ function getPopoverId(index: number): string {
         0,
         slider.scrollWidth - slider.clientWidth,
       );
+      const startPadding = parseFloat(getComputedStyle(slider).paddingLeft);
       const points = slides
         .map((slide) =>
-          Math.min(slide.offsetLeft - slider.offsetLeft, maxScrollLeft),
+          Math.min(
+            Math.max(0, slide.offsetLeft - slider.offsetLeft - startPadding),
+            maxScrollLeft,
+          ),
         )
         .filter(
           (point, index, all) =>
@@ -283,20 +278,18 @@ function getPopoverId(index: number): string {
       pagination.innerHTML = "";
 
       if (snapPoints.length <= 1) {
-        pagination.classList.add("hidden");
+        pagination.hidden = true;
         dots = [];
         return;
       }
 
-      pagination.classList.remove("hidden");
+      pagination.hidden = false;
       dots = snapPoints.map((_, index) => {
         const dot = document.createElement("button");
         dot.type = "button";
-        dot.className =
-          "testimonial-dot group/dot flex h-6 shrink-0 items-center rounded-full px-1.75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-soft/70 focus-visible:ring-offset-2 focus-visible:ring-offset-surface";
+        dot.className = "testimonial-dot";
         const mark = document.createElement("span");
-        mark.className =
-          "testimonial-dot__mark block h-2.5 w-2.5 rounded-full bg-text-muted/35 transition-all group-hover/dot:bg-brand-soft/70";
+        mark.className = "testimonial-dot__mark";
         mark.setAttribute("aria-hidden", "true");
         dot.appendChild(mark);
         dot.setAttribute(
@@ -416,7 +409,7 @@ function getPopoverId(index: number): string {
       if (!card) return;
 
       card.style.animation =
-        "modal-enter 280ms cubic-bezier(0.16, 1, 0.3, 1) both";
+        "modal-enter 320ms cubic-bezier(0.16, 1, 0.3, 1) both";
       card.focus();
     }
 
@@ -433,7 +426,7 @@ function getPopoverId(index: number): string {
       }
 
       modal.dataset.closing = "true";
-      card.style.animation = "modal-exit 200ms ease-in both";
+      card.style.animation = "modal-exit 180ms ease-in both";
       card.addEventListener(
         "animationend",
         () => {
@@ -480,29 +473,48 @@ function getPopoverId(index: number): string {
   @keyframes modal-enter {
     from {
       opacity: 0;
-      transform: scale(1.5);
+      transform: translateY(1.5rem) scale(0.96);
     }
     to {
       opacity: 1;
-      transform: scale(1);
+      transform: none;
     }
   }
 
   @keyframes modal-exit {
     from {
       opacity: 1;
-      transform: scale(1);
+      transform: none;
     }
     to {
       opacity: 0;
-      transform: scale(1.5);
+      transform: translateY(0.75rem) scale(0.98);
     }
   }
 
+  .testimonials__note {
+    margin-top: -0.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+
   .testimonial-slider {
-    cursor: grab;
-    scroll-padding-inline: 1.25rem;
+    display: flex;
+    gap: 1.875rem;
+    margin-inline: -1.875rem;
+    padding: 2.75rem 1.875rem 2.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.875rem;
+    scroll-behavior: smooth;
     scrollbar-width: none;
+    cursor: grab;
+  }
+
+  .testimonial-slider::-webkit-scrollbar {
+    display: none;
   }
 
   .testimonial-slider[data-dragging="true"] {
@@ -511,23 +523,217 @@ function getPopoverId(index: number): string {
     user-select: none;
   }
 
-  .testimonial-slider::-webkit-scrollbar {
-    display: none;
+  .review {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 100%;
+    min-width: 0;
+    padding: 1.875rem 1.875rem 1.5rem;
+    scroll-snap-align: start;
+    transition: transform var(--motion-soft);
   }
 
-  .testimonial-slide {
-    box-shadow:
-      8px 8px 20px rgba(0, 0, 0, 0.45),
-      -3px -3px 10px rgba(255, 255, 255, 0.04);
+  @media (width >= 62rem) {
+    .review {
+      flex-basis: calc(50% - 0.9375rem);
+    }
   }
 
-  .testimonial-trigger {
+  .review:hover {
+    background: var(--gradient-border);
+  }
+
+  .review:hover::before {
+    background: var(--gradient-soft);
+  }
+
+  .review__trigger {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: inherit;
+    cursor: pointer;
     user-select: none;
   }
 
-  :global(.testimonial-dot.is-active .testimonial-dot__mark) {
+  .review__trigger:focus-visible {
+    outline-offset: 4px;
+    border-radius: var(--radius-lg);
+  }
+
+  .review__mark {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.875rem;
     width: 1.75rem;
-    background: var(--color-brand-soft);
+    height: 1.75rem;
+    color: var(--color-gold);
+    opacity: 0.35;
+  }
+
+  .review__head {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9375rem;
+    margin-top: -3.75rem;
+    padding-right: 2.5rem;
+  }
+
+  .review__avatar {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 5rem;
+    height: 5rem;
+    overflow: hidden;
+    border-radius: 1.125rem;
+    background: var(--gradient-gray);
+    box-shadow: var(--shadow-30);
+    font-weight: 600;
+    color: var(--color-heading);
+  }
+
+  .review__avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .review__who {
+    min-width: 0;
+    margin-top: 2.25rem;
+  }
+
+  .review__name {
+    font-size: 1.125rem;
+    line-height: 1.3;
+  }
+
+  .review__role {
+    overflow: hidden;
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .review__quote {
+    display: -webkit-box;
+    margin-top: 0.875rem;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  .testimonial-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 1.5rem;
+    margin-top: -1.5rem;
+  }
+
+  .testimonial-pagination[hidden] {
+    display: none;
+  }
+
+  :global(.testimonial-dot) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    padding-inline: 0.25rem;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  :global(.testimonial-dot__mark) {
+    display: block;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 999px;
+    background: #6b6e82;
+    transition:
+      width 300ms var(--ease-out-expo),
+      background-color var(--motion-fast);
+  }
+
+  :global(.testimonial-dot:hover .testimonial-dot__mark) {
+    background: var(--color-muted);
+  }
+
+  :global(.testimonial-dot.is-active .testimonial-dot__mark) {
+    width: 1.25rem;
+    background: var(--gradient-gold);
+  }
+
+  .testimonials__more {
+    margin-top: 1.25rem;
+    font-size: 0.875rem;
+    text-align: center;
+  }
+
+  .testimonials__more a {
+    display: inline-block;
+    padding-block: 0.125rem;
+  }
+
+  .testimonials__more svg {
+    display: inline-block;
+    width: 0.875rem;
+    height: 0.875rem;
+    margin-left: 0.25rem;
+    vertical-align: -0.125em;
+  }
+
+  @media (width <= 36.25rem) {
+    .testimonial-slider {
+      gap: 0.9375rem;
+      margin-inline: -0.9375rem;
+      padding: 2.25rem 0.9375rem 2rem;
+      scroll-padding-inline: 0.9375rem;
+    }
+
+    .review {
+      padding: 1rem;
+    }
+
+    .review__head {
+      margin-top: -2.5rem;
+      gap: 0.75rem;
+    }
+
+    .review__who {
+      margin-top: 1.625rem;
+    }
+
+    .review__name {
+      font-size: 1rem;
+    }
+
+    .review__role {
+      display: -webkit-box;
+      white-space: normal;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+    }
+
+    .review__avatar {
+      width: 3.75rem;
+      height: 3.75rem;
+      border-radius: var(--radius-md);
+    }
+
+    .review__mark {
+      top: 0.9375rem;
+      right: 0.9375rem;
+      width: 1.5rem;
+      height: 1.5rem;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

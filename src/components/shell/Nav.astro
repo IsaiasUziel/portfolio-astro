@@ -1,12 +1,14 @@
 ---
 import type { Locale } from "../../lib/i18n";
+import LanguageSwitcher from "../ui/LanguageSwitcher.astro";
 
 interface Props {
   locale: Locale;
   currentPath: string;
+  showLanguage?: boolean;
 }
 
-const { locale, currentPath } = Astro.props;
+const { locale, currentPath, showLanguage = true } = Astro.props;
 
 const homeHref = locale === "es" ? "/" : `/${locale}`;
 const casesHref = `/${locale}/projects`;
@@ -40,8 +42,11 @@ const isCasesRoute =
   normalizedCurrentPath.startsWith(`${casesHref}/`);
 ---
 
-<nav aria-label={locale === "es" ? "Navegación principal" : "Main navigation"}>
-  <ul class="flex w-full items-center justify-center gap-1 sm:gap-2 lg:w-auto">
+<nav
+  class="tabs"
+  aria-label={locale === "es" ? "Navegación principal" : "Main navigation"}
+>
+  <ul class="tabs__list">
     {
       items.map((item) => {
         const isCurrent =
@@ -61,10 +66,8 @@ const isCasesRoute =
               href={item.href}
               aria-current={isCurrent ? "page" : undefined}
               class:list={[
-                "nav-link rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors sm:px-3",
-                isCurrent
-                  ? "nav-link--active bg-surface-canvas text-brand-strong"
-                  : "text-text-muted hover:text-text-primary",
+                "tabs__link nav-link",
+                isCurrent && "nav-link--active",
               ]}
             >
               {item.label}
@@ -73,6 +76,121 @@ const isCasesRoute =
         );
       })
     }
+    {
+      showLanguage && (
+        <li class="tabs__lang">
+          <LanguageSwitcher locale={locale} currentPath={currentPath} />
+        </li>
+      )
+    }
   </ul>
 </nav>
 
+<style>
+  .tabs {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: var(--z-nav);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 3.8125rem;
+    padding-inline: 1rem;
+    border: 1px solid var(--color-line);
+    border-bottom: 0;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    background: rgba(41, 44, 61, 0.82);
+    box-shadow: var(--shadow-30);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .tabs__list {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .tabs__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-body);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .tabs__link:hover {
+    color: var(--color-muted);
+  }
+
+  .nav-link--active,
+  .nav-link--active:hover {
+    color: var(--color-gold);
+  }
+
+  .tabs__lang {
+    display: flex;
+    align-items: center;
+    padding-left: 2rem;
+    border-left: 1px solid var(--color-line);
+    min-height: 1.5rem;
+  }
+
+  @media (width >= 62rem) {
+    .tabs {
+      position: absolute;
+      inset-inline: auto -1px;
+      top: -1px;
+      bottom: auto;
+      height: 4rem;
+      padding-inline: 2.375rem;
+      border-bottom: 1px solid var(--color-line);
+      border-radius: 0 var(--radius-xl) 0 var(--radius-xl);
+      background: var(--color-surface-2);
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    .tabs__list {
+      gap: 2.75rem;
+    }
+
+    .tabs__lang {
+      padding-left: 2.75rem;
+    }
+  }
+
+  @media (width < 48rem) {
+    .tabs__link {
+      font-size: 0.875rem;
+    }
+  }
+
+  @media (width <= 36.25rem) {
+    .tabs {
+      inset-inline: 0.75rem;
+      bottom: 0.75rem;
+      height: 3.25rem;
+      border-bottom: 1px solid var(--color-line);
+      border-radius: var(--radius-sm);
+      padding-inline: 0.75rem;
+    }
+
+    .tabs__list {
+      gap: clamp(0.75rem, 4.2vw, 1.25rem);
+    }
+
+    .tabs__link {
+      font-size: 0.8125rem;
+    }
+
+    .tabs__lang {
+      padding-left: clamp(0.75rem, 4.2vw, 1.25rem);
+    }
+  }
+</style>

@@ -34,13 +34,12 @@ async function longestLineInCharacters(blocks: Locator) {
 }
 
 test.describe("visual polish", () => {
-  test("the active nav tab shows a solid pill with brand text", async ({
+  test("the active nav tab is marked with solid brand text", async ({
     page,
   }) => {
     await page.goto("/en/resume");
 
     const activeLink = page.locator('nav a[aria-current="page"]');
-    await expect(activeLink).toHaveCSS("background-color", canvasColor);
     await expect(activeLink).toHaveCSS("color", brandStrongColor);
     await expect(activeLink).toHaveCSS(
       "-webkit-text-fill-color",
@@ -67,10 +66,44 @@ test.describe("visual polish", () => {
   test("sidebar contact labels are at least 12px", async ({ page }) => {
     await page.goto("/");
 
-    const labels = page.locator(".contact-row p.uppercase");
-    await expect(labels).toHaveCount(2);
+    const labels = page.locator("[data-identity-sidebar] .overhead");
+    await expect(labels).toHaveCount(4);
     for (const label of await labels.all()) {
       await expect(label).toHaveCSS("font-size", "12px");
+    }
+  });
+
+  test("hovering the photo reveals the memoji", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+
+    const avatar = page.locator(".avatar-box");
+    await expect(avatar.locator(".avatar-box__memoji")).toHaveCSS(
+      "opacity",
+      "0",
+    );
+    await avatar.hover();
+    await expect(avatar.locator(".avatar-box__memoji")).toHaveCSS(
+      "opacity",
+      "1",
+    );
+  });
+
+  test("home sections keep the panel from scrolling sideways", async ({
+    page,
+  }) => {
+    for (const width of [390, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+
+      const overflow = await page
+        .locator("body")
+        .evaluate(
+          (body) =>
+            body.ownerDocument.documentElement.scrollWidth -
+            body.ownerDocument.documentElement.clientWidth,
+        );
+      expect(overflow).toBeLessThanOrEqual(0);
     }
   });
 

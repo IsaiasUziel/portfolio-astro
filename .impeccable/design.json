@@ -1,0 +1,561 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T19:50:36Z",
+  "title": "Design System: Isaías Cordero · Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "gold": {
+        "role": "primary",
+        "displayName": "Signal Gold",
+        "canonical": "#ffdb6e",
+        "tonalRamp": [
+          "#100a00",
+          "#2f2400",
+          "#514000",
+          "#765e00",
+          "#9e7e00",
+          "#bea350",
+          "#ddc88c",
+          "#fceec5"
+        ]
+      },
+      "gold-deep": {
+        "role": "primary",
+        "displayName": "Amber Deep",
+        "canonical": "#ffbc5e",
+        "tonalRamp": [
+          "#130900",
+          "#352000",
+          "#5b3a00",
+          "#845600",
+          "#b07400",
+          "#ce9a54",
+          "#eac28e",
+          "#ffebd2"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Night Canvas",
+        "canonical": "#161822",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#242529",
+          "#404249",
+          "#5e616b",
+          "#7f828f",
+          "#a2a4af",
+          "#c7c9d1",
+          "#edeef4"
+        ]
+      },
+      "surface-1": {
+        "role": "neutral",
+        "displayName": "Panel Navy",
+        "canonical": "#1c1e2b",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#24252b",
+          "#40414b",
+          "#5e606d",
+          "#7e8192",
+          "#a2a4b2",
+          "#c6c8d3",
+          "#eceef6"
+        ]
+      },
+      "surface-2": {
+        "role": "neutral",
+        "displayName": "Tab Slate",
+        "canonical": "#292c3d",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#23252c",
+          "#3f414d",
+          "#5d6070",
+          "#7d8195",
+          "#a1a4b5",
+          "#c6c8d6",
+          "#eceef7"
+        ]
+      },
+      "surface-3": {
+        "role": "neutral",
+        "displayName": "Well Navy",
+        "canonical": "#1f2130",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#23252b",
+          "#40414c",
+          "#5e606f",
+          "#7e8194",
+          "#a1a4b4",
+          "#c6c8d5",
+          "#eceef7"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#313447",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#23242c",
+          "#3f414e",
+          "#5d6071",
+          "#7d8197",
+          "#a0a4b6",
+          "#c5c8d7",
+          "#eceef8"
+        ]
+      },
+      "edge-gray": {
+        "role": "neutral",
+        "displayName": "Edge Gray",
+        "canonical": "#464a63",
+        "tonalRamp": [
+          "#0a0b10",
+          "#23242e",
+          "#3e4150",
+          "#5c6075",
+          "#7c809c",
+          "#9fa4bb",
+          "#c5c8da",
+          "#ebeefb"
+        ]
+      },
+      "matte-light": {
+        "role": "neutral",
+        "displayName": "Matte (light stop)",
+        "canonical": "#3b3e54",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#23242d",
+          "#3f414f",
+          "#5d6073",
+          "#7d8199",
+          "#a0a4b8",
+          "#c5c8d8",
+          "#eceef9"
+        ]
+      },
+      "matte-dark": {
+        "role": "neutral",
+        "displayName": "Matte (dark stop)",
+        "canonical": "#2b2e40",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#23252c",
+          "#3f414d",
+          "#5d6071",
+          "#7d8196",
+          "#a0a4b6",
+          "#c5c8d6",
+          "#eceef8"
+        ]
+      },
+      "heading": {
+        "role": "neutral",
+        "displayName": "Heading White",
+        "canonical": "#fcfcfc",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "body": {
+        "role": "neutral",
+        "displayName": "Body Gray",
+        "canonical": "#d6d6d6",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Lavender-Gray",
+        "canonical": "#a4a7b8",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#24252a",
+          "#40414a",
+          "#5e606d",
+          "#7e8191",
+          "#a2a4b2",
+          "#c6c8d3",
+          "#edeef6"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#161822",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#242529",
+          "#404249",
+          "#5e616b",
+          "#7f828f",
+          "#a2a4af",
+          "#c7c9d1",
+          "#edeef4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The single page title (h1) with the gold title bar. 1.5rem on phones."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section titles. 1.125rem on phones."
+      },
+      "title-sm": {
+        "displayName": "Title Small",
+        "purpose": "Card, timeline-role and recommender titles. 1rem on phones."
+      },
+      "name": {
+        "displayName": "Name",
+        "purpose": "The sidebar name only. 1.0625rem on phones."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Case excerpt under the case title, max 40rem."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All running text; measure 34-36rem; case prose at 1.8 line height."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Tab labels. 0.875rem below 768px, 0.8125rem on phones."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Button labels in Signal Gold. 0.875rem on phones."
+      },
+      "button-small": {
+        "displayName": "Button Small",
+        "purpose": "Contacts toggle and the 404's English actions."
+      },
+      "badge": {
+        "displayName": "Badge",
+        "purpose": "The title pill under the sidebar name. 0.75rem on phones."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase data labels above a value only; never an eyebrow above a heading."
+      }
+    },
+    "shadows": [
+      {
+        "name": "panel-lift",
+        "value": "-4px 8px 24px rgba(0, 0, 0, 0.25)",
+        "purpose": "The two outer panels (identity card and content panel)."
+      },
+      {
+        "name": "tile-lift",
+        "value": "0 16px 30px rgba(0, 0, 0, 0.25)",
+        "purpose": "Icon tiles, avatars, small buttons, the touch nav bar, inner cards on phones."
+      },
+      {
+        "name": "button-lift",
+        "value": "0 16px 40px rgba(0, 0, 0, 0.25)",
+        "purpose": "Buttons and the dialog card."
+      },
+      {
+        "name": "card-float",
+        "value": "0 25px 50px rgba(0, 0, 0, 0.15)",
+        "purpose": "Inner cards above 580px."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Default easing for hovers, reveals and the crossfade."
+      },
+      {
+        "name": "motion-fast",
+        "value": "160ms ease",
+        "purpose": "Color, opacity and underline changes on links and controls."
+      },
+      {
+        "name": "motion-soft",
+        "value": "300ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Gradient-edge and fill changes on buttons and cards, chevron rotation."
+      },
+      {
+        "name": "avatar-crossfade",
+        "value": "opacity 450ms, transform 600ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Photo to memoji on hover or focus inside the identity card; reduced motion: opacity 120ms linear only."
+      },
+      {
+        "name": "panel-transition",
+        "value": "out 180ms ease (fade, 6px down); in 260ms ease-out-expo (fade, 8px up)",
+        "purpose": "The one view transition of the main panel between pages; none under reduced motion."
+      },
+      {
+        "name": "contacts-expand",
+        "value": "grid-template-rows 350ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Compact identity card contacts open and close; none under reduced motion."
+      },
+      {
+        "name": "cover-zoom",
+        "value": "transform 600ms cubic-bezier(0.16, 1, 0.3, 1), scale 1.05",
+        "purpose": "Case-cover art on card hover or focus; no scale under reduced motion."
+      },
+      {
+        "name": "dialog-enter",
+        "value": "320ms cubic-bezier(0.16, 1, 0.3, 1), from translateY(1.5rem) scale(0.96)",
+        "purpose": "Recommendation dialog opening; none under reduced motion."
+      },
+      {
+        "name": "dialog-exit",
+        "value": "180ms ease-in, to translateY(0.75rem) scale(0.98)",
+        "purpose": "Recommendation dialog closing; instant under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "container-sm",
+        "value": "min-width: 36rem (576px)",
+        "purpose": "Shell caps at 540px."
+      },
+      {
+        "name": "phone",
+        "value": "max-width: 36.25rem (580px)",
+        "purpose": "Phone density: 15/20px padding, smaller titles, floating inset nav bar, icon-only contacts toggle."
+      },
+      {
+        "name": "md",
+        "value": "min-width: 48rem (768px)",
+        "purpose": "Shell 720px, 30px gaps, two-column gallery, skills and case facts."
+      },
+      {
+        "name": "lg",
+        "value": "min-width: 62rem (992px)",
+        "purpose": "Shell 960px; nav moves from the bottom bar into the panel's top-right tab; services 2 columns, gallery 3 columns, 2 recommendations per view."
+      },
+      {
+        "name": "xl",
+        "value": "min-width: 75rem (1200px)",
+        "purpose": "Two-column frame 297fr/942fr with 25px gap; full identity card; content 1110px."
+      },
+      {
+        "name": "xl-2",
+        "value": "min-width: 81.25rem (1300px)",
+        "purpose": "Content 1200px."
+      },
+      {
+        "name": "xl-3",
+        "value": "min-width: 87.5rem (1400px)",
+        "purpose": "Content 1264px: columns exactly 297/942."
+      },
+      {
+        "name": "tall",
+        "value": "min-width: 75rem and min-height: 55rem",
+        "purpose": "Identity card becomes sticky 30px from the top."
+      }
+    ],
+    "gradients": [
+      {
+        "name": "gradient-gold",
+        "value": "linear-gradient(137.84deg, #ffdb6e 26.31%, #ffbc5e 93.75%)",
+        "purpose": "Title bar, timeline dots, active carousel dot, case-cover orb. Shapes only, never text."
+      },
+      {
+        "name": "gradient-border",
+        "value": "linear-gradient(155deg, #ffda6d 0%, rgba(255, 191, 96, 0) 50%)",
+        "purpose": "Gold 1px edge: hover state of buttons, recommendation cards, next-case link; the gallery arrow tile."
+      },
+      {
+        "name": "gradient-border-gray",
+        "value": "linear-gradient(135deg, #464a63 0%, rgba(70, 74, 99, 0) 48.44%)",
+        "purpose": "At-rest 1px edge of inner cards, icon tiles and buttons."
+      },
+      {
+        "name": "gradient-soft",
+        "value": "linear-gradient(135deg, rgba(255, 218, 109, 0.0375) 0%, rgba(255, 189, 94, 0) 100%), #1c1e2b",
+        "purpose": "Fill of gold-edged boxes."
+      },
+      {
+        "name": "gradient-btn",
+        "value": "linear-gradient(135deg, rgba(52, 55, 76, 0.25) 0%, rgba(28, 30, 43, 0) 100%), #1f2130",
+        "purpose": "Fill of inner cards and buttons at rest."
+      },
+      {
+        "name": "gradient-icon",
+        "value": "linear-gradient(135deg, rgba(255, 218, 109, 0.25) 0%, rgba(255, 189, 94, 0) 59.86%), #1f2130",
+        "purpose": "Icon tile fill and the gold wash on button and next-case hover."
+      },
+      {
+        "name": "gradient-gray",
+        "value": "linear-gradient(137.84deg, #3b3e54 2.69%, #2b2e40 93.75%)",
+        "purpose": "Matte behind the avatar photo, memojis and recommender avatars."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Navy key with a gold label and stroke icon; the edge and fill turn gold on hover. The only primary action style; there is no filled-gold button.",
+      "html": "<a class=\"ds-btn\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2.5\"></rect><path d=\"m4 7 8 6 8-6\"></path></svg>Enviar correo</a>",
+      "css": ".ds-btn { position: relative; z-index: 0; border-radius: 0.875rem; background: linear-gradient(135deg, #464a63 0%, rgba(70, 74, 99, 0) 48.44%); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25); } .ds-btn::before { content: \"\"; position: absolute; inset: 1px; z-index: -1; border-radius: inherit; background: linear-gradient(135deg, rgba(52, 55, 76, 0.25) 0%, rgba(28, 30, 43, 0) 100%), var(--color-surface-3, #1f2130); transition: background 300ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 1rem 1.5rem; font: 400 1rem/1.2 var(--font-sans, Poppins, ui-sans-serif, system-ui, sans-serif); color: var(--color-gold, #ffdb6e); text-decoration: none; } .ds-btn:hover { background: linear-gradient(155deg, #ffda6d 0%, rgba(255, 191, 96, 0) 50%); } .ds-btn:hover::before { background: linear-gradient(135deg, rgba(255, 218, 109, 0.25) 0%, rgba(255, 189, 94, 0) 59.86%), var(--color-surface-3, #1f2130); } .ds-btn:focus-visible { outline: 2px solid var(--color-gold, #ffdb6e); outline-offset: 3px; } .ds-btn svg { width: 1rem; height: 1rem; flex-shrink: 0; }"
+    },
+    {
+      "name": "Small Button",
+      "kind": "button",
+      "refersTo": "button-small",
+      "description": "Compact key for the identity card's contacts toggle and secondary actions; same edge and hover as the primary button.",
+      "html": "<button class=\"ds-btn-sm\" type=\"button\" aria-expanded=\"false\">Mostrar contacto<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"></path></svg></button>",
+      "css": ".ds-btn-sm { position: relative; z-index: 0; border-radius: 0.875rem; background: linear-gradient(135deg, #464a63 0%, rgba(70, 74, 99, 0) 48.44%); box-shadow: 0 16px 30px rgba(0, 0, 0, 0.25); } .ds-btn-sm::before { content: \"\"; position: absolute; inset: 1px; z-index: -1; border-radius: inherit; background: linear-gradient(135deg, rgba(52, 55, 76, 0.25) 0%, rgba(28, 30, 43, 0) 100%), var(--color-surface-3, #1f2130); transition: background 300ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-sm { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding: 0.625rem 1rem; border: 0; font: 400 0.8125rem/1.2 var(--font-sans, Poppins, ui-sans-serif, system-ui, sans-serif); color: var(--color-gold, #ffdb6e); cursor: pointer; } .ds-btn-sm:hover { background: linear-gradient(155deg, #ffda6d 0%, rgba(255, 191, 96, 0) 50%); } .ds-btn-sm:hover::before { background: linear-gradient(135deg, rgba(255, 218, 109, 0.25) 0%, rgba(255, 189, 94, 0) 59.86%), var(--color-surface-3, #1f2130); } .ds-btn-sm:focus-visible { outline: 2px solid var(--color-gold, #ffdb6e); outline-offset: 3px; } .ds-btn-sm svg { width: 1rem; height: 1rem; transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-sm[aria-expanded=\"true\"] svg { transform: rotate(180deg); }"
+    },
+    {
+      "name": "Text Link",
+      "kind": "custom",
+      "refersTo": "text-link",
+      "description": "Gold link whose label carries a 35% gold underline that fills on hover, with a trailing arrow.",
+      "html": "<div class=\"ds-link-stage\"><a class=\"ds-text-link\" href=\"#\"><span class=\"ds-text-link__label\">Ver todos los casos</span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m13 6 6 6-6 6\"></path></svg></a></div>",
+      "css": ".ds-link-stage { background: var(--color-surface-1, #1c1e2b); padding: 1.5rem; } .ds-text-link { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 1.5rem; font: 400 0.875rem/1.65 var(--font-sans, Poppins, ui-sans-serif, system-ui, sans-serif); color: var(--color-gold, #ffdb6e); text-decoration: none; } .ds-text-link__label { text-decoration: underline; text-decoration-color: rgba(255, 219, 110, 0.35); text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: text-decoration-color 160ms ease; } .ds-text-link:hover .ds-text-link__label { text-decoration-color: currentColor; } .ds-text-link:focus-visible { outline: 2px solid var(--color-gold, #ffdb6e); outline-offset: 3px; border-radius: 0.5rem; } .ds-text-link svg { width: 0.875rem; height: 0.875rem; }"
+    },
+    {
+      "name": "Title Badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "The job-title pill under the sidebar name.",
+      "html": "<p class=\"ds-badge\">Senior Software Engineer</p>",
+      "css": ".ds-badge { display: inline-block; margin: 0; border-radius: 0.5rem; background: var(--color-surface-2, #292c3d); padding: 0.5rem 1rem; font: 300 0.8125rem/1.3 var(--font-sans, Poppins, ui-sans-serif, system-ui, sans-serif); color: var(--color-body, #d6d6d6); }"
+    },
+    {
+      "name": "Contact Row",
+      "kind": "custom",
+      "refersTo": "icon-tile",
+      "description": "Identity-card row: gold stroke icon in a 48px tile, an uppercase data label, and a white value that turns gold on hover.",
+      "html": "<div class=\"ds-contact-stage\"><div class=\"ds-contact\"><span class=\"ds-icon-tile\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2.5\"></rect><path d=\"m4 7 8 6 8-6\"></path></svg></span><div class=\"ds-contact__info\"><span class=\"ds-label\">Email</span><a class=\"ds-contact__value\" href=\"#\">icordero.dev@gmail.com</a></div></div></div>",
+      "css": ".ds-contact-stage { background: var(--color-surface-1, #1c1e2b); padding: 1.5rem; } .ds-contact { display: flex; align-items: center; gap: 1rem; } .ds-icon-tile { position: relative; z-index: 0; border-radius: 0.75rem; background: linear-gradient(135deg, #464a63 0%, rgba(70, 74, 99, 0) 48.44%); box-shadow: 0 16px 30px rgba(0, 0, 0, 0.25); } .ds-icon-tile::before { content: \"\"; position: absolute; inset: 1px; z-index: -1; border-radius: inherit; background: linear-gradient(135deg, rgba(255, 218, 109, 0.25) 0%, rgba(255, 189, 94, 0) 59.86%), var(--color-surface-3, #1f2130); transition: background 300ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-icon-tile { display: inline-grid; place-items: center; flex-shrink: 0; width: 3rem; height: 3rem; color: var(--color-gold, #ffdb6e); } .ds-icon-tile svg { width: 1.125rem; height: 1.125rem; } .ds-contact__info { line-height: 1.5; } .ds-label { display: block; font: 400 0.75rem/1.4 var(--font-sans, Poppins, ui-sans-serif, system-ui, sans-serif); letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-muted, #a4a7b8); } .ds-contact__value { display: block; margin-top: 0.125rem; font: 300 0.875rem/1.5 var(--font-sans, Poppins, ui-sans-serif, system-ui, sans-serif); color: var(--color-heading, #fcfcfc); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.2em; transition: color 160ms ease; } .ds-contact__value:hover { color: var(--color-gold, #ffdb6e); text-decoration-color: currentColor; } .ds-contact__value:focus-visible { outline: 2px solid var(--color-gold, #ffdb6e); outline-offset: 3px; border-radius: 0.5rem; }"
+    },
+    {
+      "name": "Nav Tab",
+      "kind": "nav",
+      "refersTo": "nav-tab",
+      "description": "Desktop folder tab in the panel's top-right corner: current page in gold, language switch after a hairline divider. Hover shifts the label to Muted (about 5.7:1 on the tab).",
+      "html": "<nav class=\"ds-tabs\" aria-label=\"Navegación principal\"><ul class=\"ds-tabs__list\"><li><a class=\"ds-tabs__link\" href=\"#\" aria-current=\"page\">Inicio</a></li><li><a class=\"ds-tabs__link\" href=\"#\">Trayectoria</a></li><li><a class=\"ds-tabs__link\" href=\"#\">Casos</a></li><li><a class=\"ds-tabs__link\" href=\"#\">Contacto</a></li><li class=\"ds-tabs__lang\"><a class=\"ds-lang\" href=\"#\" hreflang=\"en\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M3 12h18\"></path><path d=\"M12 3a14 14 0 0 1 0 18\"></path><path d=\"M12 3a14 14 0 0 0 0 18\"></path></svg><span>EN</span></a></li></ul></nav>",
+      "css": ".ds-tabs { display: inline-flex; align-items: center; height: 4rem; padding-inline: 2.375rem; border: 1px solid var(--color-line, #313447); border-radius: 0 1.25rem 0 1.25rem; background: var(--color-surface-2, #292c3d); } .ds-tabs__list { display: flex; align-items: center; gap: 2.75rem; margin: 0; padding: 0; list-style: none; } .ds-tabs__link { display: inline-flex; align-items: center; min-height: 2.5rem; font: 500 0.9375rem/1.65 var(--font-sans, Poppins, ui-sans-serif, system-ui, sans-serif); color: var(--color-body, #d6d6d6); text-decoration: none; white-space: nowrap; transition: color 160ms ease; } .ds-tabs__link:hover { color: var(--color-muted, #a4a7b8); } .ds-tabs__link[aria-current=\"page\"] { color: var(--color-gold, #ffdb6e); } .ds-tabs__link:focus-visible, .ds-lang:focus-visible { outline: 2px solid var(--color-gold, #ffdb6e); outline-offset: 3px; border-radius: 0.5rem; } .ds-tabs__lang { display: flex; align-items: center; min-height: 1.5rem; padding-left: 2.75rem; border-left: 1px solid var(--color-line, #313447); } .ds-lang { display: inline-flex; align-items: center; gap: 0.375rem; min-width: 2.5rem; min-height: 2.5rem; font: 500 0.875rem/1 var(--font-sans, Poppins, ui-sans-serif, system-ui, sans-serif); letter-spacing: 0.04em; color: var(--color-body, #d6d6d6); text-decoration: none; } .ds-lang:hover { color: var(--color-gold, #ffdb6e); } .ds-lang svg { width: 1rem; height: 1rem; }"
+    },
+    {
+      "name": "Service Card",
+      "kind": "card",
+      "refersTo": "card-inner",
+      "description": "Inner card with a 40px gold line icon beside a title and body; gray gradient edge at rest.",
+      "html": "<div class=\"ds-card-stage\"><article class=\"ds-card\"><svg viewBox=\"0 0 40 40\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 5 4 13l16 8 16-8-16-8Z\"></path><path d=\"m4 20 16 8 16-8\"></path><path d=\"m4 27 16 8 16-8\"></path></svg><div class=\"ds-card__body\"><h3 class=\"ds-card__title\">Arquitectura frontend</h3><p class=\"ds-card__text\">Interfaces y sistemas de UI consistentes con React, Next.js, Astro y TypeScript.</p></div></article></div>",
+      "css": ".ds-card-stage { background: var(--color-surface-1, #1c1e2b); padding: 1.875rem; } .ds-card { position: relative; z-index: 0; border-radius: 1rem; background: linear-gradient(135deg, #464a63 0%, rgba(70, 74, 99, 0) 48.44%); box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15); } .ds-card::before { content: \"\"; position: absolute; inset: 1px; z-index: -1; border-radius: inherit; background: linear-gradient(135deg, rgba(52, 55, 76, 0.25) 0%, rgba(28, 30, 43, 0) 100%), var(--color-surface-3, #1f2130); transition: background 300ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-card { display: flex; align-items: flex-start; gap: 1rem; max-width: 26rem; padding: 1.875rem; } .ds-card > svg { flex-shrink: 0; width: 2.5rem; height: 2.5rem; color: var(--color-gold, #ffdb6e); } .ds-card__title { margin: 0 0 0.5rem; font: 600 1.125rem/1.3 var(--font-sans, Poppins, ui-sans-serif, system-ui, sans-serif); color: var(--color-heading, #fcfcfc); } .ds-card__text { margin: 0; font: 300 0.9375rem/1.65 var(--font-sans, Poppins, ui-sans-serif, system-ui, sans-serif); color: var(--color-body, #d6d6d6); }"
+    },
+    {
+      "name": "Recommendation Card",
+      "kind": "card",
+      "refersTo": "testimonial-avatar",
+      "description": "Inner card with the avatar overhanging the top edge, quote clamped to three lines, gold quote mark; the gold edge lights on hover. Avatars are alohe/memojis (MIT); initials fallback shown here.",
+      "html": "<div class=\"ds-review-stage\"><article class=\"ds-review\"><span class=\"ds-review__mark\"><svg viewBox=\"0 0 32 32\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M6 23.5c0-6.2 2.6-11.1 7.6-14.5l1.6 2.2c-2.9 2.3-4.4 4.8-4.6 7.6.4-.1.8-.1 1.2-.1 2.6 0 4.4 1.9 4.4 4.4 0 2.6-2 4.4-4.6 4.4C8.2 27.5 6 25.9 6 23.5Zm12.6 0c0-6.2 2.6-11.1 7.6-14.5l1.6 2.2c-2.9 2.3-4.4 4.8-4.6 7.6.4-.1.8-.1 1.2-.1 2.6 0 4.4 1.9 4.4 4.4 0 2.6-2 4.4-4.6 4.4-3.4 0-5.6-1.6-5.6-4Z\"></path></svg></span><div class=\"ds-review__head\"><span class=\"ds-review__avatar\" aria-hidden=\"true\">SE</span><div class=\"ds-review__who\"><h3 class=\"ds-review__name\">Sam Esteban</h3><p class=\"ds-review__role\">Desarrollador Front-End</p></div></div><blockquote class=\"ds-review__quote\" lang=\"es\">Si hay alguien dispuesto a que crezcas en tu puesto es Isaias, tremendo Team Leader, gurú del desarrollo y por sobretodo excelente compañero de equipo.</blockquote></article></div>",
+      "css": ".ds-review-stage { background: var(--color-surface-1, #1c1e2b); padding: 3.5rem 1.875rem 1.875rem; } .ds-review { position: relative; z-index: 0; border-radius: 1rem; background: linear-gradient(135deg, #464a63 0%, rgba(70, 74, 99, 0) 48.44%); box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15); } .ds-review::before { content: \"\"; position: absolute; inset: 1px; z-index: -1; border-radius: inherit; background: linear-gradient(135deg, rgba(52, 55, 76, 0.25) 0%, rgba(28, 30, 43, 0) 100%), var(--color-surface-3, #1f2130); transition: background 300ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-review { display: flex; flex-direction: column; max-width: 26rem; padding: 1.875rem 1.875rem 1.5rem; cursor: pointer; } .ds-review:hover { background: linear-gradient(155deg, #ffda6d 0%, rgba(255, 191, 96, 0) 50%); } .ds-review:hover::before { background: linear-gradient(135deg, rgba(255, 218, 109, 0.0375) 0%, rgba(255, 189, 94, 0) 100%), var(--color-surface-1, #1c1e2b); } .ds-review__mark { position: absolute; top: 1.5rem; right: 1.875rem; width: 1.75rem; height: 1.75rem; color: var(--color-gold, #ffdb6e); opacity: 0.35; } .ds-review__mark svg { width: 100%; height: 100%; } .ds-review__head { display: flex; align-items: flex-start; gap: 0.9375rem; margin-top: -3.75rem; padding-right: 2.5rem; } .ds-review__avatar { display: grid; place-items: center; flex-shrink: 0; width: 5rem; height: 5rem; border-radius: 1.125rem; background: linear-gradient(137.84deg, #3b3e54 2.69%, #2b2e40 93.75%); box-shadow: 0 16px 30px rgba(0, 0, 0, 0.25); font: 600 1rem/1 var(--font-sans, Poppins, ui-sans-serif, system-ui, sans-serif); color: var(--color-heading, #fcfcfc); } .ds-review__who { min-width: 0; margin-top: 2.25rem; } .ds-review__name { margin: 0; font: 600 1.125rem/1.3 var(--font-sans, Poppins, ui-sans-serif, system-ui, sans-serif); color: var(--color-heading, #fcfcfc); } .ds-review__role { margin: 0; overflow: hidden; font: 300 0.8125rem/1.65 var(--font-sans, Poppins, ui-sans-serif, system-ui, sans-serif); color: var(--color-muted, #a4a7b8); text-overflow: ellipsis; white-space: nowrap; } .ds-review__quote { display: -webkit-box; margin: 0.875rem 0 0; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; font: 300 0.9375rem/1.65 var(--font-sans, Poppins, ui-sans-serif, system-ui, sans-serif); color: var(--color-body, #d6d6d6); }"
+    },
+    {
+      "name": "Case Cover Card",
+      "kind": "card",
+      "refersTo": "case-cover",
+      "description": "Open gallery card: a geometric cover with title and role below. The sample shows the fallback art (grid, two pale panels, gold orb; tone 2). Real cases draw their own SVG motif from the same parts (CaseCover.astro). The art zooms and a gold-edged arrow tile appears on hover or focus.",
+      "html": "<div class=\"ds-case-stage\"><article class=\"ds-case\"><div class=\"ds-cover\" aria-hidden=\"true\"><div class=\"ds-cover__art\"><div class=\"ds-cover__grid\"></div><div class=\"ds-cover__panel ds-cover__panel--main\"></div><div class=\"ds-cover__panel ds-cover__panel--side\"></div><div class=\"ds-cover__line ds-cover__line--a\"></div><div class=\"ds-cover__line ds-cover__line--b\"></div><div class=\"ds-cover__orb\"></div></div><span class=\"ds-cover__icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7\"></path><path d=\"M8 7h9v9\"></path></svg></span></div><h3 class=\"ds-case__title\"><a class=\"ds-case__link\" href=\"#\">Landing liviana para evento masivo en vivo</a></h3><p class=\"ds-case__role\">Desarrollador principal</p></article></div>",
+      "css": ".ds-case-stage { background: var(--color-surface-1, #1c1e2b); padding: 1.875rem; } .ds-case { position: relative; max-width: 18rem; } .ds-cover { position: relative; height: 12.75rem; overflow: hidden; border-radius: 1rem; background: radial-gradient(circle at 78% 18%, rgba(255, 219, 110, 0.34), transparent 28%), linear-gradient(135deg, rgba(103, 133, 255, 0.34), rgba(255, 255, 255, 0.04)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); } .ds-cover::after { content: \"\"; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, transparent 45%, rgba(22, 24, 34, 0.38)); transition: background-color 300ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-cover__art { position: absolute; inset: 0; transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-cover__grid { position: absolute; inset: -30%; background-image: linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px); background-size: 1.2rem 1.2rem; transform: rotate(-12deg) scale(1.1); } .ds-cover__panel, .ds-cover__line, .ds-cover__orb { position: absolute; z-index: 1; } .ds-cover__panel { border-radius: 0.85rem; background: rgba(252, 252, 252, 0.82); box-shadow: 0 18px 30px rgba(0, 0, 0, 0.18); } .ds-cover__panel--main { left: 16%; top: 20%; width: 52%; height: 50%; transform: rotate(-8deg); } .ds-cover__panel--side { right: 12%; bottom: 17%; width: 34%; height: 34%; transform: rotate(9deg); opacity: 0.72; } .ds-cover__line { left: 23%; height: 0.35rem; border-radius: 999px; background: rgba(28, 30, 43, 0.28); transform: rotate(-8deg); } .ds-cover__line--a { top: 36%; width: 34%; } .ds-cover__line--b { top: 48%; width: 24%; } .ds-cover__orb { right: 19%; top: 25%; width: 2.5rem; height: 2.5rem; border-radius: 999px; background: linear-gradient(137.84deg, #ffdb6e 26.31%, #ffbc5e 93.75%); } .ds-cover__icon { position: relative; z-index: 0; border-radius: 0.75rem; background: linear-gradient(155deg, #ffda6d 0%, rgba(255, 191, 96, 0) 50%); box-shadow: 0 16px 30px rgba(0, 0, 0, 0.25); } .ds-cover__icon::before { content: \"\"; position: absolute; inset: 1px; z-index: -1; border-radius: inherit; background: linear-gradient(135deg, rgba(255, 218, 109, 0.25) 0%, rgba(255, 189, 94, 0) 59.86%), var(--color-surface-3, #1f2130); transition: background 300ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-cover__icon { position: absolute; top: 50%; left: 50%; z-index: 3; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; color: var(--color-gold, #ffdb6e); opacity: 0; transform: translate(-50%, -50%) scale(0.6); transition: opacity 300ms cubic-bezier(0.16, 1, 0.3, 1), transform 500ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-cover__icon svg { width: 1.375rem; height: 1.375rem; } .ds-case:hover .ds-cover__art, .ds-case:focus-within .ds-cover__art { transform: scale(1.05); } .ds-case:hover .ds-cover::after, .ds-case:focus-within .ds-cover::after { background-color: rgba(14, 15, 22, 0.35); } .ds-case:hover .ds-cover__icon, .ds-case:focus-within .ds-cover__icon { opacity: 1; transform: translate(-50%, -50%) scale(1); } .ds-case__title { margin: 1rem 0 0; padding-inline: 0.5rem; font: 400 0.9375rem/1.45 var(--font-sans, Poppins, ui-sans-serif, system-ui, sans-serif); } .ds-case__link { color: var(--color-heading, #fcfcfc); text-decoration: none; } .ds-case:hover .ds-case__link { color: var(--color-gold, #ffdb6e); } .ds-case__link::after { content: \"\"; position: absolute; inset: 0; z-index: 4; border-radius: 1rem; } .ds-case__link:focus-visible { outline: none; } .ds-case__link:focus-visible::after { outline: 2px solid var(--color-gold, #ffdb6e); outline-offset: 4px; } .ds-case__role { margin: 0.25rem 0 0; padding-inline: 0.5rem; font: 300 0.875rem/1.65 var(--font-sans, Poppins, ui-sans-serif, system-ui, sans-serif); color: var(--color-muted, #a4a7b8); } @media (prefers-reduced-motion: reduce) { .ds-case:hover .ds-cover__art, .ds-case:focus-within .ds-cover__art { transform: none; } .ds-cover__icon, .ds-case:hover .ds-cover__icon, .ds-case:focus-within .ds-cover__icon { transform: translate(-50%, -50%); transition: opacity 160ms ease; } }"
+    },
+    {
+      "name": "Page Title",
+      "kind": "custom",
+      "refersTo": "headline",
+      "description": "The single h1 of a page with its 40x5px gold-gradient title bar (30x3px on phones).",
+      "html": "<div class=\"ds-title-stage\"><h1 class=\"ds-title\">Sobre mí</h1></div>",
+      "css": ".ds-title-stage { background: var(--color-surface-1, #1c1e2b); padding: 1.875rem 1.875rem 0.5rem; } .ds-title { position: relative; margin: 0 0 2.3125rem; font: 600 2rem/1.3 var(--font-sans, Poppins, ui-sans-serif, system-ui, sans-serif); color: var(--color-heading, #fcfcfc); text-wrap: balance; } .ds-title::after { content: \"\"; position: absolute; bottom: -1.0625rem; left: 0; width: 2.5rem; height: 0.3125rem; border-radius: 0.5rem; background: linear-gradient(137.84deg, #ffdb6e 26.31%, #ffbc5e 93.75%); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Card Beside the Folder",
+    "overview": "The whole site is one frame: a calling card (photo, name, title, contact rows) standing beside a folder whose tab sits in its top-right corner. The frame is the vCard4 style-2 template, a binding reference chosen by the owner. Its proportions are kept, its grays are replaced by his navy and gold. Every page is a sheet inside the same folder (home, career, case archive, case detail, 404), so nothing grows in the panel that the template would not hold.\n\nDensity is calm and evenly paced on a 15/30px rhythm. Depth is stacked navy surfaces with 1px edges and low, soft black shadows. Gold is a signal, not a surface. What makes the frame his rather than the template's is his photo turning into his memoji, his gold, the abstract case covers and recommendations from people he led. Motion is short and quiet: 0.3s expo-out hovers, one panel transition between pages and one signature crossfade.\n\nConfirmed rejections: a landing-page hero, big-number stats or marketing bands inside the panel; numbered case cards with tag chips; client screenshots, logos and invented metrics.",
+    "keyCharacteristics": [
+      "Identity card and content panel side by side at the template's 297/942 proportions from 1200px up.",
+      "Navigation as a folder tab in the panel's top-right corner on desktop, a bottom bar on touch widths.",
+      "Four navy layers separated by 1px hairlines and soft downward shadows.",
+      "One warm gold accent for state and action, drawn as a gradient on shapes only.",
+      "Poppins throughout: light 300 body, semibold 600 headings.",
+      "Rounded-square faces: his photo, his memoji and the recommenders' memoji avatars."
+    ],
+    "rules": [
+      {
+        "name": "The Gold Is a Signal Rule",
+        "body": "Gold marks state, action and time: the current tab, links, button labels, dates, icon strokes and markers. It never fills a panel or card, never colors paragraphs or page and section titles, and its gradient only fills small shapes (the 40×5px title bar, dots, the orb).",
+        "section": "colors"
+      },
+      {
+        "name": "The Edge Lights on Hover Rule",
+        "body": "Inner cards, icon tiles and buttons wear the gray gradient edge at rest. The gold edge and gold wash are the hover state of buttons, recommendation cards and the next-case link. (The direction contract described a gold edge at rest; the build keeps gold for hover, and the build is the record.)",
+        "section": "colors"
+      },
+      {
+        "name": "The Contained Hue Rule",
+        "body": "Hues other than navy and gold live only inside two components: the six case-cover tints and the seven stack-chip tones. They never reach text, borders or surfaces elsewhere.",
+        "section": "colors"
+      },
+      {
+        "name": "The Label Is Data Rule",
+        "body": "The 12px uppercase label names the value directly beneath it (contact rows Email, LinkedIn, Currículum, Ubicación; case facts Rol and Stack). It never sits above a heading as an eyebrow or kicker.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Title Bar Rule",
+        "body": "Only the page's single h1 carries the gold title bar. Section titles stand on weight and size alone.",
+        "section": "typography"
+      },
+      {
+        "name": "The Template Edge Rule",
+        "body": "Edge and shadow travel together because that is the vCard4 material: outer panels pair a 1px Hairline border with Panel lift, inner pieces pair a 1px gradient edge with Card or Tile lift. Add nothing on top: no inner glow, no colored halo, no second border.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the vCard4 frame at its proportions: 297/942 columns with a 25px gap, the nav tab in the panel's top-right corner, and the identity card always present.",
+      "Do keep gold for state, action and time, and put Ink on any gold fill.",
+      "Do draw every icon as authored inline SVG in `currentColor` with round-capped strokes of 1.5–2; the LinkedIn and GitHub marks and the quote mark are the only filled icons.",
+      "Do frame every face as a rounded square on the Matte gradient.",
+      "Do theme the browser's own surfaces from the palette: gold selection on Ink, gold caret, `accent-color`, the 2px gold focus ring at a 3px offset, navy scrollbar colors and tabular numerals in dates.",
+      "Do give every new transition a reduced-motion branch, as the crossfade, cover zoom, dialog and panel transition already do.",
+      "Do keep hit targets at 24px or more (carousel dots 24px, tabs and the language switch 40px, buttons 40–44px).",
+      "Do derive a new case's cover tone from its slug and keep the cover abstract."
+    ],
+    "donts": [
+      "Don't put a kicker, eyebrow or uppercase label above a heading; the 12px uppercase label names data only.",
+      "Don't use gradient text; the gold gradient fills shapes only.",
+      "Don't put a bar down one side of a rounded box; use the full 1px edge, a tint or a leading icon.",
+      "Don't use unicode glyphs or emoji as icons.",
+      "Don't show client screenshots, client logos, traffic or performance numbers, or any metric not written in the case files.",
+      "Don't build a landing-page hero, big-number stats or a marketing band inside the panel.",
+      "Don't number case cards or add tag chips to them.",
+      "Don't crop faces into circles.",
+      "Don't add a second accent color outside the case covers and stack chips.",
+      "Don't translate a recommendation or drop its `lang` attribute."
+    ]
+  }
+}

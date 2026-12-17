@@ -1,225 +1,229 @@
 ---
 import type { ProjectEntry } from '../../lib/content/types';
 import type { Locale } from '../../lib/i18n';
+import { getProjectSlug } from '../../lib/content/projects';
+import CaseCover from '../ui/CaseCover.astro';
 
 interface Props {
   locale: Locale;
   title: string;
   projects: ProjectEntry[];
-  classes?: string;
+  isPageTitle?: boolean;
+  showArchiveLink?: boolean;
 }
 
-const { locale, title, projects, classes } = Astro.props;
+const { locale, title, projects, isPageTitle = false, showArchiveLink = false } = Astro.props;
 
-function getProjectSlug(project: ProjectEntry): string {
-  return project.id.split('/').filter(Boolean).at(-1) ?? project.id;
-}
-
-function getProjectHref(project: ProjectEntry): string {
-  const slug = getProjectSlug(project);
-  return locale === 'es' ? `/es/projects/${slug}` : `/en/projects/${slug}`;
-}
-
-const viewCaseLabel = locale === 'es' ? 'Ver caso' : 'View case';
+const headingId = isPageTitle ? 'page-title' : 'projects-title';
+const HeadingTag = isPageTitle ? 'h1' : 'h2';
 const roleLabel = locale === 'es' ? 'Rol' : 'Role';
+const archiveHref = `/${locale}/projects`;
+const archiveLabel = locale === 'es' ? 'Ver todos los casos' : 'See all case studies';
 ---
 
-<section class:list={["card", classes]} id="projects" aria-labelledby="projects-title">
-  <div class="mb-9">
-    <h2 id="projects-title" class="text-2xl font-semibold text-text-primary">{title}</h2>
-    <div class="mt-4 h-[0.3125rem] w-10 rounded-lg" style="background: var(--color-brand-gradient)"></div>
+<section class="projects" id="projects" aria-labelledby={headingId}>
+  <div class="projects__head">
+    <HeadingTag id={headingId} class:list={[isPageTitle ? 'title-h1 title-bar' : 'title-h2', 'projects__title']}>{title}</HeadingTag>
+    {
+      showArchiveLink && (
+        <a class="text-link projects__all" href={archiveHref}>
+          <span class="text-link__label">{archiveLabel}</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m13 6 6 6-6 6" />
+          </svg>
+        </a>
+      )
+    }
   </div>
 
-  <div class="grid gap-x-7 gap-y-9 sm:grid-cols-2 xl:grid-cols-3">
+  <div class="gallery">
     {
-      projects.map((project, index) => {
-        const href = getProjectHref(project);
-
-        return (
-          <article class="case-tile group relative">
-            <div class:list={['case-cover', `case-cover--${(index % 6) + 1}`]} aria-hidden="true">
-              <div class="case-cover__grid"></div>
-              <div class="case-cover__panel case-cover__panel--main"></div>
-              <div class="case-cover__panel case-cover__panel--side"></div>
-              <div class="case-cover__line case-cover__line--a"></div>
-              <div class="case-cover__line case-cover__line--b"></div>
-              <div class="case-cover__orb"></div>
-            </div>
-
-            <div class="mt-4">
-              <h3 class="text-base font-semibold leading-snug text-text-primary transition-colors group-hover:text-brand-strong">
-                <a href={href} class="case-tile__link">{project.data.title}</a>
-              </h3>
-              <p class="mt-1.5 text-sm font-medium text-brand-soft">
-                <span class="sr-only">{roleLabel}: </span>{project.data.role}
-              </p>
-              <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-text-secondary">{project.data.excerpt}</p>
-            </div>
-
-            <span class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-brand-soft transition-colors group-hover:text-brand-strong" aria-hidden="true">
-              {viewCaseLabel}
-              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
+      projects.map((project) => (
+        <article class="gallery-card">
+          <CaseCover project={project} idSuffix="card" class="gallery-card__cover">
+            <span class="box icon-box gallery-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17 17 7" />
+                <path d="M8 7h9v9" />
               </svg>
             </span>
-          </article>
-        );
-      })
+          </CaseCover>
+          <h3 class="gallery-card__title">
+            <a href={`/${locale}/projects/${getProjectSlug(project)}`} class="gallery-card__link">{project.data.title}</a>
+          </h3>
+          <p class="gallery-card__role"><span class="sr-only">{roleLabel}: </span>{project.data.role}</p>
+        </article>
+      ))
     }
   </div>
 </section>
 
 <style>
-  .case-tile__link::after {
-    position: absolute;
-    inset: 0;
-    content: '';
-    border-radius: var(--radius-card);
+  .projects {
+    scroll-margin-top: 1.5rem;
   }
 
-  .case-tile__link:focus-visible {
+  .projects__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+  }
+
+  .projects__all {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 1.5rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.875rem;
+  }
+
+  .projects__all svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem 1.875rem;
+  }
+
+  @media (width >= 48rem) {
+    .gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (width >= 62rem) {
+    .gallery {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .gallery-card {
+    position: relative;
+    min-width: 0;
+  }
+
+  .gallery-card :global(.gallery-card__cover) {
+    height: 18rem;
+  }
+
+  @media (width >= 48rem) {
+    .gallery-card :global(.gallery-card__cover) {
+      height: 13rem;
+    }
+  }
+
+  @media (width >= 62rem) {
+    .gallery-card :global(.gallery-card__cover) {
+      height: min(15.5vw, 12.75rem);
+    }
+  }
+
+  @media (width >= 75rem) {
+    .gallery-card :global(.gallery-card__cover) {
+      height: min(13vw, 12.75rem);
+    }
+  }
+
+  @media (width <= 36.25rem) {
+    .gallery-card :global(.gallery-card__cover) {
+      height: 11.875rem;
+    }
+  }
+
+  .gallery-card__icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 3;
+    width: 3.5rem;
+    height: 3.5rem;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.6);
+    transition:
+      opacity var(--motion-soft),
+      transform 500ms var(--ease-out-expo);
+  }
+
+  .gallery-card__icon svg {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  .gallery-card:hover :global(.case-cover__art),
+  .gallery-card:focus-within :global(.case-cover__art) {
+    transform: scale(1.05);
+  }
+
+  .gallery-card:hover :global(.case-cover)::after,
+  .gallery-card:focus-within :global(.case-cover)::after {
+    background-color: rgba(14, 15, 22, 0.35);
+  }
+
+  .gallery-card:hover .gallery-card__icon,
+  .gallery-card:focus-within .gallery-card__icon {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .gallery-card__title {
+    margin-top: 1rem;
+    padding-inline: 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.45;
+  }
+
+  .gallery-card__link {
+    color: var(--color-heading);
+    text-decoration: none;
+  }
+
+  .gallery-card:hover .gallery-card__link {
+    color: var(--color-gold);
+  }
+
+  .gallery-card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    border-radius: var(--radius-lg);
+  }
+
+  .gallery-card__link:focus-visible {
     outline: none;
   }
 
-  .case-tile__link:focus-visible::after {
-    outline: 2px solid var(--color-brand-soft);
-    outline-offset: 2px;
+  .gallery-card__link:focus-visible::after {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 4px;
   }
 
-  .case-cover {
-    position: relative;
-    min-height: 11.5rem;
-    overflow: hidden;
-    border-radius: 1rem;
-    background:
-      radial-gradient(circle at 18% 20%, rgba(255, 219, 110, 0.34), transparent 28%),
-      linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
-    transition:
-      transform var(--motion-soft),
-      box-shadow var(--motion-soft);
-  }
-
-  .case-tile:hover .case-cover {
-    transform: translateY(-3px);
-    box-shadow:
-      inset 0 0 0 1px rgba(255, 188, 94, 0.28),
-      0 18px 36px rgba(0, 0, 0, 0.28);
+  .gallery-card__role {
+    margin-top: 0.25rem;
+    padding-inline: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--color-muted);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .case-cover {
-      transition: box-shadow var(--motion-soft);
-    }
-
-    .case-tile:hover .case-cover {
+    .gallery-card:hover :global(.case-cover__art),
+    .gallery-card:focus-within :global(.case-cover__art) {
       transform: none;
     }
-  }
 
-  .case-cover::after {
-    position: absolute;
-    inset: 0;
-    content: '';
-    background: linear-gradient(180deg, transparent 45%, rgba(22, 24, 34, 0.38));
-  }
-
-  .case-cover__grid {
-    position: absolute;
-    inset: -30%;
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-    background-size: 1.2rem 1.2rem;
-    transform: rotate(-12deg) scale(1.1);
-  }
-
-  .case-cover__panel,
-  .case-cover__line,
-  .case-cover__orb {
-    position: absolute;
-    z-index: 1;
-  }
-
-  .case-cover__panel {
-    border-radius: 0.85rem;
-    background: rgba(252, 252, 252, 0.82);
-    box-shadow: 0 18px 30px rgba(0, 0, 0, 0.18);
-  }
-
-  .case-cover__panel--main {
-    left: 16%;
-    top: 20%;
-    width: 52%;
-    height: 50%;
-    transform: rotate(-8deg);
-  }
-
-  .case-cover__panel--side {
-    right: 12%;
-    bottom: 17%;
-    width: 34%;
-    height: 34%;
-    transform: rotate(9deg);
-    opacity: 0.72;
-  }
-
-  .case-cover__line {
-    left: 23%;
-    height: 0.35rem;
-    border-radius: 999px;
-    background: rgba(28, 30, 43, 0.28);
-  }
-
-  .case-cover__line--a {
-    top: 36%;
-    width: 34%;
-    transform: rotate(-8deg);
-  }
-
-  .case-cover__line--b {
-    top: 48%;
-    width: 24%;
-    transform: rotate(-8deg);
-  }
-
-  .case-cover__orb {
-    right: 19%;
-    top: 25%;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 999px;
-    background: var(--color-brand-gradient);
-  }
-
-  .case-cover--2 {
-    background:
-      radial-gradient(circle at 78% 18%, rgba(255, 188, 94, 0.48), transparent 28%),
-      linear-gradient(135deg, rgba(103, 133, 255, 0.34), rgba(255, 255, 255, 0.05));
-  }
-
-  .case-cover--3 {
-    background:
-      radial-gradient(circle at 22% 70%, rgba(255, 219, 110, 0.42), transparent 26%),
-      linear-gradient(135deg, rgba(45, 122, 95, 0.46), rgba(255, 255, 255, 0.05));
-  }
-
-  .case-cover--4 {
-    background:
-      radial-gradient(circle at 72% 72%, rgba(255, 188, 94, 0.4), transparent 25%),
-      linear-gradient(135deg, rgba(122, 58, 95, 0.48), rgba(255, 255, 255, 0.05));
-  }
-
-  .case-cover--5 {
-    background:
-      radial-gradient(circle at 50% 18%, rgba(255, 219, 110, 0.38), transparent 25%),
-      linear-gradient(135deg, rgba(122, 95, 45, 0.46), rgba(255, 255, 255, 0.05));
-  }
-
-  .case-cover--6 {
-    background:
-      radial-gradient(circle at 85% 22%, rgba(255, 188, 94, 0.38), transparent 24%),
-      linear-gradient(135deg, rgba(58, 95, 159, 0.42), rgba(255, 255, 255, 0.05));
+    .gallery-card__icon,
+    .gallery-card:hover .gallery-card__icon,
+    .gallery-card:focus-within .gallery-card__icon {
+      transform: translate(-50%, -50%);
+      transition: opacity var(--motion-fast);
+    }
   }
 </style>

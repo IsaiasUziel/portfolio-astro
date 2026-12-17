@@ -3,6 +3,7 @@ published: true
 lang: es
 name: Sergio Torres
 role: Full Stack Developer · React, NestJS & Node.js
+avatar: /testimonials/sergio-torres.webp
 linkedin: https://www.linkedin.com/in/sergio-torres-a28490158/
 relation: Sergio trabajó con Isaías en el mismo equipo
 date: Abril 2026

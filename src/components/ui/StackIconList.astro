@@ -90,9 +90,9 @@ const getIconMeta = (technology: string) => iconRegistry[normalizeTechnology(tec
     align-items: center;
     gap: 0.5rem;
     padding: 0.25rem 0.75rem 0.25rem 0.25rem;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 0.85rem;
-    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-3);
   }
 
   .stack-icons__badge {
@@ -103,8 +103,8 @@ const getIconMeta = (technology: string) => iconRegistry[normalizeTechnology(tec
     align-items: center;
     justify-content: center;
     border-radius: 0.6rem;
-    background: color-mix(in srgb, var(--stack-icon-color, var(--color-brand-soft)) 14%, transparent);
-    color: var(--stack-icon-color, var(--color-brand-soft));
+    background: color-mix(in srgb, var(--stack-icon-color, var(--color-gold-deep)) 14%, transparent);
+    color: var(--stack-icon-color, var(--color-gold-deep));
   }
 
   .stack-icons__badge svg {
@@ -118,7 +118,7 @@ const getIconMeta = (technology: string) => iconRegistry[normalizeTechnology(tec
   }
 
   .stack-icons__name {
-    color: var(--color-text-primary);
+    color: var(--color-heading);
     font-size: 0.875rem;
     line-height: 1.25;
   }
@@ -129,5 +129,5 @@ const getIconMeta = (technology: string) => iconRegistry[normalizeTechnology(tec
   .stack-icons__item--green { --stack-icon-color: #94e2a8; }
   .stack-icons__item--violet { --stack-icon-color: #b7a7ff; }
   .stack-icons__item--rose { --stack-icon-color: #ff8fa6; }
-  .stack-icons__item--neutral { --stack-icon-color: var(--color-text-secondary); }
+  .stack-icons__item--neutral { --stack-icon-color: var(--color-body); }
 </style>

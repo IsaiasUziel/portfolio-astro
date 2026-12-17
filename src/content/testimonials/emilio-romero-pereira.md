@@ -3,6 +3,7 @@ published: true
 lang: es
 name: Emilio Romero Pereira
 role: Ingeniero en Informática | Python | Django | Desarrollador Fullstack | React | JavaScript | SQL | TailwindCSS
+avatar: /testimonials/emilio-romero-pereira.webp
 linkedin: https://www.linkedin.com/in/emilio-romero-pereira-6129221ba/
 relation: Emilio era supervisado por Isaías
 date: Octubre 2025

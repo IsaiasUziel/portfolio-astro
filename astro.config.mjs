@@ -17,13 +17,13 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.npm({ remote: false }),
-      name: 'Inter',
-      cssVariable: '--font-inter',
-      weights: ['300 700'],
+      name: 'Poppins',
+      cssVariable: '--font-poppins',
+      weights: [300, 400, 500, 600],
       styles: ['normal'],
       subsets: ['latin'],
       fallbacks: ['sans-serif'],
-      options: { package: '@fontsource-variable/inter', file: 'wght.css' },
+      options: { package: '@fontsource/poppins' },
     },
   ],
   vite: {

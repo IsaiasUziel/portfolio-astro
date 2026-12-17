@@ -12,7 +12,7 @@ test.describe("portfolio bilingual routes and CTAs", () => {
       page.locator('nav[aria-label="Navegación principal"]'),
     ).toBeVisible();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "Trabajo con equipos para convertir complejidad en productos mantenibles.",
+      "Sobre mí",
     );
     await expect(
       page.locator("#projects").getByRole("heading", { level: 3 }),
@@ -49,9 +49,6 @@ test.describe("portfolio bilingual routes and CTAs", () => {
     page,
   }) => {
     await page.goto("/en");
-    await expect(
-      page.getByRole("link", { name: "Contact by email" }),
-    ).toHaveAttribute("href", "mailto:icordero.dev@gmail.com");
     const contactSection = page.locator("#contact");
 
     await expect(
@@ -118,17 +115,43 @@ test.describe("portfolio bilingual routes and CTAs", () => {
     }
   });
 
-  test("project covers do not translate on hover with reduced motion", async ({
+  test("project covers do not scale on hover with reduced motion", async ({
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
 
     const firstTile = page.locator("#projects article").first();
-    const cover = firstTile.locator(".case-cover");
 
     await firstTile.hover();
-    await expect(cover).toHaveCSS("transform", "none");
+    await expect(firstTile.locator(".case-cover")).toHaveCSS(
+      "transform",
+      "none",
+    );
+    await expect(firstTile.locator(".case-cover__art")).toHaveCSS(
+      "transform",
+      "none",
+    );
+  });
+
+  test("featured cases link to the full case archive", async ({ page }) => {
+    await page.goto("/en");
+
+    await expect(
+      page
+        .locator("#projects")
+        .getByRole("link", { name: "See all case studies" }),
+    ).toHaveAttribute("href", "/en/projects");
+  });
+
+  test("case studies link to the next case", async ({ page }) => {
+    await page.goto("/es/projects/teleton-high-traffic-landing");
+
+    const next = page.getByRole("navigation", { name: "Siguiente caso" });
+    await expect(next.getByRole("link")).toHaveAttribute(
+      "href",
+      /^\/es\/projects\/[a-z0-9-]+$/,
+    );
   });
 
   test("mobile navigation remains reachable and keyboard navigable", async ({
