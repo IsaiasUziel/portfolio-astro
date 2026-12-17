@@ -2,7 +2,7 @@
 locale: en
 published: true
 name: Isaías Cordero
-headline: Software engineer
+headline: Senior Software Engineer
 location: Rengo, Chile
 availability: Open to product and frontend architecture collaborations.
 summary:

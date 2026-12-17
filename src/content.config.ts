@@ -40,6 +40,7 @@ const projects = defineCollection({
     published: z.boolean().default(true),
     title: z.string(),
     excerpt: z.string(),
+    role: z.string(),
     stack: z.array(z.string()).min(1),
     href: z.url().optional(),
     featured: z.boolean().default(false),
@@ -88,11 +89,11 @@ const writing = defineCollection({
   }),
 });
 
-// Seeded manually from LinkedIn recommendations — dynamic LinkedIn API integration planned for Phase 2
 const testimonials = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/testimonials' }),
   schema: z.object({
     published: z.boolean().default(true),
+    lang: localeSchema,
     name: z.string(),
     role: z.string(),
     linkedin: z.url(),

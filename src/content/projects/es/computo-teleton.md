@@ -3,6 +3,7 @@ locale: es
 published: true
 title: Aplicación operativa segura para Cómputo Teletón
 excerpt: Herramienta Laravel para actualizar una cifra pública en tiempo real con autenticación JWT, ReCaptcha y limpieza de caché externa.
+role: Desarrollador full-stack
 stack:
   - Laravel
   - JWT

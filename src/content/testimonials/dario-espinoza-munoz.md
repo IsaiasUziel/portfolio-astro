@@ -1,5 +1,6 @@
 ---
 published: true
+lang: es
 name: Darío Espinoza Muñoz
 role: Senior Full Stack Engineer, Clean Architecture & Scalable Apps · React · Next.js · TypeScript · Laravel · Astro · Vue · Nuxt.js
 linkedin: https://www.linkedin.com/in/daesdev

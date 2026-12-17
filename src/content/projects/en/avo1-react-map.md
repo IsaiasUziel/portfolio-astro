@@ -3,6 +3,7 @@ locale: en
 published: true
 title: React map experience integrated into WordPress
 excerpt: React and TypeScript application with OpenLayers, custom tiles, and an optimized build designed to integrate into an existing WordPress site.
+role: Frontend developer
 stack:
   - React
   - TypeScript

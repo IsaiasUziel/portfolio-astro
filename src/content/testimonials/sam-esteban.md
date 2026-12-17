@@ -1,5 +1,6 @@
 ---
 published: true
+lang: es
 name: Sam Esteban
 role: Desarrollador Front-End
 linkedin: https://www.linkedin.com/in/sam-esteban/

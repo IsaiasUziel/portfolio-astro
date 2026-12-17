@@ -20,15 +20,15 @@ const [home, testimonials] = await Promise.all([
   getHomeContent(locale),
   getTestimonials(),
 ]);
+const { name, headline } = home.profile.data;
 
 const copy =
   locale === "es"
     ? {
         pageHeading: "Inicio",
-        metaTitle: "Isaías Cordero · Senior Software Engineer",
-        description:
-          "Senior Software Engineer y líder técnico hands-on: arquitectura web, equipos y entrega de soluciones mantenibles en producción.",
-        eyebrow: "Senior Software Engineer · Frontend y liderazgo técnico",
+        metaTitle: `${name} · ${headline}`,
+        description: `${headline} y líder técnico hands-on: arquitectura web, equipos y entrega de soluciones mantenibles en producción.`,
+        eyebrow: `${headline} · Frontend y liderazgo técnico`,
         heroTitle:
           "Trabajo con equipos para convertir complejidad en productos mantenibles.",
         heroSupport:
@@ -52,10 +52,9 @@ const copy =
       }
     : {
         pageHeading: "Home",
-        metaTitle: "Isaías Cordero · Senior Software Engineer",
-        description:
-          "Senior Software Engineer and hands-on technical leader focused on web architecture, team guidance, and maintainable production delivery.",
-        eyebrow: "Senior Software Engineer · Frontend and technical leadership",
+        metaTitle: `${name} · ${headline}`,
+        description: `${headline} and hands-on technical leader focused on web architecture, team guidance, and maintainable production delivery.`,
+        eyebrow: `${headline} · Frontend and technical leadership`,
         heroTitle:
           "I work with teams to turn complexity into maintainable products.",
         heroSupport:

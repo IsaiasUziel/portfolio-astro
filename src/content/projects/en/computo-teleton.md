@@ -3,6 +3,7 @@ locale: en
 published: true
 title: Secure operational app for Cómputo Teletón
 excerpt: Laravel tool to update a public number in real time with JWT authentication, ReCaptcha, and external cache purging.
+role: Full-stack developer
 stack:
   - Laravel
   - JWT
