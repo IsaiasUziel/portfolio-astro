@@ -2,46 +2,73 @@
 locale: es
 published: true
 categories:
-  - title: Frontend
+  - title: Producto full-stack
+    summary: Construyo productos completos sobre un backend tipado y en tiempo real, donde datos, permisos e interfaz comparten el mismo modelo.
     items:
-      - JavaScript
+      - TanStack Start
+      - React
       - TypeScript
+      - Convex
+      - Better Auth
+      - Bun
+    cases:
+      - guild-manager
+  - title: Interfaces y sistemas de UI
+    summary: Diseño interfaces consistentes y accesibles sobre componentes compartidos, y cuido la performance en cada pantalla.
+    items:
       - React
       - Next.js
-      - TanStack Router / Query / Form
-      - Tailwind CSS
       - Astro
+      - Tailwind CSS
+      - shadcn/ui
+      - TanStack Router / Query / Form
       - Vite
-  - title: Backend & Full-Stack
+    cases:
+      - teleton-high-traffic-landing
+      - avo1-react-map
+  - title: IA en el producto y en el equipo
+    summary: Integro modelos dentro del producto con credenciales y permisos en el backend, y defino cómo usar agentes en el desarrollo sin improvisar.
     items:
-      - Convex
-      - Laravel
-      - WordPress (Bedrock)
-      - Better Auth
-      - tRPC
-      - Drizzle ORM
-      - Node.js
-  - title: AI & Tooling
-    items:
-      - Agentes AI locales
+      - TanStack AI
       - OpenRouter
       - AI SDK
       - MCP
       - Spec-Driven Development
-      - OpenCode
-  - title: Mobile & Plataformas
+      - Agentes AI locales
+    cases:
+      - ai-agents-adoption-playbook
+  - title: Plataformas y entrega
+    summary: Monorepos, apps de escritorio y móviles, y despliegues que el equipo puede mantener y verificar.
     items:
+      - Turborepo
       - Expo
       - React Native
-      - Bun
-      - Turbo
       - Cloudflare Workers
-  - title: Arquitectura & Liderazgo
+      - Vercel
+      - Playwright
+    cases:
+      - guild-manager
+  - title: Liderazgo técnico
+    summary: Acompaño cada proyecto desde la propuesta hasta producción con criterios compartidos, revisión de código y documentación útil.
     items:
-      - Liderazgo técnico
-      - Diseño de sistemas mantenibles
+      - Arquitectura mantenible
+      - Revisión de código
       - Performance web
-      - Metodologías Agile
-      - Version Control (Git)
+      - Agile
+      - Git
+    cases:
+      - wordpress-boilerplate-modernization
+      - design-system-ops
+  - title: Stack de agencia
+    summary: Con este stack entregué proyectos de clientes entre 2017 y 2026.
+    items:
+      - Laravel
+      - WordPress (Bedrock)
+      - PHP
+      - tRPC
+      - Drizzle ORM
+      - Node.js
+    cases:
+      - computo-teleton
 order: 1
 ---

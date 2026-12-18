@@ -19,4 +19,5 @@ export interface ResumeContent {
   profile: ProfileEntry;
   experience: ExperienceEntry[];
   skills: SkillsEntry;
+  projects: ProjectEntry[];
 }
