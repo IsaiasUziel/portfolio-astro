@@ -14,9 +14,9 @@ featured: false
 order: 3
 ---
 
-Caso de desarrollo orientado a operación crítica: una aplicación pequeña, segura y específica para actualizar una cifra pública durante un flujo controlado.
+Caso de desarrollo para una operación crítica. Es una aplicación pequeña y segura que solo sirve para actualizar una cifra pública durante un flujo controlado.
 
-La solución evita complejidad innecesaria: no requiere una tabla de usuarios, protege el acceso con una contraseña única almacenada como hash, valida el formulario con ReCaptcha y genera un JWT para autenticar las acciones posteriores. Una vez autenticado, el administrador puede actualizar un archivo JSON público, ejecutar un script asociado y limpiar una caché externa para reflejar el cambio en el sitio visible.
+La solución no requiere una tabla de usuarios. Protege el acceso con una contraseña única almacenada como hash, valida el formulario con ReCaptcha y genera un JWT para autenticar las acciones posteriores. Una vez autenticado, el administrador puede actualizar un archivo JSON público, ejecutar un script asociado y limpiar una caché externa para reflejar el cambio en el sitio visible.
 
 ## Decisiones principales
 

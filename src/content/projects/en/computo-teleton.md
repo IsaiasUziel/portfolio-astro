@@ -14,9 +14,9 @@ featured: false
 order: 3
 ---
 
-Operational development case study: a small, secure, purpose-built application to update a public number during a controlled workflow.
+Operational development case study. It is a small, secure application built only to update a public number during a controlled workflow.
 
-The solution avoids unnecessary complexity: it does not require a users table, protects access with a single password stored as a hash, validates the login form with ReCaptcha, and generates a JWT to authenticate subsequent actions. Once authenticated, the administrator can update a public JSON file, execute an associated script, and purge an external cache so the public site reflects the change.
+The solution needs no users table. It protects access with a single password stored as a hash, validates the login form with ReCaptcha, and generates a JWT to authenticate subsequent actions. Once authenticated, the administrator can update a public JSON file, execute an associated script, and purge an external cache so the public site reflects the change.
 
 ## Key decisions
 

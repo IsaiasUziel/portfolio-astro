@@ -16,9 +16,9 @@ order: 2
 
 Caso de frontend orientado a alto tráfico, construido para uno de los eventos en vivo más masivos de Chile.
 
-Durante tres años consecutivos participé como desarrollador principal de la landing del evento Teletón. La estrategia técnica fue mantener la experiencia lo más liviana posible para soportar una gran cantidad de espectadores consultando la web mientras veían la transmisión en vivo.
+Durante tres años consecutivos participé como desarrollador principal de la landing del evento Teletón. La estrategia técnica fue mantener la experiencia lo más liviana posible para que muchos espectadores pudieran consultar la web mientras veían la transmisión en vivo.
 
-La landing combinaba HTML estático, assets optimizados, JavaScript modular y consumo de datos externos. El cómputo se obtenía desde un archivo JSON alojado en Oracle Object Storage, desacoplando la lectura pública de una infraestructura de aplicación tradicional y reduciendo presión sobre servidores dinámicos.
+La landing combinaba HTML estático, assets optimizados, JavaScript modular y consumo de datos externos. La landing leía el cómputo desde un archivo JSON alojado en Oracle Object Storage. Así la lectura pública no dependía de un servidor de aplicación y los servidores dinámicos recibían menos carga.
 
 ## Decisiones principales
 

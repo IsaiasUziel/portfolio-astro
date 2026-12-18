@@ -14,9 +14,9 @@ featured: false
 order: 2
 ---
 
-Caso orientado a habilitar el uso eficiente de agentes AI dentro de un contexto real de equipo, evitando improvisación y deuda metodológica.
+Caso sobre el uso eficiente de agentes AI en un equipo real, sin improvisación ni deuda metodológica.
 
-La iniciativa consistió en transformar conceptos dispersos sobre AI development en una guía de adopción concreta: onboarding, setup, decisiones de uso diario, troubleshooting y referencia rápida. En vez de presentar el uso de AI como una promesa abstracta, el objetivo fue volverlo operable para developers con un flujo claro, vendor-agnostic y compatible con el stack y las restricciones reales del equipo.
+La iniciativa consistió en transformar conceptos dispersos sobre AI development en una guía de adopción concreta: onboarding, setup, decisiones de uso diario, troubleshooting y referencia rápida. El objetivo fue que los developers pudieran aplicarlo con un flujo claro, vendor-agnostic y compatible con el stack y las restricciones reales del equipo.
 
 ## Decisiones principales
 
@@ -24,8 +24,8 @@ La iniciativa consistió en transformar conceptos dispersos sobre AI development
 - Basar la narrativa en Spec-Driven Development para evitar vibecoding y sostener calidad técnica a medida que crece el uso de AI.
 - Diseñar quick start, setup completo, flujo diario, troubleshooting y referencia rápida como piezas separadas para reducir fricción de onboarding.
 - Mantener una política vendor-agnostic para que el workflow funcione con distintos providers y herramientas.
-- Integrar conceptos como Engram, Context7, OpenCode y MCP desde una perspectiva práctica, no solo conceptual.
+- Presentar Engram, Context7, OpenCode y MCP desde su uso práctico.
 
 ## Resultado obtenido
 
-El equipo contó con una base documental navegable que organizó el onboarding, el flujo diario y el troubleshooting, y convirtió el uso de agentes AI en una capacidad operativa compartida en lugar de una colección de prompts aislados.
+El equipo contó con una documentación navegable que organizó el onboarding, el flujo diario y el troubleshooting. Desde entonces, todo el equipo usa los agentes AI con el mismo flujo.

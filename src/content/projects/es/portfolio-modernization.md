@@ -14,7 +14,7 @@ order: 7
 
 Caso de arquitectura frontend aplicado al propio portfolio profesional.
 
-El objetivo no fue solo renovar una interfaz, sino construir una base clara para comunicar experiencia, proyectos y contacto sin depender de lógica innecesaria. La solución prioriza contenido estático, carga rápida, estructura bilingüe y mantenimiento simple.
+Además de renovar la interfaz, el objetivo fue ordenar cómo el sitio presenta la experiencia, los proyectos y el contacto, sin lógica innecesaria. La solución prioriza contenido estático, carga rápida, estructura bilingüe y mantenimiento simple.
 
 ## Decisiones principales
 

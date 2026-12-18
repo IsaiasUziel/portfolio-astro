@@ -17,12 +17,12 @@ order: 4
 
 Frontend integration case study where a modern interactive experience had to coexist with an existing WordPress ecosystem.
 
-The application lets users explore an interactive route map with filters and directions using React, TypeScript, and OpenLayers. Before building the micro frontend, I developed a script to capture all tiles from a specific area with Mapbox, enabling a customized cartographic base for the experience. The challenge was not only building the interface, but preparing the map’s visual data and packaging the application so it could be integrated as an isolated view inside WordPress while keeping dependencies, assets, styles, and performance under control.
+Built with React, TypeScript, and OpenLayers, the application shows an interactive route map with filters and directions. Before building the micro frontend, I developed a script to capture all tiles from a specific area with Mapbox. I used those tiles to build a custom cartographic base for the experience. Beyond the interface, I had to prepare the map's visual data and package the application as an isolated view inside WordPress, with control over dependencies, assets, styles, and performance.
 
 ## Key decisions
 
 - Build the experience as an independent React application to encapsulate interactive logic.
-- Create a preliminary Mapbox tile capture script to customize the map’s visual base for a defined area.
+- Create a preliminary Mapbox tile capture script to customize the map's visual base for a defined area.
 - Use TypeScript to define clear contracts between components, services, hooks, and map data.
 - Integrate OpenLayers to handle maps, custom tiles, markers, and zoom levels.
 - Configure Vite with separated chunks for React and OpenLayers to reduce loading and maintenance friction.
