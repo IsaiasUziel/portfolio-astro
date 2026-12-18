@@ -8,7 +8,7 @@ start: sep. 2017
 end: mar. 2021
 bullets:
   - Desarrollé interfaces, integraciones y APIs para proyectos de marketing y producto en clientes de distintos rubros.
-  - Asumí progresivamente más responsabilidad en backend, estructura técnica y mantenimiento de proyectos sobre bases de código existentes.
+  - Con el tiempo asumí más responsabilidad en backend, estructura técnica y mantenimiento de proyectos con código existente.
   - Trabajé en implementación responsive, buenas prácticas de UI y mejoras de mantenibilidad sobre código legacy.
 order: 2
 ---
