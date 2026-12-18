@@ -36,13 +36,13 @@ test.describe("portfolio bilingual routes and CTAs", () => {
     await expect(page.locator("#page-title")).toHaveText("Casos");
     await expect(
       page.locator("#projects").getByRole("heading", { level: 3 }),
-    ).toHaveCount(7);
+    ).toHaveCount(8);
 
     await page.goto("/en/projects");
     await expect(page.locator("#page-title")).toHaveText("Case Studies");
     await expect(
       page.locator("#projects").getByRole("heading", { level: 3 }),
-    ).toHaveCount(7);
+    ).toHaveCount(8);
   });
 
   test("contact CTAs expose mailto and LinkedIn on localized home", async ({

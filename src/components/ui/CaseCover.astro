@@ -20,6 +20,7 @@ const motifs = new Set([
   'ai-agents-adoption-playbook',
   'design-system-ops',
   'portfolio-modernization',
+  'guild-manager',
 ]);
 const hasMotif = motifs.has(slug);
 
@@ -43,6 +44,13 @@ const digits: Segment[][] = [
   ['a', 'f', 'g', 'c', 'd'],
 ];
 const digitCells = [72, 110, 148, 186];
+
+const rosterRows = [
+  { y: 56, width: 62, gold: true },
+  { y: 78, width: 48, gold: false },
+  { y: 100, width: 56, gold: false },
+];
+const attendance = [160, 175, 190, 205, 220, 235];
 ---
 
 <div class:list={['case-cover', `case-cover--${getProjectTone(project)}`, className]} aria-hidden="true">
@@ -179,6 +187,27 @@ const digitCells = [72, 110, 148, 186];
               <text class="m-label" x="239" y="128" text-anchor="middle">ES</text>
               <rect fill={gold} x="218" y="144" width="42" height="24" rx="12" />
               <text class="m-label m-label--on-gold" x="239" y="160" text-anchor="middle">EN</text>
+            </g>
+          )}
+
+          {slug === 'guild-manager' && (
+            <g>
+              <path class="m-trace" d="M68 30v142" />
+              <path fill={gold} d="M70 36h50v66l-25-14-25 14Z" />
+              <path class="m-line m-line--on-gold" d="M84 70l11-11 11 11M84 82l11-11 11 11" />
+              <rect class="m-panel" x="140" y="38" width="132" height="80" rx="12" />
+              {rosterRows.map((row) => (
+                <>
+                  <circle class={row.gold ? undefined : 'm-soft'} fill={row.gold ? gold : undefined} cx="160" cy={row.y} r="7" />
+                  <path class="m-line" d={`M176 ${row.y}h${row.width}`} />
+                  <rect class="m-soft" x="244" y={row.y - 5} width="16" height="10" rx="5" />
+                </>
+              ))}
+              <rect class="m-panel" x="140" y="126" width="132" height="48" rx="12" />
+              <path class="m-line" d="M156 142h52" />
+              {attendance.map((cx, index) => (
+                index < 4 ? <circle fill={gold} cx={cx} cy="160" r="5" /> : <circle class="m-ring" cx={cx} cy="160" r="4" />
+              ))}
             </g>
           )}
         </svg>

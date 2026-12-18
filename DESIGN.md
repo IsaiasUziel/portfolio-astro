@@ -320,6 +320,7 @@ An honest geometric illustration, never a screenshot. Every cover has a rotated 
 | AI agents playbook | A playbook linked to an agent graph |
 | Design system ops | Tokens feeding components |
 | Portfolio | Two pages with ES/EN tags |
+| Guild Manager | A guild banner beside a roster and an event card with gold attendance dots |
 
 A case without a motif falls back to two panels, two lines and a gold orb. Six tones vary the tint and glow position. A case's tone comes from a hash of its slug (`getCoverTone` in `src/lib/content/projects.ts`), so the same case wears the same tone on its card and its page hero.
 - **Gallery card:** An open composition with no enclosing box: cover, then a 15px/400 white title and a 14px muted role. A stretched link makes the whole card the target. On hover or focus the art scales to 1.05 (600ms), the overlay darkens and a 56px gold-edged arrow tile fades in at the center; reduced motion drops the scale.

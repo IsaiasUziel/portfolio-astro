@@ -11,7 +11,7 @@ stack:
   - OpenLayers
   - Mapbox
   - Tailwind CSS
-featured: true
+featured: false
 order: 4
 ---
 
