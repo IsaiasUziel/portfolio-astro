@@ -21,7 +21,7 @@ The intent is to turn visual and technical standards into a shared operation: re
 - Define reusable components with clear variants and boundaries.
 - Use tokens to align color, spacing, typography, and visual states.
 - Document usage patterns so the team does not depend on memory or informal agreements.
-- Create a bridge between design, frontend, and delivery to sustain consistency over time.
+- Coordinate design, frontend, and delivery to keep the interface consistent over time.
 
 ## Outcome achieved
 

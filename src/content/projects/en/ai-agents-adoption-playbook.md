@@ -14,9 +14,9 @@ featured: false
 order: 2
 ---
 
-Case study focused on enabling efficient AI agent usage inside a real team context, without relying on improvisation or creating methodological debt.
+Case study on efficient AI agent use in a real team, without improvisation or methodological debt.
 
-The initiative turned scattered ideas about AI development into a concrete adoption guide: onboarding, setup, daily decision-making, troubleshooting, and quick reference. Instead of presenting AI usage as an abstract promise, the goal was to make it operational for developers through a clear, vendor-agnostic workflow compatible with the team’s actual stack and constraints.
+The initiative turned scattered ideas about AI development into a concrete adoption guide: onboarding, setup, daily decision-making, troubleshooting, and quick reference. The goal was for developers to apply it through a clear, vendor-agnostic workflow that fits the team's actual stack and constraints.
 
 ## Key decisions
 
@@ -24,8 +24,8 @@ The initiative turned scattered ideas about AI development into a concrete adopt
 - Base the narrative on Spec-Driven Development to avoid vibecoding and preserve technical quality as AI usage scales.
 - Design quick start, full setup, daily workflow, troubleshooting, and quick reference as separate pieces to reduce onboarding friction.
 - Keep a vendor-agnostic policy so the workflow works across different providers and tools.
-- Introduce concepts like Engram, Context7, OpenCode, and MCP from a practical perspective rather than only a conceptual one.
+- Introduce Engram, Context7, OpenCode, and MCP through their practical use.
 
 ## Outcome achieved
 
-The team gained a navigable documentation foundation that organized onboarding, daily workflows, and troubleshooting, and turned AI agent usage into a shared operational capability rather than a loose collection of prompts.
+The team gained navigable documentation that organized onboarding, daily workflows, and troubleshooting. From then on, the whole team used AI agents with the same workflow.

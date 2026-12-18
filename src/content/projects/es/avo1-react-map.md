@@ -17,7 +17,7 @@ order: 4
 
 Caso de integración frontend donde una experiencia interactiva moderna debía convivir con un ecosistema WordPress existente.
 
-La aplicación permite explorar un mapa interactivo de rutas, filtros y direcciones usando React, TypeScript y OpenLayers. Antes de construir el micro frontend, desarrollé un script para capturar todos los tiles de una zona específica con Mapbox, permitiendo generar una base cartográfica personalizada para la experiencia. El desafío no era solo construir la interfaz, sino preparar los datos visuales del mapa y empaquetar la aplicación para integrarla como una vista aislada dentro de WordPress, cuidando dependencias, assets, estilos y rendimiento.
+La aplicación, hecha con React, TypeScript y OpenLayers, muestra un mapa interactivo de rutas con filtros y direcciones. Antes de construir el micro frontend, desarrollé un script para capturar todos los tiles de una zona específica con Mapbox. Con esos tiles generé una base cartográfica personalizada para la experiencia. Además de la interfaz, había que preparar los datos visuales del mapa y empaquetar la aplicación como una vista aislada dentro de WordPress, con control sobre dependencias, assets, estilos y rendimiento.
 
 ## Decisiones principales
 
@@ -25,7 +25,7 @@ La aplicación permite explorar un mapa interactivo de rutas, filtros y direccio
 - Crear un script previo de captura de tiles con Mapbox para personalizar la base visual del mapa según una zona definida.
 - Usar TypeScript para definir contratos claros entre componentes, servicios, hooks y datos del mapa.
 - Integrar OpenLayers para manejar mapas, tiles personalizados, marcadores y niveles de zoom.
-- Configurar Vite con separación de chunks para React y OpenLayers, reduciendo fricción en carga y mantenimiento.
+- Separar en Vite los chunks de React y OpenLayers para simplificar la carga y el mantenimiento.
 - Preparar la integración en WordPress mediante templates específicos y assets generados por el build.
 
 ## Resultado obtenido

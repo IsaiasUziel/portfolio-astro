@@ -3,7 +3,7 @@ locale: es
 published: true
 categories:
   - title: Producto full-stack
-    summary: Construyo productos completos sobre un backend tipado y en tiempo real, donde datos, permisos e interfaz comparten el mismo modelo.
+    summary: Construyo productos completos sobre Convex. El backend define los datos y los permisos, y la interfaz usa sus mismos tipos y recibe los cambios en tiempo real.
     items:
       - TanStack Start
       - React
@@ -14,7 +14,7 @@ categories:
     cases:
       - guild-manager
   - title: Interfaces y sistemas de UI
-    summary: Diseño interfaces consistentes y accesibles sobre componentes compartidos, y cuido la performance en cada pantalla.
+    summary: Diseño interfaces accesibles sobre componentes compartidos y cuido que cada pantalla cargue rápido.
     items:
       - React
       - Next.js
@@ -27,7 +27,7 @@ categories:
       - teleton-high-traffic-landing
       - avo1-react-map
   - title: IA en el producto y en el equipo
-    summary: Integro modelos dentro del producto con credenciales y permisos en el backend, y defino cómo usar agentes en el desarrollo sin improvisar.
+    summary: Integro modelos en el producto y mantengo las credenciales y los permisos en el backend. En el equipo, defino cómo usamos agentes de IA en el desarrollo.
     items:
       - TanStack AI
       - OpenRouter
@@ -38,7 +38,7 @@ categories:
     cases:
       - ai-agents-adoption-playbook
   - title: Plataformas y entrega
-    summary: Monorepos, apps de escritorio y móviles, y despliegues que el equipo puede mantener y verificar.
+    summary: Trabajo en monorepos con apps web, de escritorio y móviles, y en despliegues que el equipo puede mantener y probar con Playwright.
     items:
       - Turborepo
       - Expo
@@ -49,7 +49,7 @@ categories:
     cases:
       - guild-manager
   - title: Liderazgo técnico
-    summary: Acompaño cada proyecto desde la propuesta hasta producción con criterios compartidos, revisión de código y documentación útil.
+    summary: Defino criterios compartidos, reviso código y escribo la documentación que el equipo consulta a diario.
     items:
       - Arquitectura mantenible
       - Revisión de código

@@ -7,9 +7,9 @@ location: Chile · Remote
 start: Mar. 2021
 end: Apr. 2026
 bullets:
-  - Led the development area at a digital agency, coordinating the team and aligning design, business, and technology to sustain product delivery.
-  - Drove adoption of modern frontend and full-stack technologies and practices, including Next.js, Laravel, WordPress with Bedrock, Tailwind, Drizzle, and tRPC.
-  - Promoted proper AI agent usage in local development environments by defining adoption criteria, workflows, and practical documentation to reduce improvisation and methodological debt.
-  - Took ownership of technical coordination, implementation criteria, and project support from proposal through production.
+  - Led the development area at a digital agency and coordinated the team with design and business on each delivery.
+  - Introduced Next.js, Laravel, WordPress with Bedrock, Tailwind, Drizzle, and tRPC to the team for frontend and full-stack projects.
+  - Defined how the team uses AI agents in local development, with adoption criteria, workflows, and practical documentation so nobody had to improvise.
+  - Set implementation standards and followed each project from proposal to production.
 order: 1
 ---

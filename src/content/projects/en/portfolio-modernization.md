@@ -14,7 +14,7 @@ order: 7
 
 Frontend architecture case study applied to my own professional portfolio.
 
-The goal was not only to refresh an interface, but to build a clear foundation for communicating experience, case studies, and contact channels without unnecessary runtime complexity. The solution prioritizes static content, fast loading, bilingual structure, and simple maintenance.
+Besides refreshing the interface, the goal was to organize how the site presents experience, case studies, and contact channels, without unnecessary runtime complexity. The solution prioritizes static content, fast loading, bilingual structure, and simple maintenance.
 
 ## Key decisions
 

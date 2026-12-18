@@ -16,9 +16,9 @@ order: 2
 
 High-traffic frontend case study built for one of Chile's largest live events.
 
-For three consecutive years, I participated as the lead developer of the Teletón event landing page. The technical strategy was to keep the experience as lightweight as possible so it could support a massive number of viewers checking the website while watching the live broadcast.
+For three consecutive years, I participated as the lead developer of the Teletón event landing page. The technical strategy was to keep the experience as lightweight as possible so that many viewers could check the website while watching the live broadcast.
 
-The landing page combined static HTML, optimized assets, modular JavaScript, and external data consumption. The public counter was fetched from a JSON file hosted on Oracle Object Storage, decoupling public reads from a traditional application infrastructure and reducing pressure on dynamic servers.
+The landing page combined static HTML, optimized assets, modular JavaScript, and external data consumption. The landing page read the public counter from a JSON file hosted on Oracle Object Storage. Public reads didn't depend on an application server, and the dynamic servers took less load.
 
 ## Key decisions
 

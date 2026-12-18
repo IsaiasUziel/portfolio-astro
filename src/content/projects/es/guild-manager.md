@@ -17,25 +17,25 @@ featured: true
 order: 0
 ---
 
-Caso de producto en producción de Enstate Labs, construido con el mismo stack que uso a diario.
+Producto de Enstate Labs en producción, construido con el stack que uso a diario en el estudio.
 
-Guild Manager es una plataforma para comunidades de juegos MMO. Reúne en un solo lugar lo que un gremio suele repartir entre planillas, bots y mensajes: el roster de miembros y personajes, los eventos con su asistencia, el reclutamiento, los puntos DKP y el reparto de botín. Mantiene sincronizados los roles de Discord y sirve a varios juegos desde una configuración por juego, sin duplicar el producto.
+Guild Manager es una plataforma para comunidades de juegos MMO. Un gremio organiza ahí su roster de miembros y personajes, sus eventos con la asistencia de cada miembro, el reclutamiento, los puntos DKP y el reparto de botín. La plataforma sincroniza el roster con los roles de Discord. Una configuración por juego, guardada en Convex, define cómo funciona cada juego, así que el mismo producto sirve a varios.
 
-Formo parte del equipo que lo diseña y construye. Mi trabajo ha sido transversal: participo en la ideación de funcionalidades, las llevo de punta a punta, mejoro las existentes y cuido las herramientas que mantienen sano el código a medida que crece.
+Formo parte del equipo de Enstate que diseña y construye Guild Manager. Participo en la ideación de funcionalidades, las desarrollo en todo el stack y mejoro las que ya existen.
 
 ## Aportes principales
 
-- Funcionalidades completas, desde el modelo de datos y los permisos en Convex hasta la interfaz en TanStack Start y React.
-- Trabajo en la app de escritorio para Windows, macOS y Linux, que acerca inscripciones, asistencia y botín al momento de jugar.
-- Perfiles de personaje y herramientas de gremio conectadas a los datos de cada juego.
-- Un mercado interno del gremio, compartido entre la web y la app de escritorio.
-- Páginas públicas preparadas para buscadores y asistentes de IA.
-- Tooling compartido: formato y lint con Biome, y chequeos de tipos en todo el proyecto.
+- En cada funcionalidad trabajo el modelo de datos y los permisos en Convex, y la interfaz en TanStack Start y React.
+- Trabajo en la app de escritorio para Windows, macOS y Linux. La app maneja inscripciones, asistencia y botín, y muestra un overlay dentro del juego.
+- Construí perfiles de personaje que muestran los datos de cada juego.
+- Construí el mercado del gremio, donde los miembros publican lo que ofrecen. Funciona en la web y en el overlay.
+- Agregué versiones en Markdown de las páginas públicas para que buscadores y asistentes de IA puedan leerlas y citarlas.
+- Trabajé en el tooling compartido: formato y lint con Biome, y chequeos de tipos.
 
 ## Cómo está construido
 
-Convex es la fuente de verdad de casi todos los dominios, y Better Auth corre dentro de Convex con inicio de sesión mediante Discord. La web usa TanStack Start sobre Bun. Un bot de Discord y tareas programadas completan el producto.
+Convex guarda casi todos los datos del producto y ejecuta la lógica de servidor. Better Auth corre dentro de Convex y permite iniciar sesión con Discord. La web usa TanStack Start y React sobre Bun. El producto también tiene un bot de Discord y tareas programadas en Trigger.dev.
 
 ## Resultado obtenido
 
-Guild Manager está en producción en guildmanager.app, con app web y de escritorio. Es el caso más cercano a mi trabajo actual: un producto real, un stack moderno y entregas continuas junto al equipo.
+Guild Manager está en producción en guildmanager.app, con app web y de escritorio, y publica sus cambios en un changelog. De los casos de este portfolio, es el que mejor muestra cómo trabajo hoy en Enstate.

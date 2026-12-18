@@ -21,7 +21,7 @@ La intención es convertir criterios visuales y técnicos en una operación comp
 - Definir componentes reutilizables con variantes y límites claros.
 - Usar tokens para alinear color, espaciado, tipografía y estados visuales.
 - Documentar patrones de uso para que el equipo no dependa de memoria o acuerdos informales.
-- Crear un puente entre diseño, frontend y delivery para sostener consistencia en el tiempo.
+- Coordinar diseño, frontend y delivery para mantener la consistencia en el tiempo.
 
 ## Resultado obtenido
 

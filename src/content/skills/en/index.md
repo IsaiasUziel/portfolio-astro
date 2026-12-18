@@ -3,7 +3,7 @@ locale: en
 published: true
 categories:
   - title: Full-stack product
-    summary: I build complete products on a typed, real-time backend where data, permissions, and interface share one model.
+    summary: I build complete products on Convex. The backend defines data and permissions, and the interface uses the same types and receives changes in real time.
     items:
       - TanStack Start
       - React
@@ -14,7 +14,7 @@ categories:
     cases:
       - guild-manager
   - title: Interfaces and UI systems
-    summary: I design consistent, accessible interfaces on shared components and watch performance on every screen.
+    summary: I design accessible interfaces on shared components and make sure every screen loads fast.
     items:
       - React
       - Next.js
@@ -27,7 +27,7 @@ categories:
       - teleton-high-traffic-landing
       - avo1-react-map
   - title: AI in the product and the team
-    summary: I build models into the product with credentials and permissions on the backend, and define how the team uses agents without improvising.
+    summary: I build models into the product and keep credentials and permissions on the backend. On the team, I define how we use AI agents in development.
     items:
       - TanStack AI
       - OpenRouter
@@ -38,7 +38,7 @@ categories:
     cases:
       - ai-agents-adoption-playbook
   - title: Platforms and delivery
-    summary: Monorepos, desktop and mobile apps, and deployments the team can maintain and verify.
+    summary: I work on monorepos with web, desktop, and mobile apps, and on deployments the team can maintain and test with Playwright.
     items:
       - Turborepo
       - Expo
@@ -49,7 +49,7 @@ categories:
     cases:
       - guild-manager
   - title: Technical leadership
-    summary: I support each project from proposal to production with shared standards, code review, and useful documentation.
+    summary: I set shared standards, review code, and write the documentation the team checks every day.
     items:
       - Maintainable architecture
       - Code review
