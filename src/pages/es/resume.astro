@@ -15,5 +15,5 @@ const currentPath = `${Astro.url.pathname}${Astro.url.search}`;
   description="Experiencia profesional, skills y recorrido técnico en frontend."
   canonicalPath={currentPath}
 >
-  <ResumeCard locale={locale} title="Trayectoria" experience={content.experience} skills={content.skills} />
+  <ResumeCard locale={locale} title="Trayectoria" experience={content.experience} skills={content.skills} projects={content.projects} />
 </BaseLayout>

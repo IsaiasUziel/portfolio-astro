@@ -57,7 +57,9 @@ const skills = defineCollection({
       .array(
         z.object({
           title: z.string(),
+          summary: z.string(),
           items: z.array(z.string()).min(1),
+          cases: z.array(z.string()).default([]),
         }),
       )
       .min(1),

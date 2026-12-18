@@ -159,7 +159,12 @@ export async function getResumeContent(locale: Locale): Promise<ResumeContent> {
     await assertMvpParity();
   }
 
-  const [profile, experience, skills] = await Promise.all([getProfile(locale), getExperience(locale), getSkills(locale)]);
+  const [profile, experience, skills, projects] = await Promise.all([
+    getProfile(locale),
+    getExperience(locale),
+    getSkills(locale),
+    getProjects(locale),
+  ]);
 
-  return { profile, experience, skills };
+  return { profile, experience, skills, projects };
 }
