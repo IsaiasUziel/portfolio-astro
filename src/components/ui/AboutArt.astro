@@ -1,0 +1,312 @@
+---
+const plates = [
+  {
+    lines: ['M16 24h38', 'M16 36h64', 'M16 47h54', 'M16 58h68', 'M16 69h46', 'M16 80h58'],
+    blocks: [],
+    fills: [],
+  },
+  {
+    lines: [],
+    blocks: [
+      [14, 14], [41, 14], [68, 14],
+      [14, 41], [41, 41], [68, 41],
+      [14, 68], [41, 68], [68, 68],
+    ],
+    fills: [[41, 14], [68, 68]],
+  },
+  {
+    lines: [],
+    blocks: [],
+    fills: [],
+    layout: true,
+  },
+  {
+    lines: ['M46 22h36', 'M46 33h24'],
+    blocks: [],
+    fills: [[14, 14, 24]],
+    pulse: 'M14 80L30 64L44 71L62 50L86 58',
+  },
+];
+---
+
+<div class="about-art" aria-hidden="true">
+  <div class="about-art__tilt">
+    <div class="about-art__stack">
+      <div class="about-art__shadow"></div>
+      {
+        [
+          ['8', '8'],
+          ['92', '8'],
+          ['92', '92'],
+          ['8', '92'],
+        ].map(([x, y]) => (
+          <span class="about-art__link" style={`left: ${x}%; top: ${y}%`} />
+        ))
+      }
+      <span class="about-art__spark" style="left: 92%; top: 92%"></span>
+      {
+        plates.map((plate, index) => (
+          <div class:list={['about-art__plate', index === plates.length - 1 && 'about-art__plate--top']} style={`--i: ${index}`}>
+            <svg viewBox="0 0 100 100" focusable="false">
+              <defs>
+                <linearGradient id={`about-art-gold-${index}`} x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0.2" stop-color="#ffdb6e" />
+                  <stop offset="1" stop-color="#ffbc5e" />
+                </linearGradient>
+              </defs>
+              <rect class="about-art__edge about-art__draw" x="1" y="1" width="98" height="98" rx="9" pathLength="1" style="--d: 0" />
+              {plate.lines.map((d, line) => (
+                <path class="about-art__ink about-art__draw" d={d} pathLength="1" style={`--d: ${line + 1}`} />
+              ))}
+              {plate.blocks.map(([x, y], block) => (
+                <rect class="about-art__ink about-art__draw" x={x} y={y} width="18" height="18" rx="4" pathLength="1" style={`--d: ${block + 1}`} />
+              ))}
+              {plate.layout && (
+                <>
+                  <rect class="about-art__ink about-art__draw" x="12" y="12" width="76" height="12" rx="3" pathLength="1" style="--d: 1" />
+                  <rect class="about-art__ink about-art__draw" x="12" y="30" width="20" height="58" rx="3" pathLength="1" style="--d: 2" />
+                  <rect class="about-art__ink about-art__draw" x="38" y="30" width="50" height="26" rx="3" pathLength="1" style="--d: 3" />
+                  <rect class="about-art__ink about-art__draw" x="38" y="62" width="22" height="26" rx="3" pathLength="1" style="--d: 4" />
+                  <rect class="about-art__ink about-art__draw" x="66" y="62" width="22" height="26" rx="3" pathLength="1" style="--d: 5" />
+                </>
+              )}
+              {plate.fills.map(([x, y, size = 18]) => (
+                <rect class="about-art__fill" x={x} y={y} width={size} height={size} rx={size / 4.5} fill={`url(#about-art-gold-${index})`} />
+              ))}
+              {plate.pulse && (
+                <path class="about-art__gold about-art__draw" d={plate.pulse} pathLength="1" style="--d: 3" />
+              )}
+            </svg>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  .about-art {
+    --gap: 14cqi;
+    --intro: 0.2s;
+    --step: 0.55s;
+    --built: calc(var(--intro) + 4 * var(--step) + 0.4s);
+
+    display: none;
+    container-type: inline-size;
+    position: relative;
+    aspect-ratio: 1;
+    pointer-events: none;
+    user-select: none;
+    perspective: 1600px;
+  }
+
+  @media (width >= 62rem) {
+    .about-art {
+      display: block;
+    }
+  }
+
+  .about-art__tilt,
+  .about-art__stack {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+  }
+
+  .about-art__tilt {
+    transform: rotateX(57deg);
+  }
+
+  .about-art__stack {
+    inset: 22cqi;
+    transform: rotateZ(-42deg);
+    animation: about-art-sway 11s ease-in-out var(--built) infinite alternate;
+  }
+
+  .about-art__plate {
+    --start: calc(var(--intro) + var(--i) * var(--step));
+
+    position: absolute;
+    inset: 0;
+    transform: translateZ(calc((var(--i) - 1.5) * var(--gap) + 4cqi));
+    transform-style: preserve-3d;
+    animation:
+      about-art-settle 1.4s var(--ease-out-expo) var(--start) forwards,
+      about-art-float 5s ease-in-out calc(var(--built) + var(--i) * 0.45s) infinite alternate;
+  }
+
+  .about-art__plate::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9%;
+    background: linear-gradient(150deg, rgba(41, 44, 61, 0.86), rgba(28, 30, 43, 0.72));
+    opacity: 0;
+    animation: about-art-fade 0.9s ease-out calc(var(--start) + 0.35s) forwards;
+  }
+
+  .about-art__plate svg {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .about-art__edge,
+  .about-art__ink,
+  .about-art__gold {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .about-art__edge {
+    stroke: rgba(252, 252, 252, 0.28);
+    stroke-width: 0.7;
+  }
+
+  .about-art__plate--top .about-art__edge {
+    stroke: rgba(255, 219, 110, 0.7);
+  }
+
+  .about-art__ink {
+    stroke: rgba(252, 252, 252, 0.5);
+    stroke-width: 1.1;
+  }
+
+  .about-art__gold {
+    stroke: #ffdb6e;
+    stroke-width: 1.6;
+  }
+
+  .about-art__draw {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1.01;
+    animation: about-art-draw 1.2s var(--ease-out-expo) forwards;
+    animation-delay: calc(var(--start) + var(--d) * 0.06s);
+  }
+
+  .about-art__fill {
+    opacity: 0;
+    animation: about-art-fade 0.8s ease-out forwards;
+    animation-delay: calc(var(--start) + 0.6s);
+  }
+
+  .about-art__link {
+    position: absolute;
+    width: 0;
+    height: calc(3 * var(--gap));
+    border-left: 1px dashed rgba(255, 219, 110, 0.4);
+    transform-origin: top;
+    transform: translateZ(calc(-1.5 * var(--gap))) rotateX(90deg) scaleY(0);
+    animation: about-art-link 1.4s var(--ease-out-expo) calc(var(--built) - 0.6s) forwards;
+  }
+
+  .about-art__spark {
+    position: absolute;
+    width: 1.6cqi;
+    height: 1.6cqi;
+    margin: -0.8cqi 0 0 -0.8cqi;
+    border-radius: 50%;
+    background: #ffdb6e;
+    box-shadow: 0 0 2.4cqi rgba(255, 219, 110, 0.7);
+    opacity: 0;
+    transform: translateZ(calc(-1.5 * var(--gap)));
+    animation: about-art-spark 3.6s ease-in-out calc(var(--built) + 0.6s) infinite;
+  }
+
+  .about-art__shadow {
+    position: absolute;
+    inset: -6%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.45), transparent);
+    transform: translateZ(calc(-1.5 * var(--gap) - 3cqi));
+    filter: blur(1.5cqi);
+  }
+
+  @keyframes about-art-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes about-art-fade {
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes about-art-settle {
+    to {
+      transform: translateZ(calc((var(--i) - 1.5) * var(--gap)));
+    }
+  }
+
+  @keyframes about-art-link {
+    to {
+      transform: translateZ(calc(-1.5 * var(--gap))) rotateX(90deg) scaleY(1);
+    }
+  }
+
+  @keyframes about-art-float {
+    to {
+      translate: 0 0 0.9cqi;
+    }
+  }
+
+  @keyframes about-art-sway {
+    to {
+      transform: rotateZ(-30deg);
+    }
+  }
+
+  @keyframes about-art-spark {
+    0% {
+      opacity: 0;
+      transform: translateZ(calc(-1.5 * var(--gap)));
+    }
+
+    15%,
+    80% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+      transform: translateZ(calc(1.5 * var(--gap)));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .about-art__stack,
+    .about-art__plate,
+    .about-art__draw,
+    .about-art__fill,
+    .about-art__link,
+    .about-art__spark {
+      animation: none;
+    }
+
+    .about-art__plate {
+      transform: translateZ(calc((var(--i) - 1.5) * var(--gap)));
+    }
+
+    .about-art__plate::before {
+      animation: none;
+      opacity: 1;
+    }
+
+    .about-art__draw {
+      stroke-dashoffset: 0;
+    }
+
+    .about-art__fill {
+      opacity: 1;
+    }
+
+    .about-art__link {
+      transform: translateZ(calc(-1.5 * var(--gap))) rotateX(90deg);
+    }
+  }
+</style>
