@@ -3,6 +3,7 @@ import ContactCard from "../sections/ContactCard.astro";
 import ProjectsCard from "../sections/ProjectsCard.astro";
 import ServicesCard from "../sections/ServicesCard.astro";
 import TestimonialsCard from "../sections/TestimonialsCard.astro";
+import AboutArt from "../ui/AboutArt.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getHomeContent, getTestimonials } from "../../lib/content/loaders";
 import type { Locale } from "../../lib/i18n";
@@ -55,6 +56,7 @@ const copy =
       <div class="about__text">
         {summary.map((paragraph) => <p>{paragraph}</p>)}
       </div>
+      <AboutArt />
     </section>
 
     <ServicesCard locale={locale} title={copy.servicesTitle} />
@@ -91,6 +93,19 @@ const copy =
     display: grid;
     gap: 1rem;
     max-width: 36rem;
+  }
+
+  @media (width >= 62rem) {
+    .about {
+      display: grid;
+      grid-template-columns: minmax(0, 32rem) minmax(0, 1fr);
+      column-gap: 1.875rem;
+      align-items: center;
+    }
+
+    .about h1 {
+      grid-column: 1 / -1;
+    }
   }
 
   @media (width <= 36.25rem) {
